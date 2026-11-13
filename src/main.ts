@@ -1,0 +1,539 @@
+import "@fontsource/cormorant-garamond/vietnamese-500.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/vietnamese-600.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/latin-400.css";
+import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+import "@fontsource/be-vietnam-pro/latin-600.css";
+import "./style.css";
+
+import { Camera } from "./camera";
+import { CARDS, SPREADS, type Drawn, type Spread } from "./cards";
+import { Fx } from "./fx";
+import { HandTracker, type HandState } from "./hands";
+import { renderMarkdown } from "./md";
+import { aiAvailable, aiKey, describeDraw, offlineReading, ReadingError, streamTurn, usingProxy, type Turn } from "./reading";
+import { Entropy, mulberry32, shuffled } from "./rng";
+import { setSoundEnabled, sfx, unlockSound } from "./sound";
+import { Table } from "./table";
+
+type Phase = "intro" | "shuffle" | "draw" | "reveal" | "reading";
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const camera = new Camera($<HTMLVideoElement>("cam"));
+const hands = new HandTracker(camera);
+const table = new Table($("table"));
+const fx = new Fx($<HTMLCanvasElement>("fx"));
+
+const prefs = {
+  get reversed() { return localStorage.getItem("huyen-anh.reversed") !== "0"; },
+  set reversed(v: boolean) { localStorage.setItem("huyen-anh.reversed", v ? "1" : "0"); },
+  get sound() { return localStorage.getItem("huyen-anh.sound") !== "0"; },
+  set sound(v: boolean) { localStorage.setItem("huyen-anh.sound", v ? "1" : "0"); },
+};
+setSoundEnabled(prefs.sound);
+
+let phase: Phase = "intro";
+let spread: Spread = SPREADS[1];
+let question = "";
+let entropy = new Entropy();
+let progress = 0; // shuffle meter, 0..1
+let energy = 0; // current shuffle energy, 0..1
+let pointerEnergy = 0;
+let lastSwirl = 0;
+let lastSample = 0;
+let handSeen = false;
+let history: Turn[] = [];
+let transcript = ""; // markdown shown in the sheet
+let abort: AbortController | null = null;
+let busy = false;
+let run = 0; // bumped on every new reading, so stale timers and awaits can bail out
+
+// ---- small UI helpers ------------------------------------------------------
+
+function setPhase(p: Phase) {
+  phase = p;
+  document.body.dataset.phase = p;
+  $("btn-restart").hidden = p === "intro";
+  $("meter").hidden = p !== "shuffle";
+  updateHint();
+}
+
+let toastTimer = 0;
+function toast(msg: string, ms = 4200) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => (t.hidden = true), ms);
+}
+
+function setStatus(text: string, live = false) {
+  const s = $("status");
+  s.hidden = !text;
+  s.textContent = text;
+  s.classList.toggle("live", live);
+}
+
+function updateHint() {
+  const h = hands.ready && camera.active;
+  const left = spread.positions.length - table.picked;
+  const text: Record<Phase, string> = {
+    intro: "",
+    shuffle: h ? "Khua bàn tay trước ống kính để <b>xào bài</b>" : "Vuốt qua lại trên màn hình để <b>xào bài</b>",
+    draw: h
+      ? `Chỉ vào lá bài gọi bạn rồi <b>chụm hai ngón</b> để rút · còn ${left} lá`
+      : `<b>Chạm</b> vào lá bài gọi bạn · còn ${left} lá`,
+    reveal: h ? "<b>Xoè bàn tay</b> để lật từng lá" : "<b>Chạm</b> vào từng lá để lật",
+    reading: "",
+  };
+  $("hint").innerHTML = text[phase];
+}
+
+// ---- intro -----------------------------------------------------------------
+
+const spreadsEl = $("spreads");
+SPREADS.forEach((s) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "spread-opt";
+  b.setAttribute("role", "radio");
+  b.setAttribute("aria-checked", String(s === spread));
+  b.innerHTML = `<b></b><small></small>`;
+  b.querySelector("b")!.textContent = s.name;
+  b.querySelector("small")!.textContent = s.blurb;
+  b.onclick = () => {
+    spread = s;
+    spreadsEl.querySelectorAll(".spread-opt").forEach((o) => o.setAttribute("aria-checked", String(o === b)));
+  };
+  spreadsEl.append(b);
+});
+
+async function startCamera() {
+  try {
+    await camera.start();
+    document.body.classList.add("cam");
+    $("btn-flipcam").hidden = false;
+  } catch {
+    toast("Không mở được camera — bạn vẫn có thể chạm để chơi.");
+    setStatus("Camera tắt · chạm để chơi");
+    return;
+  }
+  if (!hands.ready) {
+    setStatus("Đang đánh thức thị giác…");
+    try {
+      await hands.load();
+      setStatus("Đưa bàn tay vào khung hình");
+    } catch {
+      setStatus("Không tải được nhận diện tay · chạm để chơi");
+    }
+    updateHint();
+  }
+}
+
+async function begin(withCamera: boolean) {
+  unlockSound();
+  question = $<HTMLTextAreaElement>("question").value;
+  // iOS only hands out motion data after an explicit, gesture-initiated request.
+  const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+  DOE?.requestPermission?.().catch(() => {});
+  if (withCamera && !camera.active) void startCamera();
+  else if (!camera.active) setStatus("Camera tắt · chạm để chơi");
+
+  run++;
+  entropy = new Entropy();
+  progress = 0;
+  energy = 0;
+  table.build(CARDS.map((card) => ({ card, reversed: false })), spread);
+  table.pile(true);
+  setPhase("shuffle");
+}
+
+$("btn-start").onclick = () => void begin(true);
+$("btn-start-nocam").onclick = () => void begin(false);
+$("btn-skip").onclick = () => finishShuffle();
+$("btn-flipcam").onclick = () => camera.flip().catch(() => toast("Không đổi được camera."));
+
+// ---- shuffle → draw --------------------------------------------------------
+
+const sampler = document.createElement("canvas");
+sampler.width = sampler.height = 8;
+const samplerCtx = sampler.getContext("2d", { willReadFrequently: true })!;
+
+/** Fold a little sensor noise from the camera into the shuffle seed. */
+function sampleCamera() {
+  if (!camera.active || camera.video.readyState < 2) return;
+  samplerCtx.drawImage(camera.video, 0, 0, 8, 8);
+  const px = samplerCtx.getImageData(0, 0, 8, 8).data;
+  for (let i = 0; i < px.length; i += 4) entropy.mix((px[i] << 16) | (px[i + 1] << 8) | px[i + 2]);
+}
+
+let settling = false;
+async function finishShuffle() {
+  if (phase !== "shuffle" || settling) return;
+  const mine = run;
+  settling = true;
+  $("meter").hidden = true;
+  $("hint").innerHTML = "";
+  const forced = new URLSearchParams(location.search).get("seed");
+  const seed = forced !== null ? Number(forced) >>> 0 : entropy.seed();
+  const rand = mulberry32(seed);
+  const reversals = prefs.reversed;
+  table.assign(shuffled(CARDS, rand).map((card) => ({ card, reversed: reversals && rand() < 0.33 })));
+  table.pile();
+  await sleep(750);
+  if (mine !== run) return void (settling = false);
+  table.layoutSpread("draw");
+  table.fan();
+  sfx.spread();
+  await sleep(900);
+  settling = false;
+  if (mine === run) setPhase("draw");
+}
+
+function pick() {
+  const at = table.pickHovered();
+  if (!at) return;
+  sfx.pick();
+  fx.burst(at.x, at.y, 22, 0.6);
+  updateHint();
+  if (table.picked === spread.positions.length) {
+    const mine = run;
+    setTimeout(() => {
+      if (mine !== run) return;
+      table.dismissDeck();
+      table.layoutSpread("reveal");
+      setPhase("reveal");
+    }, 700);
+  }
+}
+
+// ---- reveal → reading ------------------------------------------------------
+
+/** Turn a chosen card face-up. Returns false if it already was. */
+function flip(slot: number): boolean {
+  const r = table.flip(slot);
+  if (!r) return false;
+  sfx.flip();
+  fx.burst(r.x, r.y, 60, 1);
+  const mine = run;
+  if (table.allFlipped) setTimeout(() => mine === run && void startReading(), 1700);
+  return true;
+}
+
+function showFocus(slot: number) {
+  const cap = $("focus-caption");
+  table.setFocus(slot);
+  document.body.classList.toggle("focusing", slot >= 0);
+  if (slot < 0) {
+    cap.hidden = true;
+    return;
+  }
+  const d: Drawn = table.drawn[slot];
+  cap.innerHTML = `<div class="en"></div><h3></h3><p></p>`;
+  cap.querySelector(".en")!.textContent = `${d.position.label} · ${d.card.en}`;
+  cap.querySelector("h3")!.textContent = d.card.vi + (d.reversed ? " · ngược" : "");
+  cap.querySelector("p")!.textContent = d.reversed ? d.card.rev : d.card.up;
+  cap.style.top = `${table.focusBox().bottom + 16}px`;
+  cap.hidden = false;
+}
+
+const readingEl = $("reading");
+
+function renderReading(pending = false) {
+  readingEl.innerHTML =
+    renderMarkdown(transcript).replace(/<p>&gt;&gt; (.*?)<\/p>/g, '<p class="you">$1</p>') +
+    (pending ? `<p class="pending">Đang chiêm nghiệm các lá bài…</p>` : "");
+}
+
+async function typeOut(text: string, signal: AbortSignal) {
+  const words = text.split(/(?<=\s)/);
+  const base = transcript;
+  for (let i = 0; i < words.length && !signal.aborted; i += 3) {
+    transcript = base + words.slice(0, i + 3).join("");
+    renderReading();
+    await sleep(40);
+  }
+  transcript = base + text;
+  renderReading();
+}
+
+async function runOffline(reason?: string) {
+  $("source").textContent = "Ngoại tuyến";
+  $("followup").hidden = true;
+  const notice = $("notice");
+  notice.innerHTML = `<span></span> <button type="button">Mở cài đặt</button>`;
+  notice.querySelector("span")!.textContent =
+    reason ?? "Đây là bản luận giải ngoại tuyến từ ý nghĩa gốc của các lá. Thêm API key để Claude đọc riêng cho câu hỏi của bạn.";
+  notice.querySelector("button")!.onclick = openSettings;
+  notice.hidden = false;
+  abort = new AbortController();
+  await typeOut(offlineReading(question, table.drawn), abort.signal);
+}
+
+async function runAI(userText: string) {
+  busy = true;
+  $("source").textContent = "Claude";
+  $("notice").hidden = true;
+  $("followup").hidden = false;
+  $("followup").querySelector<HTMLButtonElement>(".send")!.disabled = true;
+  history.push({ role: "user", content: userText });
+  const base = transcript;
+  renderReading(true);
+  abort = new AbortController();
+  try {
+    await streamTurn(history, (full) => {
+      transcript = base + full;
+      renderReading();
+    }, abort.signal);
+    transcript += "\n\n";
+  } catch (err) {
+    history.pop(); // the user turn that got no answer
+    transcript = base;
+    if (err instanceof ReadingError) {
+      if (history.length === 0) {
+        await runOffline(`${err.message} Tạm thời đây là bản luận giải ngoại tuyến.`);
+      } else {
+        renderReading();
+        toast(err.message);
+      }
+    } else {
+      renderReading(); // aborted: user moved on
+    }
+  } finally {
+    busy = false;
+    $("followup").querySelector<HTMLButtonElement>(".send")!.disabled = false;
+  }
+}
+
+async function startReading() {
+  if (phase !== "reveal") return;
+  showFocus(-1);
+  setPhase("reading");
+  history = [];
+  transcript = "";
+  readingEl.innerHTML = "";
+  const sheet = $("sheet");
+  sheet.classList.remove("collapsed");
+  sheet.hidden = false;
+  table.layoutSpread("reading");
+  if (aiAvailable()) await runAI(describeDraw(question, spread, table.drawn));
+  else await runOffline();
+}
+
+$("followup").onsubmit = (e) => {
+  e.preventDefault();
+  const input = $<HTMLInputElement>("followup-input");
+  const q = input.value.trim();
+  if (!q || busy) return;
+  input.value = "";
+  transcript += `>> ${q}\n\n`;
+  void runAI(q);
+  // Bring the question to the top; the answer streams in beneath it and the
+  // reader scrolls at their own pace.
+  const asked = readingEl.querySelectorAll<HTMLElement>(".you");
+  const lastAsked = asked[asked.length - 1];
+  if (lastAsked) readingEl.scrollTo({ top: lastAsked.offsetTop - readingEl.offsetTop - 8, behavior: "smooth" });
+};
+
+$("sheet-handle").onclick = () => {
+  const collapsed = $("sheet").classList.toggle("collapsed");
+  table.layoutSpread(collapsed ? "reveal" : "reading");
+};
+
+$("btn-copy").onclick = async () => {
+  const cards = table.drawn.map((d) => `${d.position.label}: ${d.card.vi}${d.reversed ? " (ngược)" : ""}`).join(" · ");
+  try {
+    await navigator.clipboard.writeText(`${cards}\n\n${readingEl.innerText}`);
+    toast("Đã sao chép luận giải.", 1800);
+  } catch {
+    toast("Không sao chép được.");
+  }
+};
+
+function restart() {
+  run++;
+  settling = false;
+  abort?.abort();
+  showFocus(-1);
+  $("sheet").hidden = true;
+  $("table").replaceChildren();
+  table.deckVisible = false;
+  setPhase("intro");
+}
+$("btn-again").onclick = restart;
+$("btn-restart").onclick = restart;
+
+// ---- settings --------------------------------------------------------------
+
+const settings = $<HTMLDialogElement>("settings");
+function openSettings() {
+  $<HTMLInputElement>("api-key").value = aiKey.get();
+  $<HTMLInputElement>("opt-reversed").checked = prefs.reversed;
+  $<HTMLInputElement>("opt-sound").checked = prefs.sound;
+  if (usingProxy()) $("key-help").textContent = "Ứng dụng này đã có sẵn kết nối tới Claude. Bạn có thể nhập key riêng nếu muốn dùng tài khoản của mình.";
+  settings.showModal();
+}
+$("btn-settings").onclick = openSettings;
+settings.addEventListener("close", () => {
+  if (settings.returnValue !== "save") return;
+  const hadAI = aiAvailable();
+  aiKey.set($<HTMLInputElement>("api-key").value.trim());
+  prefs.reversed = $<HTMLInputElement>("opt-reversed").checked;
+  prefs.sound = $<HTMLInputElement>("opt-sound").checked;
+  setSoundEnabled(prefs.sound);
+  // A key added while an offline reading is on screen: let Claude read the same cards.
+  if (!hadAI && aiAvailable() && phase === "reading" && history.length === 0) {
+    abort?.abort();
+    transcript = "";
+    void runAI(describeDraw(question, spread, table.drawn));
+  }
+});
+
+// ---- pointer input (works everywhere; the hand is an addition, not a requirement)
+
+const tableEl = $("table");
+let lastPointer: { x: number; y: number; t: number } | null = null;
+
+addEventListener("pointermove", (e) => {
+  if (phase === "shuffle") {
+    if (lastPointer && (e.pointerType !== "mouse" || e.buttons)) {
+      const dt = Math.max(1, e.timeStamp - lastPointer.t) / 1000;
+      const v = Math.hypot(e.clientX - lastPointer.x, e.clientY - lastPointer.y) / innerHeight / dt;
+      pointerEnergy = Math.max(pointerEnergy, Math.min(1, v / 2.5));
+      entropy.mixFloat(e.clientX + e.clientY * 1.37 + e.timeStamp);
+    }
+    lastPointer = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  } else if (phase === "draw" && e.pointerType === "mouse" && !hands.state.present) {
+    table.hoverAt(e.clientX, e.clientY);
+  }
+  if (e.pointerType === "mouse") {
+    tilt.tx = (e.clientX / innerWidth - 0.5) * 2;
+    tilt.ty = (e.clientY / innerHeight - 0.5) * 2;
+  }
+});
+addEventListener("pointerup", () => (lastPointer = null));
+
+// A click only counts if it began in the current phase and didn't travel: the
+// tail end of a shuffle swipe must never pick a card.
+let press: { x: number; y: number; phase: Phase } | null = null;
+tableEl.addEventListener("pointerdown", (e) => (press = { x: e.clientX, y: e.clientY, phase }));
+
+tableEl.addEventListener("click", (e) => {
+  if (!press || press.phase !== phase || Math.hypot(e.clientX - press.x, e.clientY - press.y) > 14) return;
+  if (phase === "draw") {
+    if (table.hoverAt(e.clientX, e.clientY)) pick();
+  } else if (phase === "reveal" || phase === "reading") {
+    if (table.focused >= 0) return showFocus(-1);
+    const slot = table.slotAt(e.clientX, e.clientY);
+    if (slot < 0) return;
+    if (!flip(slot)) showFocus(slot);
+  }
+});
+
+// Keyboard: arrows walk the fan, Enter/Space picks or reveals.
+addEventListener("keydown", (e) => {
+  if ((e.target as HTMLElement).closest("input, textarea, button, dialog")) return;
+  const act = e.key === "Enter" || e.key === " ";
+  if (phase === "draw") {
+    if (e.key === "ArrowLeft") table.hoverStep(-1);
+    else if (e.key === "ArrowRight") table.hoverStep(1);
+    else if (act) pick();
+  } else if (phase === "reveal" && act) {
+    const next = table.nextUnflipped();
+    if (next >= 0) flip(next);
+  } else if (phase === "shuffle" && act) void finishShuffle();
+  else if (e.key === "Escape" && table.focused >= 0) showFocus(-1);
+});
+
+function onHand(h: HandState) {
+  if (!h.present) return;
+  if (!handSeen) {
+    handSeen = true;
+    setStatus("Đã thấy bàn tay ✦", true);
+  }
+  if (phase === "draw") {
+    table.hoverAt(h.x, h.y);
+    if (h.pinchStart) pick();
+  } else if (phase === "reveal") {
+    if (h.palmStart) {
+      const next = table.nextUnflipped();
+      if (next >= 0) flip(next);
+    } else if (h.pinchStart) {
+      const slot = table.slotAt(h.x, h.y);
+      if (slot >= 0) flip(slot);
+    }
+  }
+}
+
+// ---- parallax: cards hang in space while the phone (or mouse) moves ---------
+
+const tilt = { tx: 0, ty: 0, x: 0, y: 0, ax: 0, ay: 0, base: null as { b: number; g: number } | null };
+addEventListener("deviceorientation", (e) => {
+  if (e.beta == null || e.gamma == null) return;
+  tilt.base ??= { b: e.beta, g: e.gamma };
+  tilt.tx = Math.max(-1, Math.min(1, (e.gamma - tilt.base.g) / 25));
+  tilt.ty = Math.max(-1, Math.min(1, (e.beta - tilt.base.b) / 25));
+});
+
+// ---- main loop -------------------------------------------------------------
+
+let lastFrame = 0;
+function frame(now: number) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000);
+  lastFrame = now;
+  const h = hands.update(now);
+  onHand(h);
+
+  if (phase === "shuffle" && !settling) {
+    const handEnergy = h.present ? Math.min(1, h.speed / 1.6) : 0;
+    const target = Math.max(handEnergy, pointerEnergy);
+    // All rates are per second, so slow devices shuffle just as fast.
+    energy += (target - energy) * Math.min(1, dt * 11);
+    pointerEnergy *= Math.pow(0.002, dt);
+    if (h.present) entropy.mixFloat(h.x * 3.1 + h.y * 7.7 + now);
+    progress = Math.min(1, progress + energy * dt * 0.4);
+    $("meter-arc").style.strokeDashoffset = String(326.7 * (1 - progress));
+    if (now - lastSwirl > 130) {
+      lastSwirl = now;
+      table.swirl(energy);
+      if (energy > 0.25) sfx.rustle();
+    }
+    if (now - lastSample > 300) {
+      lastSample = now;
+      sampleCamera();
+    }
+    if (progress >= 1) void finishShuffle();
+  }
+
+  tilt.x += (tilt.tx - tilt.x) * Math.min(1, dt * 4);
+  tilt.y += (tilt.ty - tilt.y) * Math.min(1, dt * 4);
+  // Only touch the transform while it is actually changing, so the browser can
+  // re-rasterize cards crisply once things come to rest.
+  if (Math.abs(tilt.x - tilt.ax) + Math.abs(tilt.y - tilt.ay) > 0.004) {
+    tilt.ax = tilt.x;
+    tilt.ay = tilt.y;
+    tableEl.style.transform = `perspective(1400px) translate(${-tilt.x * 14}px, ${-tilt.y * 10}px) rotateY(${tilt.x * 3.5}deg) rotateX(${-tilt.y * 3}deg)`;
+  }
+
+  fx.frame(now, camera.active ? h : null);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+let resizeTimer = 0;
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(() => {
+    fx.resize();
+    if (phase !== "intro") table.relayout();
+  }, 120);
+});
+
+// `?debug` exposes internals for automated tests (e.g. scripting the hand).
+if (new URLSearchParams(location.search).has("debug")) {
+  Object.assign(window, { __dbg: { hands, table, get progress() { return progress; }, get energy() { return energy; } } });
+}
