@@ -1,32 +1,51 @@
-// The table: 78 card elements and every layout they move through
-// (pile → shuffle swirl → fan → spread). Cards are plain DOM with CSS
-// transforms; the camera feed shows through behind them.
+// The table: 78 cards and every formation they move through
+// (orbit → stack → fan → spread). Cards are real 3D objects on the Three.js
+// stage; layouts are still computed in viewport pixels (the stage maps z = 0
+// 1:1 onto the screen), so hit-testing and the DOM labels stay simple.
 
+import type * as THREE from "three";
 import { cardImage, type Card, type Drawn, type Spread } from "./cards";
+import type { Anchor, Stage } from "./stage3d";
 
 interface Pose {
   x: number; // centre, viewport px
   y: number;
-  r: number; // degrees
-  s: number; // scale relative to base card size
+  r: number; // on-screen rotation, degrees clockwise
+  s: number; // scale relative to the deck card size
+  z?: number; // depth toward the viewer, px
+  rx?: number; // extra tumble, radians
 }
+
+// Animated channels of a card.
+const X = 0, Y = 1, Z = 2, RX = 3, RY = 4, RZ = 5, S = 6, N = 7;
 
 interface TableCard {
   card: Card;
   reversed: boolean;
-  el: HTMLElement;
+  obj: THREE.Group;
+  front: THREE.MeshPhysicalMaterial;
   slot: number; // -1 while still in the deck
   flipped: boolean;
   fan: Pose | null;
-  w: number; // layout box width, px
+  index: number;
+  cur: Float32Array;
+  from: Float32Array;
+  to: Float32Array;
+  t0: number;
+  dur: number;
+  hop: number; // extra arc toward the viewer mid-flight
+  moving: boolean;
+  // orbit parameters for the shuffle
+  phase: number;
+  speed: number;
+  rad: number;
+  lift: number;
 }
 
 export type SpreadMode = "draw" | "reveal" | "reading";
 
 const RATIO = 600 / 350;
-// Drawn cards get a large layout box and are scaled *down* into place, so they
-// stay sharp when enlarged (a scaled-up layer would be rasterized blurry).
-const BIG = 320;
+const ease = (t: number) => 1 - Math.pow(1 - t, 4);
 
 export class Table {
   private cards: TableCard[] = [];
@@ -37,11 +56,16 @@ export class Table {
   private hovered: TableCard | null = null;
   private cw = 100;
   private ch = 171;
+  private clock = 0;
+  private shuffling = false;
+  private energy = 0;
+  private mix = 0;
+  private tmp = { x: 0, y: 0 };
   mode: SpreadMode = "draw";
   focused = -1;
   deckVisible = false;
 
-  constructor(private root: HTMLElement) {}
+  constructor(private root: HTMLElement, private stage: Stage) {}
 
   get picked() {
     return this.chosen.length;
@@ -59,16 +83,24 @@ export class Table {
     const W = innerWidth;
     this.cw = Math.round(Math.max(64, Math.min(124, W / (W < 720 ? 5.4 : 11.5))));
     this.ch = Math.round(this.cw * RATIO);
-    this.root.style.setProperty("--cw", `${this.cw}px`);
-    this.root.style.setProperty("--ch", `${this.ch}px`);
+  }
+
+  clear() {
+    for (const c of this.cards) this.stage.removeCard(c.obj, c.front);
+    this.cards = [];
+    this.chosen = [];
+    this.hovered = null;
+    this.stage.setHalo(null);
+    this.stage.setDim(false);
+    this.root.replaceChildren();
+    this.deckVisible = false;
+    this.shuffling = false;
   }
 
   /** (Re)build the deck in the given order. */
   build(order: { card: Card; reversed: boolean }[], spread: Spread) {
-    this.root.replaceChildren();
+    this.clear();
     this.spread = spread;
-    this.chosen = [];
-    this.hovered = null;
     this.focused = -1;
     this.mode = "draw";
     this.root.dataset.mode = "shuffle";
@@ -81,12 +113,17 @@ export class Table {
       return g;
     });
     this.cards = order.map(({ card, reversed }, i) => {
-      const el = document.createElement("div");
-      el.className = "card";
-      el.style.zIndex = String(i + 1);
-      el.innerHTML = `<div class="card-inner"><div class="face back"></div></div>`;
-      this.root.append(el);
-      return { card, reversed, el, slot: -1, flipped: false, fan: null, w: this.cw };
+      const { obj, front } = this.stage.createCard();
+      const c: TableCard = {
+        card, reversed, obj, front, slot: -1, flipped: false, fan: null, index: i,
+        cur: new Float32Array(N), from: new Float32Array(N), to: new Float32Array(N),
+        t0: 0, dur: 0, hop: 0, moving: false,
+        phase: Math.random() * Math.PI * 2, speed: 0.7 + Math.random() * 0.6, rad: Math.random(), lift: Math.random() * 2 - 1,
+      };
+      // Cards rise out of the armillary's heart.
+      c.cur.set([0, 0, -40, 0, Math.PI, 0, 0.01]);
+      this.apply(c);
+      return c;
     });
     this.labels = spread.positions.map((p) => {
       const l = document.createElement("div");
@@ -97,6 +134,9 @@ export class Table {
       return l;
     });
     this.deckVisible = true;
+    this.shuffling = true;
+    this.energy = 0;
+    this.mix = 0;
   }
 
   /** Give the face-down cards their identities once the shuffle is settled. */
@@ -107,49 +147,101 @@ export class Table {
     });
   }
 
-  private place(c: TableCard, p: Pose, dur = 0.7, delay = 0) {
-    const el = c.el;
-    el.style.transitionDuration = `${dur}s`;
-    el.style.transitionDelay = `${delay}s`;
-    const k = this.cw / c.w; // p.s is in units of the small deck card
-    el.style.transform = `translate(${p.x - c.w / 2}px, ${p.y - (c.w * RATIO) / 2}px) rotate(${p.r}deg) scale(${p.s * k})`;
+  // ---- animation -----------------------------------------------------------
+
+  private apply(c: TableCard) {
+    const v = c.cur;
+    c.obj.position.set(v[X], v[Y], v[Z]);
+    c.obj.rotation.set(v[RX], v[RY], v[RZ]);
+    c.obj.scale.setScalar(v[S]);
+  }
+
+  /** Send a card toward a pose given in screen terms. */
+  private place(c: TableCard, p: Pose, dur = 0.7, delay = 0, hop = 0) {
+    const z = p.z ?? 0;
+    const k = this.stage.toWorld(p.x, p.y, z, this.tmp);
+    c.from.set(c.cur);
+    c.to.set([this.tmp.x, this.tmp.y, z, p.rx ?? 0, c.flipped ? 0 : Math.PI, (-p.r * Math.PI) / 180, p.s * this.cw * k]);
+    // Take the short way round for on-screen spin, so cards never whirl needlessly.
+    c.from[RZ] = c.to[RZ] + Math.atan2(Math.sin(c.from[RZ] - c.to[RZ]), Math.cos(c.from[RZ] - c.to[RZ]));
+    c.from[RX] = Math.atan2(Math.sin(c.from[RX]), Math.cos(c.from[RX]));
+    c.t0 = this.clock + delay;
+    c.dur = Math.max(0.001, dur);
+    c.hop = hop;
+    c.moving = true;
+  }
+
+  /** Advance all animation. Call once per frame. */
+  update(dt: number) {
+    this.clock += dt;
+    if (this.shuffling) this.orbit(dt);
+    for (const c of this.cards) {
+      if (!c.moving || this.clock < c.t0) continue;
+      const t = Math.min(1, (this.clock - c.t0) / c.dur);
+      const e = ease(t);
+      for (let i = 0; i < N; i++) c.cur[i] = c.from[i] + (c.to[i] - c.from[i]) * e;
+      c.cur[Z] += Math.sin(Math.PI * t) * c.hop;
+      if (t >= 1) c.moving = false;
+      this.apply(c);
+    }
+    const h = this.hovered;
+    if (h) this.stage.setHalo({ x: h.cur[X], y: h.cur[Y], z: h.cur[Z], rz: h.cur[RZ], w: h.cur[S], h: h.cur[S] * RATIO });
+  }
+
+  // ---- shuffle: the deck orbits the armillary --------------------------------
+
+  /** `energy` is 0..1: how hard the user is stirring. */
+  swirl(energy: number) {
+    this.energy = energy;
+  }
+
+  private orbit(dt: number) {
+    const W = innerWidth;
+    const H = innerHeight;
+    this.mix += (Math.min(1, 0.3 + this.energy * 1.3) - this.mix) * Math.min(1, dt * 2.5);
+    const R = Math.min(W, H) * 0.4;
+    const grow = Math.min(1, this.clock * 0.9); // first second: cards unfurl from the centre
+    const TILT = 0.38;
+    const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+    for (const c of this.cards) {
+      c.phase += dt * c.speed * (0.25 + this.energy * 3.4);
+      const a = c.phase;
+      const r = R * (0.78 + 0.22 * c.rad) * (0.72 + 0.28 * this.mix) * grow;
+      const ox = Math.cos(a) * r * 1.25;
+      const oy = c.lift * H * 0.16 * this.mix + Math.sin(a * 2 + c.rad * 6) * H * 0.03;
+      const oz = Math.sin(a) * r * 0.85;
+      const v = c.cur;
+      const k = Math.min(1, dt * 7);
+      v[X] += (ox * cosT - oy * sinT - v[X]) * k;
+      v[Y] += (ox * sinT + oy * cosT - v[Y]) * k;
+      v[Z] += (oz - v[Z]) * k;
+      // Face along the orbit, and tumble harder the faster it goes.
+      v[RY] = Math.PI + (a + Math.PI / 2) + Math.sin(a * 1.3 + c.rad * 9) * 0.5 * this.mix;
+      v[RX] = Math.sin(a * 0.9 + c.rad * 5) * (0.25 + 0.6 * this.mix);
+      v[RZ] = TILT + Math.sin(a * 0.7 + c.lift * 4) * 0.35 * this.mix;
+      v[S] += (this.cw * 0.82 - v[S]) * k;
+      this.apply(c);
+    }
   }
 
   private get deck() {
     return this.cards.filter((c) => c.slot < 0);
   }
 
-  // ---- shuffle -----------------------------------------------------------
-
-  pile(instant = false) {
+  /** Gather the deck into a real stack. */
+  pile() {
+    this.shuffling = false;
     const cx = innerWidth / 2;
-    const cy = innerHeight * 0.5;
+    const cy = innerHeight * 0.52;
+    const thick = 0.012 * this.cw * 1.25;
     this.deck.forEach((c, i) => {
-      this.place(c, { x: cx + ((i % 7) - 3) * 0.6, y: cy - i * 0.12, r: ((i * 37) % 9) - 4, s: 1.25 }, instant ? 0 : 0.6, 0);
+      // Normalise the spin picked up in orbit so the card settles face-down by the short way.
+      c.cur[RY] = Math.PI + Math.atan2(Math.sin(c.cur[RY] - Math.PI), Math.cos(c.cur[RY] - Math.PI));
+      this.place(c, { x: cx + ((i * 13) % 5) - 2, y: cy + ((i * 7) % 5) - 2, r: ((i * 37) % 9) - 4, s: 1.25, z: i * thick }, 0.65, i * 0.003, 30);
     });
   }
 
-  /** Throw a handful of cards into a swirl. `energy` is 0..1. */
-  swirl(energy: number) {
-    const deck = this.deck;
-    const cx = innerWidth / 2;
-    const cy = innerHeight * 0.5;
-    const R = Math.min(innerWidth, innerHeight) * 0.42;
-    const n = Math.round(6 + energy * 14);
-    for (let k = 0; k < n; k++) {
-      const c = deck[Math.floor(Math.random() * deck.length)];
-      if (energy < 0.06) {
-        this.place(c, { x: cx, y: cy, r: Math.random() * 10 - 5, s: 1.25 }, 0.7);
-        continue;
-      }
-      const a = Math.random() * Math.PI * 2;
-      const d = R * (0.15 + Math.random() * 0.85) * Math.min(1, 0.35 + energy);
-      this.place(c, { x: cx + Math.cos(a) * d * 1.15, y: cy + Math.sin(a) * d * 0.8, r: Math.random() * 360 - 180, s: 1.05 }, 0.55);
-      c.el.style.zIndex = String(1 + Math.floor(Math.random() * 78));
-    }
-  }
-
-  // ---- fan ---------------------------------------------------------------
+  // ---- fan -----------------------------------------------------------------
 
   fan(stagger = true) {
     const W = innerWidth;
@@ -165,9 +257,9 @@ export class Table {
       const j = i % perRow;
       const m = Math.min(perRow, this.cards.length - row * perRow);
       const t = m > 1 ? (j / (m - 1)) * 2 - 1 : 0;
-      c.fan = { x: W / 2 + (t * span) / 2, y: top + row * this.ch * 0.66 + t * t * depth, r: t * 11, s: 1 };
-      c.el.style.zIndex = String(i + 1);
-      this.place(c, c.fan, 0.8, stagger ? i * 0.007 : 0);
+      // Later cards sit slightly nearer, so the fan overlaps like a real one; the lower row is nearer still.
+      c.fan = { x: W / 2 + (t * span) / 2, y: top + row * this.ch * 0.66 + t * t * depth, r: t * 11, s: 1, z: j * 0.45 + row * 40, rx: -0.12 };
+      this.place(c, c.fan, 0.9, stagger ? i * 0.008 : 0, stagger ? 40 : 0);
     });
   }
 
@@ -199,20 +291,15 @@ export class Table {
     if (c === this.hovered) return;
     const prev = this.hovered;
     this.hovered = c;
-    if (prev && prev.slot < 0 && prev.fan) {
-      prev.el.classList.remove("hover");
-      this.place(prev, prev.fan, 0.25);
-    }
-    if (c?.fan) {
-      c.el.classList.add("hover");
-      this.place(c, this.liftedPose(c.fan), 0.16);
-    }
+    if (prev && prev.slot < 0 && prev.fan) this.place(prev, prev.fan, 0.3);
+    if (c?.fan) this.place(c, this.liftedPose(c.fan), 0.18);
+    else this.stage.setHalo(null);
   }
 
   private liftedPose(fan: Pose): Pose {
     const a = (fan.r * Math.PI) / 180;
     const lift = this.ch * 0.34;
-    return { x: fan.x + Math.sin(a) * lift, y: fan.y - Math.cos(a) * lift, r: fan.r, s: 1.12 };
+    return { x: fan.x + Math.sin(a) * lift, y: fan.y - Math.cos(a) * lift, r: fan.r, s: 1.12, z: (fan.z ?? 0) + 70, rx: -0.3 };
   }
 
   /** Move the hovered card into the next free slot. Returns its screen position, or null. */
@@ -220,43 +307,28 @@ export class Table {
     const c = this.hovered;
     if (!c || this.chosen.length >= this.spread.positions.length) return null;
     this.hovered = null;
-    c.el.classList.remove("hover");
+    this.stage.setHalo(null);
     c.slot = this.chosen.length;
     this.chosen.push(c);
-    c.el.classList.add("chosen");
-    c.el.style.zIndex = String(200 + c.slot);
-    // Front face is only created for cards that are actually drawn.
-    const front = document.createElement("div");
-    front.className = "face front" + (c.reversed ? " reversed" : "");
-    const img = new Image();
-    img.src = cardImage(c.card);
-    img.alt = "";
-    img.draggable = false;
-    front.append(img);
-    c.el.firstElementChild!.append(front);
-    c.el.dataset.slot = String(c.slot);
-    // Swap to the large box without a visible jump, then let it fly to its slot.
-    c.w = BIG;
-    c.el.style.transition = "none";
-    c.el.style.width = `${BIG}px`;
-    c.el.style.height = `${BIG * RATIO}px`;
-    if (c.fan) this.place(c, this.liftedPose(c.fan), 0);
-    void c.el.offsetWidth;
-    c.el.style.transition = "";
+    this.stage.loadFace(c.obj, c.front, cardImage(c.card), c.reversed);
     this.layoutSpread();
     const p = this.slotPoses()[c.slot];
+    this.place(c, { ...p, z: 24 }, 0.95, 0, 170); // a high arc out of the fan
     return { x: p.x, y: p.y };
   }
 
   dismissDeck() {
     this.deckVisible = false;
     const W = innerWidth;
-    this.deck.forEach((c, i) => {
+    const gone = this.deck;
+    gone.forEach((c, i) => {
       const f = c.fan ?? { x: W / 2, y: innerHeight, r: 0, s: 1 };
-      this.place(c, { x: f.x + (f.x - W / 2) * 0.25, y: innerHeight + this.ch, r: f.r * 3, s: 0.9 }, 0.9, i * 0.004);
-      c.el.classList.add("gone");
+      this.place(c, { x: f.x + (f.x - W / 2) * 0.3, y: innerHeight + this.ch * 1.4, r: f.r * 4, s: 0.9, z: -260, rx: -1.4 }, 1.1, i * 0.005);
     });
-    setTimeout(() => this.deck.forEach((c) => c.el.remove()), 1600);
+    setTimeout(() => {
+      for (const c of gone) this.stage.removeCard(c.obj, c.front);
+      this.cards = this.cards.filter((c) => c.slot >= 0);
+    }, 1800);
   }
 
   // ---- spread ------------------------------------------------------------
@@ -306,8 +378,16 @@ export class Table {
     const cy = g.y + g.h / 2 - LABEL / 2 + 8;
     return pos.map((_, i) => {
       const [ux, uy] = cell(i);
-      return { x: cx + ux * stepX, y: cy + uy * stepY, r: 0, s };
+      return { x: cx + ux * stepX, y: cy + uy * stepY, r: 0, s, z: 24 };
     });
+  }
+
+  /** Where the armillary should hang for the current layout: behind the heart of the spread. */
+  backdrop(): Anchor {
+    const g = this.region();
+    const r = Math.max(70, this.mode === "draw" ? Math.min(g.w, g.h) * (innerWidth < 720 ? 0.24 : 0.4) : Math.min(Math.max(g.w, g.h) * 0.36, Math.min(innerWidth, innerHeight) * 0.46));
+    // Far enough back that no ring ever swings through the cards.
+    return { x: g.x + g.w / 2, y: g.y + g.h / 2, z: -(r * 1.7 + 70), r };
   }
 
   layoutSpread(mode: SpreadMode = this.mode) {
@@ -331,16 +411,13 @@ export class Table {
     this.chosen.forEach((c) => {
       if (c.slot === this.focused) {
         const f = this.focusBox();
-        this.place(c, { x: innerWidth / 2, y: f.cy, r: 0, s: f.w / this.cw }, 0.6);
-        c.el.style.zIndex = "400";
-        c.el.classList.add("focus");
+        this.place(c, { x: innerWidth / 2, y: f.cy, r: 0, s: f.w / this.cw, z: 300 }, 0.7, 0, 30);
       } else {
-        c.el.classList.remove("focus");
         this.place(c, poses[c.slot], 0.8);
-        c.el.style.zIndex = String(200 + c.slot);
       }
     });
     this.root.classList.toggle("has-focus", this.focused >= 0);
+    this.stage.setDim(this.focused >= 0);
   }
 
   /** Flip a chosen card face-up. Returns its pose for effects, or null if already flipped. */
@@ -348,13 +425,18 @@ export class Table {
     const c = this.chosen[slot];
     if (!c || c.flipped) return null;
     c.flipped = true;
-    c.el.classList.add("flipped");
     const label = this.labels[slot];
     label.querySelector(".name")!.textContent = c.card.vi;
     if (c.reversed) label.querySelector(".pos")!.textContent = `${this.spread.positions[slot].label} · ngược`;
     label.classList.add("revealed");
     const p = this.slotPoses()[slot];
+    this.place(c, p, 1.0, 0, 130); // turns over in the air, toward the viewer
     return { x: p.x, y: p.y, drawn: this.drawn[slot] };
+  }
+
+  /** Screen centres of the chosen cards (used by tests and effects). */
+  slotCenters() {
+    return this.slotPoses().slice(0, this.chosen.length).map((p, i) => ({ x: p.x, y: p.y, flipped: this.chosen[i].flipped }));
   }
 
   nextUnflipped(): number {
@@ -381,13 +463,14 @@ export class Table {
 
   setFocus(slot: number) {
     this.focused = slot;
-    this.layoutSpread();
+    if (this.spread) this.layoutSpread();
   }
 
   relayout() {
     this.measure();
+    if (this.shuffling) return;
     if (this.deckVisible && this.deck.some((c) => c.fan)) this.fan(false);
-    else if (this.deckVisible) this.pile(true);
+    else if (this.deckVisible) this.pile();
     if (this.spread) this.layoutSpread();
   }
 }

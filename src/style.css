@@ -38,7 +38,7 @@ button { cursor: pointer; }
 
 /* ---- backdrop: camera, or a night sky when there is none ---- */
 
-#cam, #sky, #veil, #table, #fx { position: fixed; inset: 0; width: 100%; height: 100%; }
+#cam, #sky, #veil, #three, #table, #fx { position: fixed; inset: 0; width: 100%; height: 100%; }
 #cam { object-fit: cover; opacity: 0; transition: opacity 1.2s; }
 #cam.mirrored { transform: scaleX(-1); }
 body.cam #cam { opacity: 1; }
@@ -74,45 +74,9 @@ body[data-phase="intro"] #veil { background-color: rgba(11, 9, 32, 0.5); }
 
 /* ---- table & cards ---- */
 
-#table { z-index: 10; transform-origin: 50% 55%; }
-
-.card {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--cw);
-  height: var(--ch);
-  perspective: 900px;
-  transition-property: transform, opacity, filter;
-  transition-timing-function: var(--ease);
-  transition-duration: 0.7s;
-}
-.card.gone { opacity: 0; transition-duration: 0.9s; }
-.card-inner {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transition: transform 0.9s var(--ease);
-}
-.card.flipped .card-inner { transform: rotateY(180deg); }
-.face {
-  position: absolute;
-  inset: 0;
-  border-radius: 6.5% / 3.8%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(246, 222, 160, 0.35);
-}
-.face.back { background: #17133a url("/card-back.svg") center / cover; }
-.face.front { transform: rotateY(180deg); background: #efe6d0; }
-.face.front img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.face.front.reversed img { transform: rotate(180deg); }
-.card.hover .face { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1.5px var(--gold-hi), 0 0 26px rgba(246, 222, 160, 0.75); }
-/* Chosen cards live in a 320px box scaled down, so their shadows are sized up to match. */
-.card.chosen .face { box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 0 1.5px rgba(246, 222, 160, 0.5), 0 0 60px rgba(227, 194, 122, 0.3); }
-#table.has-focus .card.chosen { filter: brightness(0.45); }
-#table.has-focus .card.chosen.focus { filter: none; }
+/* Cards are rendered in WebGL on #three; #table carries the DOM overlays (slot outlines, labels) and takes the clicks. */
+#three { z-index: 9; pointer-events: none; }
+#table { z-index: 10; }
 
 .ghost {
   position: absolute;
@@ -461,5 +425,5 @@ dialog::backdrop { background: rgba(5, 4, 16, 0.7); backdrop-filter: blur(4px); 
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, -10px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .card-inner, .ghost, .slot-label, #sheet { transition-duration: 0.01s !important; animation-duration: 0.01s !important; }
+  .ghost, .slot-label, #sheet { transition-duration: 0.01s !important; animation-duration: 0.01s !important; }
 }

@@ -8,6 +8,8 @@ Trải bài Tarot lơ lửng ngay trong căn phòng của bạn. Camera làm n�
 | Chỉ vào một lá, chụm ngón cái + ngón trỏ | Rút lá đó |
 | Xoè bàn tay | Lật lá kế tiếp |
 
+Mọi thứ là 3D thật (Three.js): bộ bài bay thành một vành đai quanh **hỗn thiên nghi** bằng vàng khi bạn xào, xếp thành chồng có độ dày, xoè quạt, bay vòng cung vào vị trí và lật giữa không trung. Nét vàng trên lưng bài bắt sáng theo góc nhìn, và **bàn tay bạn (hoặc con chuột) là một ngọn đèn** rọi lên các lá. Model và ánh sáng môi trường được dựng bằng Blender.
+
 Sau khi lật hết, **Claude** luận giải theo đúng câu hỏi của bạn (streaming), và bạn có thể hỏi tiếp về trải bài. Bàn tay được vẽ thành một chòm sao vàng; nghiêng điện thoại thì các lá bài trôi nhẹ theo.
 
 Không có camera, không cấp quyền, hay không muốn giơ tay? Mọi thứ đều làm được bằng chạm, chuột, hoặc bàn phím (←/→ chọn lá, Enter rút/lật). Không có API key thì ứng dụng tự viết một bản luận giải ngoại tuyến từ ý nghĩa gốc của các lá.
@@ -42,16 +44,33 @@ Model: `claude-opus-5-5`, có bật fallback phía server khi model từ chối.
 
 ```
 src/main.ts      điều phối các pha: intro → xào → rút → lật → luận giải
-src/table.ts     78 lá bài (DOM + CSS transform) và mọi bố cục: chồng, xoáy, quạt, trải
+src/stage3d.ts   sân khấu Three.js: ánh sáng, model Blender, hỗn thiên nghi, bụi sao, đèn theo tay
+src/table.ts     78 lá bài 3D và mọi đội hình: quỹ đạo, chồng, quạt, trải (tính theo pixel màn hình)
 src/hands.ts     MediaPipe Hand Landmarker → con trỏ, chụm, xoè, tốc độ tay
 src/camera.ts    luồng camera và phép đổi toạ độ video → màn hình
 src/fx.ts        canvas phủ: chòm sao bàn tay, con trỏ, bụi vàng
 src/reading.ts   gọi Claude (Anthropic SDK, streaming) + bản luận giải ngoại tuyến
 src/cards.ts     78 lá: tên Việt, từ khoá xuôi/ngược, các kiểu trải bài
 worker/          proxy tuỳ chọn cho API key
+blender/         script dựng model + bản đồ ánh sáng
 ```
 
-Nhận diện tay chạy hoàn toàn trên máy (WASM + model tự host, không CDN); hình ảnh camera không rời khỏi thiết bị. Trên máy có GPU chậm, ứng dụng tự đo và chuyển sang chạy bằng CPU nếu nhanh hơn.
+## Tài sản 3D (Blender)
+
+`blender/build_assets.py` dựng mọi thứ bằng code, không có file `.blend` vẽ tay:
+
+- `public/models/card.glb` — lá bài bo góc, vát cạnh, ba vật liệu (mặt, lưng, viền vàng).
+- `public/models/armillary.glb` — hỗn thiên nghi: ba vòng lồng nhau có khắc vạch, vành chân trời 12 cung, trục, pha lê, mặt trời, mặt trăng, vỏ sao.
+- `public/env/altar.hdr` — bản đồ môi trường render bằng Cycles (softbox ấm, ánh tím, các đốm nến) để vàng có thứ mà phản chiếu.
+
+Các file kết quả đã được commit nên build web không cần Blender. Muốn sửa rồi dựng lại:
+
+```bash
+pip install bpy                      # hoặc: blender -b -P blender/build_assets.py
+python blender/build_assets.py
+```
+
+Nhận diện tay chạy hoàn toàn trên máy (WASM + model tự host, không CDN); hình ảnh camera không rời khỏi thiết bị. Trên máy có GPU chậm, ứng dụng tự đo và chuyển nhận diện tay sang CPU nếu nhanh hơn; nếu khung hình vẫn chậm, cảnh 3D tự giảm độ phân giải rồi tắt đổ bóng. Cần WebGL.
 
 Tham số URL tiện cho việc thử: `?seed=123` (xào bài cố định), `?debug` (lộ `window.__dbg`).
 
@@ -59,4 +78,5 @@ Tham số URL tiện cho việc thử: `?seed=123` (xào bài cố định), `?d
 
 - Ảnh bài: [metabismuth/tarot-json](https://github.com/metabismuth/tarot-json) (MIT) — bản scan bộ Rider–Waite–Smith, thuộc phạm vi công cộng tại Mỹ (chưa hẳn ở EU), đã chuyển sang WebP.
 - `public/models/hand_landmarker.task`: MediaPipe, Apache-2.0.
+- Model 3D và HDR: sinh từ `blender/build_assets.py` trong repo này.
 - Phông chữ: Cormorant Garamond, Be Vietnam Pro (OFL).

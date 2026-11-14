@@ -16,6 +16,7 @@ import { renderMarkdown } from "./md";
 import { aiAvailable, aiKey, describeDraw, offlineReading, ReadingError, streamTurn, usingProxy, type Turn } from "./reading";
 import { Entropy, mulberry32, shuffled } from "./rng";
 import { setSoundEnabled, sfx, unlockSound } from "./sound";
+import { Stage, type Anchor } from "./stage3d";
 import { Table } from "./table";
 
 type Phase = "intro" | "shuffle" | "draw" | "reveal" | "reading";
@@ -25,7 +26,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const camera = new Camera($<HTMLVideoElement>("cam"));
 const hands = new HandTracker(camera);
-const table = new Table($("table"));
+const stage = new Stage($<HTMLCanvasElement>("three"));
+const table = new Table($("table"), stage);
 const fx = new Fx($<HTMLCanvasElement>("fx"));
 
 const prefs = {
@@ -136,6 +138,15 @@ async function startCamera() {
 
 async function begin(withCamera: boolean) {
   unlockSound();
+  $<HTMLButtonElement>("btn-start").disabled = true;
+  try {
+    await stage.ready;
+  } catch {
+    toast("Không tải được cảnh 3D. Hãy tải lại trang.");
+    return;
+  } finally {
+    $<HTMLButtonElement>("btn-start").disabled = false;
+  }
   question = $<HTMLTextAreaElement>("question").value;
   // iOS only hands out motion data after an explicit, gesture-initiated request.
   const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
@@ -148,7 +159,6 @@ async function begin(withCamera: boolean) {
   progress = 0;
   energy = 0;
   table.build(CARDS.map((card) => ({ card, reversed: false })), spread);
-  table.pile(true);
   setPhase("shuffle");
 }
 
@@ -198,6 +208,7 @@ function pick() {
   const at = table.pickHovered();
   if (!at) return;
   sfx.pick();
+  stage.kick(0.35);
   fx.burst(at.x, at.y, 22, 0.6);
   updateHint();
   if (table.picked === spread.positions.length) {
@@ -218,6 +229,7 @@ function flip(slot: number): boolean {
   const r = table.flip(slot);
   if (!r) return false;
   sfx.flip();
+  stage.kick(1);
   fx.burst(r.x, r.y, 60, 1);
   const mine = run;
   if (table.allFlipped) setTimeout(() => mine === run && void startReading(), 1700);
@@ -360,8 +372,7 @@ function restart() {
   abort?.abort();
   showFocus(-1);
   $("sheet").hidden = true;
-  $("table").replaceChildren();
-  table.deckVisible = false;
+  table.clear();
   setPhase("intro");
 }
 $("btn-again").onclick = restart;
@@ -396,6 +407,7 @@ settings.addEventListener("close", () => {
 // ---- pointer input (works everywhere; the hand is an addition, not a requirement)
 
 const tableEl = $("table");
+let mouse: { x: number; y: number; pinch: boolean } | null = null; // doubles as the lantern when no hand is tracked
 let lastPointer: { x: number; y: number; t: number } | null = null;
 
 addEventListener("pointermove", (e) => {
@@ -411,6 +423,7 @@ addEventListener("pointermove", (e) => {
     table.hoverAt(e.clientX, e.clientY);
   }
   if (e.pointerType === "mouse") {
+    mouse = { x: e.clientX, y: e.clientY, pinch: e.buttons > 0 };
     tilt.tx = (e.clientX / innerWidth - 0.5) * 2;
     tilt.ty = (e.clientY / innerHeight - 0.5) * 2;
   }
@@ -471,7 +484,7 @@ function onHand(h: HandState) {
 
 // ---- parallax: cards hang in space while the phone (or mouse) moves ---------
 
-const tilt = { tx: 0, ty: 0, x: 0, y: 0, ax: 0, ay: 0, base: null as { b: number; g: number } | null };
+const tilt = { tx: 0, ty: 0, x: 0, y: 0, base: null as { b: number; g: number } | null };
 addEventListener("deviceorientation", (e) => {
   if (e.beta == null || e.gamma == null) return;
   tilt.base ??= { b: e.beta, g: e.gamma };
@@ -480,6 +493,16 @@ addEventListener("deviceorientation", (e) => {
 });
 
 // ---- main loop -------------------------------------------------------------
+
+/** Where the armillary hangs in each phase. */
+function armillaryAnchor(): Anchor {
+  const W = innerWidth;
+  const H = innerHeight;
+  const m = Math.min(W, H);
+  if (phase === "intro") return { x: W / 2, y: H / 2, z: -260, r: Math.max(m * 0.5, Math.min(W * 0.36, H * 0.6)) };
+  if (phase === "shuffle" && !settling) return { x: W / 2, y: H / 2, z: 0, r: m * 0.17 };
+  return table.backdrop();
+}
 
 let lastFrame = 0;
 function frame(now: number) {
@@ -497,9 +520,9 @@ function frame(now: number) {
     if (h.present) entropy.mixFloat(h.x * 3.1 + h.y * 7.7 + now);
     progress = Math.min(1, progress + energy * dt * 0.4);
     $("meter-arc").style.strokeDashoffset = String(326.7 * (1 - progress));
+    table.swirl(energy);
     if (now - lastSwirl > 130) {
       lastSwirl = now;
-      table.swirl(energy);
       if (energy > 0.25) sfx.rustle();
     }
     if (now - lastSample > 300) {
@@ -511,13 +534,9 @@ function frame(now: number) {
 
   tilt.x += (tilt.tx - tilt.x) * Math.min(1, dt * 4);
   tilt.y += (tilt.ty - tilt.y) * Math.min(1, dt * 4);
-  // Only touch the transform while it is actually changing, so the browser can
-  // re-rasterize cards crisply once things come to rest.
-  if (Math.abs(tilt.x - tilt.ax) + Math.abs(tilt.y - tilt.ay) > 0.004) {
-    tilt.ax = tilt.x;
-    tilt.ay = tilt.y;
-    tableEl.style.transform = `perspective(1400px) translate(${-tilt.x * 14}px, ${-tilt.y * 10}px) rotateY(${tilt.x * 3.5}deg) rotateX(${-tilt.y * 3}deg)`;
-  }
+  table.update(dt);
+  stage.setArmillary(armillaryAnchor(), phase === "shuffle" ? 1 + energy * 9 : phase === "intro" ? 0.6 : 0.8);
+  stage.render(now, dt, tilt, h.present ? h : mouse);
 
   fx.frame(now, camera.active ? h : null);
   requestAnimationFrame(frame);
@@ -529,11 +548,12 @@ addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = window.setTimeout(() => {
     fx.resize();
+    stage.resize();
     if (phase !== "intro") table.relayout();
   }, 120);
 });
 
 // `?debug` exposes internals for automated tests (e.g. scripting the hand).
 if (new URLSearchParams(location.search).has("debug")) {
-  Object.assign(window, { __dbg: { hands, table, get progress() { return progress; }, get energy() { return energy; } } });
+  Object.assign(window, { __dbg: { hands, table, stage, get progress() { return progress; }, get energy() { return energy; } } });
 }
