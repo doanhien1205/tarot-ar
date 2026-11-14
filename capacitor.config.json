@@ -1,0 +1,9 @@
+{
+  "appId": "dev.huyenanh.tarot",
+  "appName": "Huyền Ảnh",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0b0920"
+  }
+}

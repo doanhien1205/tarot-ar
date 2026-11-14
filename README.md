@@ -40,6 +40,17 @@ Model: `claude-opus-5-5`, có bật fallback phía server khi model từ chối.
 
 `.github/workflows/deploy.yml` build và đẩy lên GitHub Pages mỗi lần push vào `main`. Cần bật một lần: **Settings → Pages → Source: GitHub Actions**. Nếu dùng proxy, thêm repository variable `VITE_AI_PROXY_URL`.
 
+## Bản native cho iPhone (Capacitor)
+
+Thư mục `ios/` là một project Xcode bọc bản web trong WKWebView, đã khai báo quyền camera và cảm biến chuyển động. Cần máy Mac có Xcode.
+
+```bash
+npm install
+npm run ios        # build web, đồng bộ vào ios/, mở Xcode
+```
+
+Trong Xcode: chọn target **App → Signing & Capabilities**, chọn Team (Apple ID cá nhân miễn phí cũng được; nếu Xcode báo trùng thì đổi Bundle Identifier), cắm iPhone, chọn máy ở thanh trên cùng rồi bấm ▶. Lần đầu cần bật Developer Mode trên iPhone (Cài đặt → Quyền riêng tư & Bảo mật) và tin cậy chứng chỉ (Cài đặt → Cài đặt chung → Quản lý VPN & Thiết bị). Sau khi đã ký một lần, `npm run ios:run` build và cài thẳng từ dòng lệnh.
+
 ## Cấu trúc
 
 ```
