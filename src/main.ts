@@ -52,6 +52,8 @@ let history: Turn[] = [];
 let transcript = ""; // markdown shown in the sheet
 let abort: AbortController | null = null;
 let busy = false;
+let lastFlipAt = 0;
+let revealAt = 0;
 let run = 0; // bumped on every new reading, so stale timers and awaits can bail out
 
 // ---- small UI helpers ------------------------------------------------------
@@ -217,6 +219,7 @@ function pick() {
       if (mine !== run) return;
       table.dismissDeck();
       table.layoutSpread("reveal");
+      revealAt = performance.now();
       setPhase("reveal");
     }, 700);
   }
@@ -228,6 +231,7 @@ function pick() {
 function flip(slot: number): boolean {
   const r = table.flip(slot);
   if (!r) return false;
+  lastFlipAt = performance.now();
   sfx.flip();
   stage.kick(1);
   fx.burst(r.x, r.y, 60, 1);
@@ -472,7 +476,11 @@ function onHand(h: HandState) {
     table.hoverAt(h.x, h.y);
     if (h.pinchStart) pick();
   } else if (phase === "reveal") {
-    if (h.palmStart) {
+    // An open palm held up turns the cards over one after another. This reads
+    // the pose itself (not a one-off event), so a hand that was already open
+    // when the cards landed still works.
+    const t = performance.now();
+    if (h.palmMs > 280 && t - lastFlipAt > 1000 && t - revealAt > 600) {
       const next = table.nextUnflipped();
       if (next >= 0) flip(next);
     } else if (h.pinchStart) {

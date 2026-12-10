@@ -86,6 +86,15 @@ export class Fx {
       c.beginPath();
       c.arc(hand.x, hand.y, r, 0, Math.PI * 2);
       c.stroke();
+      // Open palm: a wide ring sweeps closed around the palm while the pose is held.
+      if (hand.palmMs > 0) {
+        const p = hand.points[9];
+        c.strokeStyle = `rgba(${GOLD}, 0.9)`;
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.arc(p.x, p.y, 54, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, hand.palmMs / 280));
+        c.stroke();
+      }
       if (Math.random() < 0.5 + hand.speed) this.trail(hand.x, hand.y);
     }
 

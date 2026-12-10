@@ -17,7 +17,7 @@ export interface HandState {
   pinchAmount: number; // 0 fingers apart … 1 touching, for visual feedback
   closing: boolean; // fingers are nearly together: the cursor should hold still
   palm: boolean;
-  palmStart: boolean; // true once when an open palm has been held
+  palmMs: number; // how long the palm has been open, ms (0 when it isn't)
   speed: number; // viewport-heights per second, smoothed
   points: { x: number; y: number }[]; // 21 landmarks in viewport px
 }
@@ -36,6 +36,8 @@ const dist = (a: P3, b: P3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 // Thumb-tip to index-tip distance, as a fraction of the wrist → middle-knuckle
 // length. The landmarks sit inside the fingertips, so two fingers that are
 // actually touching still measure about 0.2–0.35.
+const FINGERS = [[5, 6, 8], [9, 10, 12], [13, 14, 16], [17, 18, 20]]; // knuckle, middle joint, tip
+
 const PINCH_ON = 0.4;
 const PINCH_OFF = 0.58;
 const PINCH_NEAR = 0.62; // closer than this, freeze the cursor so the closing motion can't drag it off the card
@@ -47,13 +49,13 @@ export class HandTracker {
   private pinching = false;
   private ratio = 1;
   private palmSince = 0;
-  private palmFired = false;
+  private palmLost = 0;
   private prev: { x: number; y: number; t: number } | null = null;
   private frameMs = 33; // smoothed time between processed frames
   private lastRun = 0;
   readonly state: HandState = {
     present: false, x: 0, y: 0, pinch: false, pinchStart: false, pinchAmount: 0, closing: false,
-    palm: false, palmStart: false, speed: 0, points: [],
+    palm: false, palmMs: 0, speed: 0, points: [],
   };
 
   constructor(private camera: Camera) {}
@@ -130,7 +132,6 @@ export class HandTracker {
   update(now: number): HandState {
     const s = this.state;
     s.pinchStart = false;
-    s.palmStart = false;
     const video = this.camera.video;
     if (!this.landmarker || !this.camera.active || video.readyState < 2) {
       s.present = false;
@@ -162,6 +163,7 @@ export class HandTracker {
         s.pinchAmount = 0;
         s.closing = false;
         s.palm = false;
+        s.palmMs = 0;
         this.palmSince = 0;
         this.prev = null;
         s.speed *= 0.8;
@@ -190,22 +192,25 @@ export class HandTracker {
     s.closing = this.pinching || pinchRatio < PINCH_NEAR;
     s.pinchAmount = this.pinching ? 1 : Math.max(0, Math.min(1, (0.9 - pinchRatio) / (0.9 - PINCH_ON)));
 
-    // Open palm: four fingers extended (tip clearly farther from the wrist than its middle joint).
-    const extended = [[8, 6], [12, 10], [16, 14], [20, 18]].filter(
-      ([tip, pip]) => dist(g[tip], g[0]) > dist(g[pip], g[0]) * 1.18,
-    ).length;
-    const open = extended === 4 && pinchRatio > 0.75;
+    // Open palm: a finger counts as extended when it is roughly straight at its
+    // middle joint. Three of four is enough — the little finger rarely
+    // straightens fully, and the model often underestimates it.
+    const straight = FINGERS.filter(([mcp, pip, tip]) => {
+      const ax = g[pip].x - g[mcp].x, ay = g[pip].y - g[mcp].y, az = g[pip].z - g[mcp].z;
+      const bx = g[tip].x - g[pip].x, by = g[tip].y - g[pip].y, bz = g[tip].z - g[pip].z;
+      const cos = (ax * bx + ay * by + az * bz) / (Math.hypot(ax, ay, az) * Math.hypot(bx, by, bz) || 1);
+      return cos > 0.5; // bent less than 60°
+    }).length;
+    const open = straight >= 3 && !s.closing;
     if (open) {
       this.palmSince ||= now;
-      if (!this.palmFired && now - this.palmSince > 350) {
-        this.palmFired = true;
-        s.palmStart = true;
-      }
-    } else {
+      this.palmLost = 0;
+    } else if (this.palmSince && (this.palmLost ||= now) && now - this.palmLost > 220) {
+      // A frame or two of doubt doesn't reset the hold; a real change of pose does.
       this.palmSince = 0;
-      this.palmFired = false;
     }
     s.palm = open;
+    s.palmMs = this.palmSince ? now - this.palmSince : 0;
 
     s.points = lm.map((p) => this.camera.toScreen(p.x, p.y));
     const tx = (s.points[4].x + s.points[8].x) / 2;
