@@ -73,16 +73,16 @@ export class Fx {
       }
       c.shadowBlur = 0;
       // Cursor: a ring that closes when pinching
-      const r = hand.pinch ? 9 : 20;
+      const r = 22 - 14 * hand.pinchAmount; // the ring tightens as the fingers approach
       const glow = c.createRadialGradient(hand.x, hand.y, 0, hand.x, hand.y, 46);
-      glow.addColorStop(0, `rgba(${GOLD}, ${hand.pinch ? 0.5 : 0.22})`);
+      glow.addColorStop(0, `rgba(${GOLD}, ${0.2 + 0.35 * hand.pinchAmount})`);
       glow.addColorStop(1, `rgba(${GOLD}, 0)`);
       c.fillStyle = glow;
       c.beginPath();
       c.arc(hand.x, hand.y, 46, 0, Math.PI * 2);
       c.fill();
       c.strokeStyle = `rgba(${GOLD}, 0.95)`;
-      c.lineWidth = hand.pinch ? 3 : 1.5;
+      c.lineWidth = 1.5 + 1.8 * hand.pinchAmount;
       c.beginPath();
       c.arc(hand.x, hand.y, r, 0, Math.PI * 2);
       c.stroke();

@@ -14,6 +14,8 @@ export interface HandState {
   y: number;
   pinch: boolean;
   pinchStart: boolean; // true only on the frame the pinch begins
+  pinchAmount: number; // 0 fingers apart … 1 touching, for visual feedback
+  closing: boolean; // fingers are nearly together: the cursor should hold still
   palm: boolean;
   palmStart: boolean; // true once when an open palm has been held
   speed: number; // viewport-heights per second, smoothed
@@ -28,20 +30,29 @@ export const HAND_BONES: [number, number][] = [
   [13, 17], [17, 18], [18, 19], [19, 20], [0, 17],
 ];
 
-const dist = (a: NormalizedLandmark, b: NormalizedLandmark) => Math.hypot(a.x - b.x, a.y - b.y, (a.z - b.z) * 0.5);
+type P3 = { x: number; y: number; z: number };
+const dist = (a: P3, b: P3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+// Thumb-tip to index-tip distance, as a fraction of the wrist → middle-knuckle
+// length. The landmarks sit inside the fingertips, so two fingers that are
+// actually touching still measure about 0.2–0.35.
+const PINCH_ON = 0.4;
+const PINCH_OFF = 0.58;
+const PINCH_NEAR = 0.62; // closer than this, freeze the cursor so the closing motion can't drag it off the card
 
 export class HandTracker {
   private landmarker: HandLandmarker | null = null;
   private lastVideoTime = -1;
   private lastSeen = 0;
   private pinching = false;
+  private ratio = 1;
   private palmSince = 0;
   private palmFired = false;
   private prev: { x: number; y: number; t: number } | null = null;
   private frameMs = 33; // smoothed time between processed frames
   private lastRun = 0;
   readonly state: HandState = {
-    present: false, x: 0, y: 0, pinch: false, pinchStart: false,
+    present: false, x: 0, y: 0, pinch: false, pinchStart: false, pinchAmount: 0, closing: false,
     palm: false, palmStart: false, speed: 0, points: [],
   };
 
@@ -129,9 +140,12 @@ export class HandTracker {
     this.lastVideoTime = video.currentTime;
 
     let lm: NormalizedLandmark[] | undefined;
+    let world: P3[] | undefined;
     const t0 = performance.now();
     try {
-      lm = this.landmarker.detectForVideo(video, now).landmarks[0];
+      const result = this.landmarker.detectForVideo(video, now);
+      lm = result.landmarks[0];
+      world = result.worldLandmarks?.[0];
     } catch {
       lm = undefined;
     }
@@ -145,6 +159,8 @@ export class HandTracker {
       if (now - this.lastSeen > Math.max(250, this.frameMs * 2.5)) {
         s.present = false;
         s.pinch = this.pinching = false;
+        s.pinchAmount = 0;
+        s.closing = false;
         s.palm = false;
         this.palmSince = 0;
         this.prev = null;
@@ -154,20 +170,31 @@ export class HandTracker {
     }
     this.lastSeen = now;
 
-    const size = dist(lm[0], lm[9]) || 1e-3; // wrist → middle knuckle
-    const pinchRatio = dist(lm[4], lm[8]) / size;
+    // Measure the hand in metric 3D (world landmarks) when available: unlike
+    // image coordinates, those don't stretch with the video's aspect ratio or
+    // shrink when the hand points toward the lens. Fall back to the image
+    // landmarks with the aspect ratio corrected.
+    const aspect = (video.videoWidth || 1) / (video.videoHeight || 1);
+    const g: P3[] = world ?? lm.map((p) => ({ x: p.x * aspect, y: p.y, z: 0 }));
+    const size = dist(g[0], g[9]) || 1e-3; // wrist → middle knuckle
+    // Light smoothing takes the jitter out of the ratio without adding real lag.
+    const raw = dist(g[4], g[8]) / size;
+    this.ratio = s.present ? this.ratio + (raw - this.ratio) * 0.6 : raw;
+    const pinchRatio = Math.min(raw, this.ratio); // closing registers at once, opening is debounced
     // Hysteresis so a pinch doesn't flicker at the threshold.
     const wasPinching = this.pinching;
-    if (!wasPinching && pinchRatio < 0.28) this.pinching = true;
-    else if (wasPinching && pinchRatio > 0.45) this.pinching = false;
+    if (!wasPinching && pinchRatio < PINCH_ON) this.pinching = true;
+    else if (wasPinching && this.ratio > PINCH_OFF) this.pinching = false;
     s.pinchStart = this.pinching && !wasPinching;
     s.pinch = this.pinching;
+    s.closing = this.pinching || pinchRatio < PINCH_NEAR;
+    s.pinchAmount = this.pinching ? 1 : Math.max(0, Math.min(1, (0.9 - pinchRatio) / (0.9 - PINCH_ON)));
 
     // Open palm: four fingers extended (tip clearly farther from the wrist than its middle joint).
     const extended = [[8, 6], [12, 10], [16, 14], [20, 18]].filter(
-      ([tip, pip]) => dist(lm[tip], lm[0]) > dist(lm[pip], lm[0]) * 1.18,
+      ([tip, pip]) => dist(g[tip], g[0]) > dist(g[pip], g[0]) * 1.18,
     ).length;
-    const open = extended === 4 && pinchRatio > 0.7;
+    const open = extended === 4 && pinchRatio > 0.75;
     if (open) {
       this.palmSince ||= now;
       if (!this.palmFired && now - this.palmSince > 350) {
@@ -185,8 +212,14 @@ export class HandTracker {
     const ty = (s.points[4].y + s.points[8].y) / 2;
     // Light smoothing with a ~45 ms time constant, so the cursor doesn't lag on slow devices.
     const k = s.present ? 1 - Math.exp(-this.frameMs / 45) : 1;
-    s.x += (tx - s.x) * k;
-    s.y += (ty - s.y) * k;
+    if (!s.closing || !s.present) {
+      s.x += (tx - s.x) * k;
+      s.y += (ty - s.y) * k;
+    } else if (Math.hypot(tx - s.x, ty - s.y) > innerHeight * 0.09) {
+      // A held pinch that travels is a drag: follow, but only once it has clearly moved.
+      s.x += (tx - s.x) * k * 0.5;
+      s.y += (ty - s.y) * k * 0.5;
+    }
 
     const palmPt = s.points[9];
     if (this.prev) {
