@@ -1,93 +1,189 @@
+<div align="center">
+
+<img src="docs/media/icon.png" width="112" alt="Huyền Ảnh icon" />
+
 # Huyền Ảnh · Tarot AR
 
-Trải bài Tarot lơ lửng ngay trong căn phòng của bạn. Camera làm nền, 78 lá Rider–Waite–Smith nổi phía trên, và **bàn tay bạn là con trỏ**:
+**A tarot deck that floats in your room. Shuffle it with a wave, draw with a pinch, reveal with an open palm — then let Claude read the cards.**
 
-| Cử chỉ | Tác dụng |
-| --- | --- |
-| Khua tay trước ống kính | Xào bài (chuyển động của tay và nhiễu ảnh camera được trộn vào hạt giống xào bài) |
-| Chỉ vào một lá, chụm ngón cái + ngón trỏ | Rút lá đó |
-| Xoè bàn tay | Lật lá kế tiếp |
+[![Stars](https://img.shields.io/github/stars/doanhien1205/tarot-ar?style=for-the-badge&logo=github&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/stargazers)
+[![Forks](https://img.shields.io/github/forks/doanhien1205/tarot-ar?style=for-the-badge&logo=github&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/network/members)
+[![Last commit](https://img.shields.io/github/last-commit/doanhien1205/tarot-ar?style=for-the-badge&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/commits/main)
+[![Issues](https://img.shields.io/github/issues/doanhien1205/tarot-ar?style=for-the-badge&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/issues)
 
-Mọi thứ là 3D thật (Three.js): bộ bài bay thành một vành đai quanh **hỗn thiên nghi** bằng vàng khi bạn xào, xếp thành chồng có độ dày, xoè quạt, bay vòng cung vào vị trí và lật giữa không trung. Nét vàng trên lưng bài bắt sáng theo góc nhìn, và **bàn tay bạn (hoặc con chuột) là một ngọn đèn** rọi lên các lá. Model và ánh sáng môi trường được dựng bằng Blender.
+![Three.js](https://img.shields.io/badge/Three.js-0b0920?style=flat-square&logo=threedotjs&logoColor=f6dea0)
+![Blender](https://img.shields.io/badge/Blender-0b0920?style=flat-square&logo=blender&logoColor=f6dea0)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-0b0920?style=flat-square&logo=mediapipe&logoColor=f6dea0)
+![Claude](https://img.shields.io/badge/Claude-0b0920?style=flat-square&logo=anthropic&logoColor=f6dea0)
+![TypeScript](https://img.shields.io/badge/TypeScript-0b0920?style=flat-square&logo=typescript&logoColor=f6dea0)
+![Vite](https://img.shields.io/badge/Vite-0b0920?style=flat-square&logo=vite&logoColor=f6dea0)
+![Capacitor](https://img.shields.io/badge/Capacitor-0b0920?style=flat-square&logo=capacitor&logoColor=f6dea0)
 
-Sau khi lật hết, **Claude** luận giải theo đúng câu hỏi của bạn (streaming), và bạn có thể hỏi tiếp về trải bài. Bàn tay được vẽ thành một chòm sao vàng; nghiêng điện thoại thì các lá bài trôi nhẹ theo.
+[Demo](#-demo) · [Gestures](#-gestures) · [Quick start](#-quick-start) · [iPhone app](#-native-iphone-app) · [How it works](#-how-it-works) · [Tiếng Việt](README.vi.md)
 
-Không có camera, không cấp quyền, hay không muốn giơ tay? Mọi thứ đều làm được bằng chạm, chuột, hoặc bàn phím (←/→ chọn lá, Enter rút/lật). Không có API key thì ứng dụng tự viết một bản luận giải ngoại tuyến từ ý nghĩa gốc của các lá.
+<br />
 
-## Chạy thử
+<img src="docs/media/demo.gif" width="860" alt="A full reading: the deck orbits a golden armillary sphere, fans out, three cards are drawn and turned over, and the reading appears" />
+
+<sub>A full three-card reading, sped up. Recorded in the browser without a camera; with one, your room is the backdrop.</sub>
+
+</div>
+
+---
+
+## ✨ What is this?
+
+Huyền Ảnh (*"mystic image"*) is a web app — and a native iPhone app — that puts all 78 cards of the Rider–Waite–Smith deck in the air in front of you. The camera is the backdrop, **your hand is the cursor**, and the deck is real 3D: cards orbit a golden armillary sphere while you shuffle, gather into a stack with thickness, fan out, arc into place and turn over in mid-air.
+
+When the last card is face up, **Claude** streams a reading written for your question, and you can keep asking about the spread.
+
+No camera? No API key? Every step also works by touch, mouse or keyboard, and the app writes an offline reading from the cards' own meanings.
+
+## 🖐 Gestures
+
+| Gesture | What it does |
+| :-- | :-- |
+| 👋 **Wave** in front of the lens | Shuffles. The harder you stir, the faster the deck orbits. Your hand's motion and the camera's sensor noise are mixed into the shuffle seed. |
+| 🤏 **Point, then pinch** thumb and index | Draws the card under the cursor. The cursor ring tightens as your fingers close. |
+| ✋ **Hold an open palm** | Turns the cards over, one after another. A ring sweeps closed around your palm first. |
+| 📱 **Tilt** the phone, or move the mouse | Real parallax: the camera shifts and the cards keep their depth. |
+
+Your hand is drawn as a golden constellation, and it carries a light: the foil on the card backs glints as you move over it.
+
+## 🎬 Demo
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/shuffle.jpg" alt="The deck orbiting the armillary sphere" /><p align="center"><b>Shuffle</b> · 78 cards orbit the armillary</p></td>
+    <td width="50%"><img src="docs/media/fan.jpg" alt="The deck fanned out with one card lifted" /><p align="center"><b>Draw</b> · the card you point at lifts out of the fan</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/reading.jpg" alt="Three revealed cards beside the reading panel" /><p align="center"><b>Read</b> · the interpretation streams in beside the cards</p></td>
+    <td><img src="docs/media/focus.jpg" alt="One card enlarged with its keywords" /><p align="center"><b>Look closer</b> · tap any card to study it</p></td>
+  </tr>
+</table>
+
+<div align="center">
+<img src="docs/media/phone.jpg" width="860" alt="Four phone screens: intro, drawing from the fan, the reading, and a card enlarged" />
+<br /><sub>On a phone: intro, draw, reading, and a card up close.</sub>
+</div>
+
+## 🔮 Features
+
+- **Hands-free ritual** — on-device hand tracking with MediaPipe; no video ever leaves your device.
+- **True 3D table** — Three.js scene with PBR gold, soft shadows, drifting dust and a light that follows your hand.
+- **Readings by Claude** — streamed, grounded in the cards you drew and their positions, with follow-up questions.
+- **Works without anything** — no camera, no key, no hands: touch, mouse and keyboard (`←` `→` `Enter`) cover every step, with an offline reading as fallback.
+- **Three spreads** — one card, past · present · future, and a five-card cross. Reversed cards are optional.
+- **Blender-built assets** — the card, the armillary and the lighting are generated by one Python script.
+- **Runs anywhere** — a static site, plus a Capacitor shell for a native iPhone build.
+- **Adapts to the device** — picks the faster of GPU and CPU for hand tracking, and steps render quality down if frames get slow.
+- **Vietnamese first** — interface, card names and 156 upright and reversed keyword sets are written in Vietnamese.
+
+## 🚀 Quick start
 
 ```bash
+git clone https://github.com/doanhien1205/tarot-ar.git
+cd tarot-ar
 npm install
-npm run dev        # http://localhost:5173
+npm run dev          # http://localhost:5173
 ```
 
-Camera chỉ hoạt động trên `localhost` hoặc HTTPS. Để thử trên điện thoại, hãy deploy (bên dưới) hoặc dùng một tunnel HTTPS.
+The camera only works on `localhost` or over HTTPS. `npm run build` type-checks and writes the static site to `dist/`.
+
+### Readings by Claude
+
+Pick one:
+
+1. **Bring your own key** — open ⚙︎ in the app and paste an Anthropic API key. It stays in that browser's `localStorage` and is sent only to the Anthropic API.
+2. **Host a proxy** — deploy the Cloudflare Worker in [`worker/`](worker/) and build with `VITE_AI_PROXY_URL=https://<your-worker>.workers.dev`, so visitors need no key. Tighten `ALLOWED_ORIGINS` and add rate limiting first: anyone who can call the proxy spends your credits.
+
+The model is `claude-opus-5-5` with server-side refusal fallback. The prompt lives in [`src/reading.ts`](src/reading.ts).
+
+## 📱 Native iPhone app
+
+The [`ios/`](ios/) folder is an Xcode project (Capacitor, Swift Package Manager) that wraps the web build, with camera and motion permissions declared.
 
 ```bash
-npm run build      # kiểm tra kiểu + build ra dist/
+npm run ios          # build the web app, sync it into ios/, open Xcode
 ```
 
-## Luận giải bằng Claude
+In Xcode choose a Team under **App → Signing & Capabilities**, plug in the phone and press ▶. After the first signed build, `npm run ios:run` installs straight from the terminal. Details are in the [Vietnamese guide](README.vi.md#bản-native-cho-iphone-capacitor).
 
-Hai cách, chọn một:
+## 🧠 How it works
 
-1. **Key của người dùng** — mở ⚙︎ Cài đặt, dán Anthropic API key. Key chỉ nằm trong `localStorage` của trình duyệt đó và được gửi thẳng tới API của Anthropic.
-2. **Proxy giữ key** — deploy `worker/` (Cloudflare Worker) rồi build với `VITE_AI_PROXY_URL=https://<worker>.workers.dev`. Khách vào trang không cần key. Xem ghi chú đầu file `worker/index.js`; nhớ sửa `ALLOWED_ORIGINS` trong `worker/wrangler.toml` và đặt giới hạn tần suất, vì ai gọi được proxy là tiêu tiền của bạn.
+```mermaid
+flowchart LR
+  cam([Camera]) --> mp[MediaPipe<br/>Hand Landmarker]
+  mp --> g{{Gestures<br/>wave · pinch · palm}}
+  touch([Touch · mouse · keys]) --> flow
+  g --> flow[Phase machine<br/>shuffle → draw → reveal → read]
+  flow --> table[Table<br/>layout in screen pixels]
+  table --> stage[Three.js stage<br/>cards · armillary · light]
+  blender[(Blender script<br/>GLB + HDR)] -.-> stage
+  flow --> read[Reading]
+  read --> claude([Claude API<br/>streaming])
+  read --> offline([Offline reading])
+```
 
-Model: `claude-opus-5-5`, có bật fallback phía server khi model từ chối. Prompt nằm ở `src/reading.ts`.
+- **Layout stays simple.** The camera is placed so the `z = 0` plane maps one world unit to one CSS pixel. Every formation is computed in screen pixels, which keeps hit-testing and the DOM labels trivial; depth is added on top.
+- **Gestures are measured in 3D.** Pinch and palm use MediaPipe's metric world landmarks, so they don't change with the video's aspect ratio or with the hand pointing at the lens.
+- **Everything is self-hosted.** The WASM runtime, the hand model, the fonts and the 3D assets ship with the app; there is no CDN at runtime.
 
-## Deploy
+| | |
+| :-- | :-- |
+| [`src/main.ts`](src/main.ts) | Phase machine and input wiring |
+| [`src/table.ts`](src/table.ts) | The 78 cards and every formation: orbit, stack, fan, spread |
+| [`src/stage3d.ts`](src/stage3d.ts) | Three.js renderer, lighting, armillary, dust, hand light |
+| [`src/hands.ts`](src/hands.ts) | Hand tracking → cursor, pinch, palm, speed |
+| [`src/reading.ts`](src/reading.ts) | Claude streaming and the offline reading |
+| [`src/cards.ts`](src/cards.ts) | Card names, keywords and spreads |
+| [`blender/build_assets.py`](blender/build_assets.py) | Generates the 3D models and the environment map |
+| [`worker/`](worker/) | Optional API-key proxy |
 
-`.github/workflows/deploy.yml` build và đẩy lên GitHub Pages mỗi lần push vào `main`. Cần bật một lần: **Settings → Pages → Source: GitHub Actions**. Nếu dùng proxy, thêm repository variable `VITE_AI_PROXY_URL`.
+## 🎨 Built in Blender, by script
 
-## Bản native cho iPhone (Capacitor)
+<img align="right" src="docs/media/armillary.jpg" width="380" alt="The armillary sphere rendered in Blender Cycles" />
 
-Thư mục `ios/` là một project Xcode bọc bản web trong WKWebView, đã khai báo quyền camera và cảm biến chuyển động. Cần máy Mac có Xcode.
+There is no hand-modelled `.blend` file. [`blender/build_assets.py`](blender/build_assets.py) builds everything from code:
+
+- **`card.glb`** — a rounded, bevelled card with separate face, back and gilt-edge materials.
+- **`armillary.glb`** — three engraved gimbal rings, a horizon band with twelve house markers, a polar axis, a faceted crystal, a sun, a moon and a shell of stars.
+- **`altar.hdr`** — an environment map rendered in Cycles: warm softbox, violet fill and candle points, so the gold has something to reflect.
+
+The outputs are committed, so the web build never needs Blender. To change them:
 
 ```bash
-npm install
-npm run ios        # build web, đồng bộ vào ios/, mở Xcode
-```
-
-Trong Xcode: chọn target **App → Signing & Capabilities**, chọn Team (Apple ID cá nhân miễn phí cũng được; nếu Xcode báo trùng thì đổi Bundle Identifier), cắm iPhone, chọn máy ở thanh trên cùng rồi bấm ▶. Lần đầu cần bật Developer Mode trên iPhone (Cài đặt → Quyền riêng tư & Bảo mật) và tin cậy chứng chỉ (Cài đặt → Cài đặt chung → Quản lý VPN & Thiết bị). Sau khi đã ký một lần, `npm run ios:run` build và cài thẳng từ dòng lệnh.
-
-## Cấu trúc
-
-```
-src/main.ts      điều phối các pha: intro → xào → rút → lật → luận giải
-src/stage3d.ts   sân khấu Three.js: ánh sáng, model Blender, hỗn thiên nghi, bụi sao, đèn theo tay
-src/table.ts     78 lá bài 3D và mọi đội hình: quỹ đạo, chồng, quạt, trải (tính theo pixel màn hình)
-src/hands.ts     MediaPipe Hand Landmarker → con trỏ, chụm, xoè, tốc độ tay
-src/camera.ts    luồng camera và phép đổi toạ độ video → màn hình
-src/fx.ts        canvas phủ: chòm sao bàn tay, con trỏ, bụi vàng
-src/reading.ts   gọi Claude (Anthropic SDK, streaming) + bản luận giải ngoại tuyến
-src/cards.ts     78 lá: tên Việt, từ khoá xuôi/ngược, các kiểu trải bài
-worker/          proxy tuỳ chọn cho API key
-blender/         script dựng model + bản đồ ánh sáng
-```
-
-## Tài sản 3D (Blender)
-
-`blender/build_assets.py` dựng mọi thứ bằng code, không có file `.blend` vẽ tay:
-
-- `public/models/card.glb` — lá bài bo góc, vát cạnh, ba vật liệu (mặt, lưng, viền vàng).
-- `public/models/armillary.glb` — hỗn thiên nghi: ba vòng lồng nhau có khắc vạch, vành chân trời 12 cung, trục, pha lê, mặt trời, mặt trăng, vỏ sao.
-- `public/env/altar.hdr` — bản đồ môi trường render bằng Cycles (softbox ấm, ánh tím, các đốm nến) để vàng có thứ mà phản chiếu.
-
-Các file kết quả đã được commit nên build web không cần Blender. Muốn sửa rồi dựng lại:
-
-```bash
-pip install bpy                      # hoặc: blender -b -P blender/build_assets.py
+pip install bpy
 python blender/build_assets.py
 ```
 
-Nhận diện tay chạy hoàn toàn trên máy (WASM + model tự host, không CDN); hình ảnh camera không rời khỏi thiết bị. Trên máy có GPU chậm, ứng dụng tự đo và chuyển nhận diện tay sang CPU nếu nhanh hơn; nếu khung hình vẫn chậm, cảnh 3D tự giảm độ phân giải rồi tắt đổ bóng. Cần WebGL.
+<br clear="right" />
 
-Tham số URL tiện cho việc thử: `?seed=123` (xào bài cố định), `?debug` (lộ `window.__dbg`).
+## 🗺 Roadmap
 
-## Nguồn & giấy phép
+- [ ] Tune gesture thresholds across more hands, lighting and devices
+- [ ] Measure and optimise frame rate on mid-range Android phones
+- [ ] Save and share a reading as an image
+- [ ] English interface and card text
+- [ ] Place the spread on a real surface with WebXR hit-testing
 
-- Ảnh bài: [metabismuth/tarot-json](https://github.com/metabismuth/tarot-json) (MIT) — bản scan bộ Rider–Waite–Smith, thuộc phạm vi công cộng tại Mỹ (chưa hẳn ở EU), đã chuyển sang WebP.
-- `public/models/hand_landmarker.task`: MediaPipe, Apache-2.0.
-- Model 3D và HDR: sinh từ `blender/build_assets.py` trong repo này.
-- Phông chữ: Cormorant Garamond, Be Vietnam Pro (OFL).
+## ⭐ Star history
+
+If the cards spoke to you, a star helps other people find the project.
+
+<div align="center">
+
+[![Star history](https://api.star-history.com/svg?repos=doanhien1205/tarot-ar&type=Date)](https://star-history.com/#doanhien1205/tarot-ar&Date)
+
+</div>
+
+## 🙏 Credits
+
+- Card scans: [metabismuth/tarot-json](https://github.com/metabismuth/tarot-json) (MIT). The Rider–Waite–Smith deck is in the public domain in the US, though not yet everywhere in the EU.
+- Hand tracking: [MediaPipe](https://developers.google.com/mediapipe) Hand Landmarker (Apache-2.0).
+- Rendering: [Three.js](https://threejs.org). Assets: [Blender](https://www.blender.org).
+- Readings: [Claude](https://www.anthropic.com/claude) by Anthropic.
+- Fonts: Cormorant Garamond and Be Vietnam Pro (OFL).
+
+Tarot here is a mirror for reflection, not a prediction. Decisions about health, law or money belong with people qualified to advise on them.

@@ -2,9 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    # The feature branch is listed so the PR can be tried on a phone before merging;
-    # drop it once the PR is merged.
-    branches: [main, claude/gifted-maxwell-xybydi]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
