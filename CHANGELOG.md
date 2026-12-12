@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-12
+
+### Added
+
+- Record the ritual as a video (camera, cards, labels and your question
+  composited on-device), then save it or pass it to the system share sheet.
+- A journal of past readings, stored in the browser and usable offline.
+- Sign in with Google (Firebase Auth) to keep the journal in your account.
+- A public community feed: post a reading, optionally with your question, and
+  remove it at any time. Access is enforced by `firestore.rules`.
+
 ## [1.0.0] - 2026-12-12
 
 First public release.
@@ -27,4 +38,5 @@ First public release.
 - Adaptive performance: picks the faster of GPU and CPU for hand tracking and
   steps render quality down on slow devices.
 
+[1.1.0]: https://github.com/doanhien1205/tarot-ar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/doanhien1205/tarot-ar/releases/tag/v1.0.0

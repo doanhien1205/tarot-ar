@@ -12,8 +12,12 @@ import { Camera } from "./camera";
 import { CARDS, SPREADS, type Drawn, type Spread } from "./cards";
 import { Fx } from "./fx";
 import { HandTracker, type HandState } from "./hands";
-import { renderMarkdown } from "./md";
+import { cloudConfigured, initHub, openHub, openPublish } from "./hub";
+import { journal, newId, type SavedReading } from "./journal";
+import { renderTranscript } from "./md";
+import { saveReading as saveToCloud } from "./cloud";
 import { aiAvailable, aiKey, describeDraw, offlineReading, ReadingError, streamTurn, usingProxy, type Turn } from "./reading";
+import { Recorder, shareVideo } from "./recorder";
 import { Entropy, mulberry32, shuffled } from "./rng";
 import { setSoundEnabled, sfx, unlockSound } from "./sound";
 import { Stage, type Anchor } from "./stage3d";
@@ -28,11 +32,14 @@ const camera = new Camera($<HTMLVideoElement>("cam"));
 const hands = new HandTracker(camera);
 const stage = new Stage($<HTMLCanvasElement>("three"));
 const table = new Table($("table"), stage);
-const fx = new Fx($<HTMLCanvasElement>("fx"));
+const fxCanvas = $<HTMLCanvasElement>("fx");
+const fx = new Fx(fxCanvas);
 
 const prefs = {
   get reversed() { return localStorage.getItem("huyen-anh.reversed") !== "0"; },
   set reversed(v: boolean) { localStorage.setItem("huyen-anh.reversed", v ? "1" : "0"); },
+  get record() { return localStorage.getItem("huyen-anh.record") === "1"; },
+  set record(v: boolean) { localStorage.setItem("huyen-anh.record", v ? "1" : "0"); },
   get sound() { return localStorage.getItem("huyen-anh.sound") !== "0"; },
   set sound(v: boolean) { localStorage.setItem("huyen-anh.sound", v ? "1" : "0"); },
 };
@@ -52,6 +59,9 @@ let history: Turn[] = [];
 let transcript = ""; // markdown shown in the sheet
 let abort: AbortController | null = null;
 let busy = false;
+let current: SavedReading | null = null; // the reading on screen, once it exists
+let videoBlob: Blob | null = null;
+const recorder = new Recorder();
 let lastFlipAt = 0;
 let revealAt = 0;
 let run = 0; // bumped on every new reading, so stale timers and awaits can bail out
@@ -157,6 +167,11 @@ async function begin(withCamera: boolean) {
   else if (!camera.active) setStatus("Camera tắt · chạm để chơi");
 
   run++;
+  prefs.record = Recorder.supported && $<HTMLInputElement>("opt-record").checked;
+  videoBlob = null;
+  $("btn-video").hidden = true;
+  if (prefs.record) $("rec").hidden = !recorder.start();
+
   entropy = new Entropy();
   progress = 0;
   energy = 0;
@@ -261,7 +276,7 @@ const readingEl = $("reading");
 
 function renderReading(pending = false) {
   readingEl.innerHTML =
-    renderMarkdown(transcript).replace(/<p>&gt;&gt; (.*?)<\/p>/g, '<p class="you">$1</p>') +
+    renderTranscript(transcript) +
     (pending ? `<p class="pending">Đang chiêm nghiệm các lá bài…</p>` : "");
 }
 
@@ -287,7 +302,19 @@ async function runOffline(reason?: string) {
   notice.querySelector("button")!.onclick = openSettings;
   notice.hidden = false;
   abort = new AbortController();
+  const mine = run;
   await typeOut(offlineReading(question, table.drawn), abort.signal);
+  if (mine === run) persist("offline");
+}
+
+/** Keep the reading on screen in the journal (and in the account, when signed in). */
+function persist(source: SavedReading["source"]) {
+  if (!current || !transcript.trim()) return;
+  current.reading = transcript.trim();
+  current.source = source;
+  journal.upsert(current);
+  void saveToCloud(current).catch(() => {});
+  $("btn-publish").hidden = !cloudConfigured;
 }
 
 async function runAI(userText: string) {
@@ -306,6 +333,7 @@ async function runAI(userText: string) {
       renderReading();
     }, abort.signal);
     transcript += "\n\n";
+    persist("claude");
   } catch (err) {
     history.pop(); // the user turn that got no answer
     transcript = base;
@@ -332,6 +360,21 @@ async function startReading() {
   history = [];
   transcript = "";
   readingEl.innerHTML = "";
+  current = {
+    id: newId(), createdAt: Date.now(), question: question.trim(), spreadId: spread.id,
+    cards: table.drawn.map((d) => ({ id: d.card.id, reversed: d.reversed })), reading: "", source: "offline",
+  };
+  $("btn-publish").hidden = true;
+  // Let the video run on a moment so it ends on the finished spread, then wrap it up.
+  if (recorder.recording) {
+    const mine = run;
+    setTimeout(async () => {
+      if (mine !== run) return;
+      videoBlob = await recorder.stop();
+      $("rec").hidden = true;
+      $("btn-video").hidden = !videoBlob;
+    }, 2600);
+  }
   const sheet = $("sheet");
   sheet.classList.remove("collapsed");
   sheet.hidden = false;
@@ -370,8 +413,26 @@ $("btn-copy").onclick = async () => {
   }
 };
 
+$("btn-video").onclick = async () => {
+  if (!videoBlob) return;
+  const cards = table.drawn.map((d) => d.card.vi + (d.reversed ? " (ngược)" : "")).join(" · ");
+  const outcome = await shareVideo(videoBlob, `Trải bài Tarot của mình trên Huyền Ảnh: ${cards}`);
+  if (outcome === "downloaded") toast("Đã lưu video về máy.", 2200);
+};
+$("btn-publish").onclick = () => current && current.reading && openPublish(current);
+$("btn-hub").onclick = () => openHub();
+initHub({ toast });
+$("record-row").hidden = !Recorder.supported;
+$<HTMLInputElement>("opt-record").checked = prefs.record;
+
 function restart() {
   run++;
+  recorder.discard();
+  $("rec").hidden = true;
+  $("btn-video").hidden = true;
+  $("btn-publish").hidden = true;
+  videoBlob = null;
+  current = null;
   settling = false;
   abort?.abort();
   showFocus(-1);
@@ -547,6 +608,15 @@ function frame(now: number) {
   stage.render(now, dt, tilt, h.present ? h : mouse);
 
   fx.frame(now, camera.active ? h : null);
+  if (recorder.recording) {
+    recorder.capture({
+      video: camera.active ? camera.video : null,
+      mirrored: camera.mirrored,
+      canvases: [stage.renderer.domElement, fxCanvas],
+      labels: table.labelInfo(),
+      caption: question.trim(),
+    });
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -563,5 +633,5 @@ addEventListener("resize", () => {
 
 // `?debug` exposes internals for automated tests (e.g. scripting the hand).
 if (new URLSearchParams(location.search).has("debug")) {
-  Object.assign(window, { __dbg: { hands, table, stage, get progress() { return progress; }, get energy() { return energy; } } });
+  Object.assign(window, { __dbg: { hands, table, stage, recorder, get videoBlob() { return videoBlob; }, get progress() { return progress; }, get energy() { return energy; } } });
 }

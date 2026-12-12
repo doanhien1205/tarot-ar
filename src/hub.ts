@@ -1,0 +1,287 @@
+// "Sổ bài": the journal of past readings and the community feed, plus the
+// account controls and the publish dialog. The journal works offline; the
+// rest appears only when a Firebase project is configured.
+
+import { CARDS, cardImage, SPREADS } from "./cards";
+import * as cloud from "./cloud";
+import { journal, type SavedReading } from "./journal";
+import { excerpt, renderTranscript } from "./md";
+
+type Tab = "journal" | "community";
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const SESSION_FLAG = "huyen-anh.signed-in";
+
+let toast: (msg: string, ms?: number) => void = () => {};
+let tab: Tab = "journal";
+let watching = false;
+let token = 0; // discards list results that arrive after the tab changed
+
+const cardById = new Map(CARDS.map((c) => [c.id, c]));
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", text = "") => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+};
+
+const when = (ms: number) =>
+  new Date(ms).toLocaleDateString("vi-VN", { day: "numeric", month: "long", year: "numeric" });
+
+// ---- account ---------------------------------------------------------------
+
+function ensureWatching() {
+  if (watching || !cloud.cloudConfigured) return;
+  watching = true;
+  cloud
+    .watchAccount((account) => {
+      if (account) localStorage.setItem(SESSION_FLAG, "1");
+      else localStorage.removeItem(SESSION_FLAG);
+      renderAccount();
+      if (account) void syncLocalToCloud();
+      if ($<HTMLDialogElement>("hub").open) void renderList();
+    })
+    .catch(() => {
+      watching = false;
+    });
+}
+
+/** Readings made before signing in follow the user into their account. */
+async function syncLocalToCloud() {
+  try {
+    const mine = new Set((await cloud.listMyReadings()).map((r) => r.id));
+    for (const r of journal.list()) if (!mine.has(r.id)) await cloud.saveReading(r);
+  } catch {
+    // Offline or rules not deployed yet: the local journal is still intact.
+  }
+}
+
+function renderAccount() {
+  const box = $("account");
+  box.replaceChildren();
+  if (!cloud.cloudConfigured) return;
+  const account = cloud.currentAccount();
+  if (account) {
+    if (account.photo) {
+      const img = el("img", "avatar");
+      img.src = account.photo;
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      box.append(img);
+    }
+    box.append(el("span", "account-name", account.name));
+    const out = el("button", "ghost-btn small", "Đăng xuất");
+    out.onclick = () => void cloud.signOut().catch(() => toast("Không đăng xuất được."));
+    box.append(out);
+  } else if (cloud.signInAvailable) {
+    const btn = el("button", "google-btn");
+    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M22.6 12.2c0-.8-.1-1.500-.2-2.200H12v4.200h5.900a5 5 0 0 1-2.200 3.300v2.700h3.600c2.100-1.900 3.300-4.800 3.300-8z"/><path fill="#34A853" stroke="none" d="M12 23c3 0 5.500-1 7.300-2.700l-3.600-2.700c-1 .7-2.300 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.400V7H2.100a11 11 0 0 0 0 10z"/><path fill="#EA4335" stroke="none" d="M12 5.300c1.600 0 3.100.6 4.200 1.700l3.200-3.200A11 11 0 0 0 2.100 7l3.700 2.800C6.700 7.200 9.100 5.300 12 5.300z"/></svg><span>Đăng nhập với Google</span>`;
+    btn.onclick = () => void signIn();
+    box.append(btn);
+  } else {
+    box.append(el("span", "account-note", "Đăng nhập có trên bản web"));
+  }
+}
+
+async function signIn(): Promise<boolean> {
+  try {
+    const account = await cloud.signIn();
+    ensureWatching();
+    renderAccount();
+    if (!account) toast("Chưa đăng nhập xong. Bấm lại để thử lần nữa nhé.");
+    return !!account;
+  } catch {
+    toast("Không đăng nhập được. Thử lại sau nhé.");
+    return false;
+  }
+}
+
+// ---- lists -----------------------------------------------------------------
+
+function cardsRow(cards: SavedReading["cards"]) {
+  const row = el("div", "mini-cards");
+  for (const c of cards) {
+    const card = cardById.get(c.id);
+    if (!card) continue;
+    const img = el("img", c.reversed ? "reversed" : "");
+    img.src = cardImage(card);
+    img.alt = card.vi + (c.reversed ? " (ngược)" : "");
+    img.title = img.alt;
+    img.loading = "lazy";
+    row.append(img);
+  }
+  return row;
+}
+
+function entry(r: SavedReading, extras: { author?: cloud.Post["author"]; actions: HTMLElement[] }) {
+  const item = el("article", "entry");
+  if (extras.author) {
+    const by = el("div", "byline");
+    if (extras.author.photo) {
+      const img = el("img", "avatar");
+      img.src = extras.author.photo;
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      by.append(img);
+    }
+    by.append(el("b", "", extras.author.name || "Người rút bài"), el("span", "", ` · ${when(r.createdAt)}`));
+    item.append(by);
+  }
+  const spread = SPREADS.find((s) => s.id === r.spreadId);
+  const meta = el("div", "entry-meta", [extras.author ? "" : when(r.createdAt), spread?.name, r.source === "claude" ? "Claude" : "Ngoại tuyến"].filter(Boolean).join(" · "));
+  item.append(cardsRow(r.cards), meta);
+  if (r.question) item.append(el("p", "entry-q", `“${r.question}”`));
+
+  const body = el("div", "entry-body");
+  body.textContent = excerpt(r.reading);
+  const more = el("button", "link-btn", "Đọc đầy đủ");
+  more.onclick = () => {
+    const open = item.classList.toggle("open");
+    if (open) body.innerHTML = renderTranscript(r.reading); // escaped by the renderer
+    else body.textContent = excerpt(r.reading);
+    more.textContent = open ? "Thu gọn" : "Đọc đầy đủ";
+  };
+  const actions = el("div", "entry-actions");
+  actions.append(more, ...extras.actions);
+  item.append(body, actions);
+  return item;
+}
+
+async function renderList() {
+  const mine = ++token;
+  const list = $("hub-list");
+  list.replaceChildren(el("p", "hub-empty", "Đang mở sổ…"));
+  const account = cloud.currentAccount();
+
+  if (tab === "journal") {
+    const byId = new Map(journal.list().map((r) => [r.id, r]));
+    let cloudFailed = false;
+    if (account) {
+      try {
+        for (const r of await cloud.listMyReadings()) byId.set(r.id, r);
+      } catch {
+        cloudFailed = true;
+      }
+    }
+    if (mine !== token) return;
+    const all = [...byId.values()].sort((a, b) => b.createdAt - a.createdAt);
+    list.replaceChildren();
+    const note = !cloud.cloudConfigured || !account
+      ? "Các lần trải bài được lưu trên thiết bị này." + (cloud.signInAvailable ? " Đăng nhập để giữ chúng theo tài khoản và đăng lên cộng đồng." : "")
+      : cloudFailed
+        ? "Không tải được nhật ký trên tài khoản; đang hiện những gì có trên thiết bị này."
+        : "Nhật ký được lưu theo tài khoản của bạn.";
+    list.append(el("p", "hub-note", note));
+    if (!all.length) list.append(el("p", "hub-empty", "Chưa có lần trải bài nào. Rút vài lá rồi quay lại đây nhé."));
+    for (const r of all) {
+      const actions: HTMLElement[] = [];
+      if (cloud.cloudConfigured && (account || cloud.signInAvailable)) {
+        const share = el("button", "link-btn", "Đăng lên cộng đồng");
+        share.onclick = () => openPublish(r);
+        actions.push(share);
+      }
+      const del = el("button", "link-btn danger", "Xoá");
+      del.onclick = async () => {
+        if (!confirm("Xoá lần trải bài này khỏi nhật ký?")) return;
+        journal.remove(r.id);
+        if (account) await cloud.deleteReading(r.id).catch(() => toast("Chưa xoá được bản trên tài khoản."));
+        void renderList();
+      };
+      actions.push(del);
+      list.append(entry(r, { actions }));
+    }
+    return;
+  }
+
+  try {
+    const posts = await cloud.listPosts();
+    if (mine !== token) return;
+    list.replaceChildren();
+    if (!posts.length) list.append(el("p", "hub-empty", "Chưa ai đăng gì. Hãy là người đầu tiên chia sẻ một trải bài."));
+    for (const p of posts) {
+      const actions: HTMLElement[] = [];
+      if (account?.uid === p.uid) {
+        const del = el("button", "link-btn danger", "Gỡ bài");
+        del.onclick = async () => {
+          if (!confirm("Gỡ bài đăng này khỏi cộng đồng?")) return;
+          await cloud.deletePost(p.postId).then(renderList, () => toast("Chưa gỡ được bài."));
+        };
+        actions.push(del);
+      }
+      list.append(entry(p, { author: p.author, actions }));
+    }
+  } catch {
+    if (mine !== token) return;
+    list.replaceChildren(el("p", "hub-empty", "Không tải được bảng tin. Kiểm tra mạng rồi thử lại."));
+  }
+}
+
+function setTab(t: Tab) {
+  tab = t;
+  document.querySelectorAll<HTMLElement>("#hub .tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  void renderList();
+}
+
+export function openHub(t: Tab = "journal") {
+  ensureWatching();
+  renderAccount();
+  const hub = $<HTMLDialogElement>("hub");
+  if (!hub.open) hub.showModal();
+  setTab(cloud.cloudConfigured ? t : "journal");
+}
+
+// ---- publish ---------------------------------------------------------------
+
+let pending: SavedReading | null = null;
+
+export function openPublish(r: SavedReading) {
+  if (!cloud.cloudConfigured) return;
+  ensureWatching();
+  pending = r;
+  const dlg = $<HTMLDialogElement>("publish");
+  const preview = $("publish-preview");
+  preview.replaceChildren(cardsRow(r.cards), el("p", "entry-body", excerpt(r.reading, 160)));
+  const withQ = $<HTMLInputElement>("publish-question");
+  withQ.checked = false;
+  ($("publish-question-row") as HTMLElement).hidden = !r.question;
+  $("publish-q").textContent = r.question ? `“${r.question}”` : "";
+  dlg.showModal();
+}
+
+async function confirmPublish() {
+  const r = pending;
+  if (!r) return;
+  const btn = $<HTMLButtonElement>("publish-go");
+  btn.disabled = true;
+  try {
+    if (!cloud.currentAccount() && !(await signIn())) return;
+    await cloud.saveReading(r).catch(() => {});
+    await cloud.publish(r, $<HTMLInputElement>("publish-question").checked);
+    $<HTMLDialogElement>("publish").close();
+    toast("Đã đăng lên cộng đồng ✦", 2600);
+    openHub("community");
+  } catch (err) {
+    if (err instanceof cloud.AlreadyPosted) {
+      $<HTMLDialogElement>("publish").close();
+      toast("Lần trải bài này đã được đăng rồi.");
+    } else toast("Chưa đăng được. Thử lại sau nhé.");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ---- wiring ----------------------------------------------------------------
+
+export function initHub(opts: { toast: (msg: string, ms?: number) => void }) {
+  toast = opts.toast;
+  document.querySelectorAll<HTMLElement>("#hub .tabs button").forEach((b) => (b.onclick = () => setTab(b.dataset.tab as Tab)));
+  ($("hub-tabs") as HTMLElement).hidden = !cloud.cloudConfigured;
+  $("hub-close").onclick = () => $<HTMLDialogElement>("hub").close();
+  $("publish-cancel").onclick = () => $<HTMLDialogElement>("publish").close();
+  $("publish-go").onclick = () => void confirmPublish();
+  // Restore a previous session in the background; first-time visitors never load the SDK.
+  if (localStorage.getItem(SESSION_FLAG)) ensureWatching();
+}
+
+export { cloudConfigured } from "./cloud";
+export const signedIn = () => !!cloud.currentAccount();

@@ -21,6 +21,7 @@
       <div class="brand">
         <span class="brand-name">Huyền Ảnh</span>
         <span id="status" class="status" hidden></span>
+        <span id="rec" class="rec" hidden><i></i>Đang quay</span>
       </div>
       <nav class="hud-actions">
         <button id="btn-flipcam" class="icon-btn" title="Đổi camera" aria-label="Đổi camera" hidden>
@@ -28,6 +29,9 @@
         </button>
         <button id="btn-restart" class="icon-btn" title="Trải bài mới" aria-label="Trải bài mới" hidden>
           <svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" /></svg>
+        </button>
+        <button id="btn-hub" class="icon-btn" title="Sổ bài" aria-label="Sổ bài: nhật ký và cộng đồng">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6" /></svg>
         </button>
         <button id="btn-settings" class="icon-btn" title="Cài đặt" aria-label="Cài đặt">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></svg>
@@ -50,6 +54,8 @@
           <span id="spread-label">Kiểu trải bài</span>
           <div id="spreads" class="spreads" role="radiogroup" aria-labelledby="spread-label"></div>
         </div>
+
+        <label class="check" id="record-row" hidden><input id="opt-record" type="checkbox" /> <span>Quay video lần trải bài này <small>(lưu trên máy bạn)</small></span></label>
 
         <button id="btn-start" class="primary">Mở camera và bắt đầu</button>
         <button id="btn-start-nocam" class="ghost-btn">Chơi không cần camera</button>
@@ -82,6 +88,8 @@
         <button class="send" aria-label="Gửi"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
       </form>
       <footer class="sheet-foot">
+        <button id="btn-video" class="ghost-btn accent" hidden>Lưu video</button>
+        <button id="btn-publish" class="ghost-btn accent" hidden>Đăng</button>
         <button id="btn-copy" class="ghost-btn">Sao chép</button>
         <button id="btn-again" class="ghost-btn">Trải bài mới</button>
       </footer>
@@ -102,6 +110,32 @@
           <button id="settings-save" value="save" class="primary">Lưu</button>
         </div>
       </form>
+    </dialog>
+
+    <dialog id="hub" aria-labelledby="hub-title">
+      <header class="hub-head">
+        <h2 id="hub-title">Sổ bài</h2>
+        <div id="account" class="account"></div>
+        <button id="hub-close" class="icon-btn" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </header>
+      <nav id="hub-tabs" class="tabs" role="tablist">
+        <button role="tab" data-tab="journal" aria-selected="true">Nhật ký của tôi</button>
+        <button role="tab" data-tab="community" aria-selected="false">Cộng đồng</button>
+      </nav>
+      <div id="hub-list" class="hub-list"></div>
+    </dialog>
+
+    <dialog id="publish" aria-labelledby="publish-title">
+      <div class="settings">
+        <h2 id="publish-title">Đăng lên cộng đồng</h2>
+        <div id="publish-preview" class="publish-preview"></div>
+        <label class="check" id="publish-question-row"><input id="publish-question" type="checkbox" /> <span>Kèm câu hỏi của tôi: <em id="publish-q"></em></span></label>
+        <small class="fine left">Bài đăng là công khai: ai cũng xem được các lá bài, lời luận, tên và ảnh tài khoản Google của bạn. Bạn gỡ bài được bất cứ lúc nào.</small>
+        <div class="dialog-actions">
+          <button id="publish-cancel" class="ghost-btn" type="button">Thôi</button>
+          <button id="publish-go" class="primary" type="button">Đăng</button>
+        </div>
+      </div>
     </dialog>
 
     <div id="toast" role="alert" hidden></div>

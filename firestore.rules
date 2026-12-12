@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // The shape shared by a private journal entry and a public post.
+    function validReading(d) {
+      return d.question is string && d.question.size() <= 300
+        && d.reading is string && d.reading.size() > 0 && d.reading.size() <= 12000
+        && d.spreadId in ['one', 'three', 'five']
+        && d.source in ['claude', 'offline']
+        && d.cards is list && d.cards.size() >= 1 && d.cards.size() <= 5;
+    }
+
+    // Private journal: only its owner can see or change it.
+    match /users/{uid}/readings/{readingId} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['question', 'reading', 'spreadId', 'source', 'cards', 'createdAt'])
+        && request.resource.data.createdAt is number
+        && validReading(request.resource.data);
+    }
+
+    // Community feed: anyone can read; a signed-in user can post once per
+    // reading under their own id, and delete their own posts. No edits.
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['question', 'reading', 'spreadId', 'source', 'cards', 'createdAt', 'readingId', 'uid', 'author'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.readingId is string
+        && postId == request.auth.uid + '_' + request.resource.data.readingId
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.author.name is string && request.resource.data.author.name.size() <= 80
+        && request.resource.data.author.photo is string && request.resource.data.author.photo.size() <= 500
+        && validReading(request.resource.data);
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}

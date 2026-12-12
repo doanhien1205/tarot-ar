@@ -434,6 +434,16 @@ export class Table {
     return { x: p.x, y: p.y, drawn: this.drawn[slot] };
   }
 
+  /** The slot labels as plain data, for the video recorder (which can't see the DOM). */
+  labelInfo(): { x: number; y: number; pos: string; name: string }[] {
+    if (!this.spread || this.root.dataset.mode === "shuffle" || this.focused >= 0) return [];
+    return this.slotPoses().map((p, i) => {
+      const c = this.chosen[i];
+      const label = this.spread.positions[i].label + (c?.flipped && c.reversed ? " · ngược" : "");
+      return { x: p.x, y: p.y + (this.ch * p.s) / 2 + 8, pos: label, name: c?.flipped ? c.card.vi : "" };
+    });
+  }
+
   /** Screen centres of the chosen cards (used by tests and effects). */
   slotCenters() {
     return this.slotPoses().slice(0, this.chosen.length).map((p, i) => ({ x: p.x, y: p.y, flipped: this.chosen[i].flipped }));

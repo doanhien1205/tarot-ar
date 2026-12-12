@@ -41,3 +41,14 @@ export function renderMarkdown(src: string): string {
   flush();
   return out.join("");
 }
+
+/** A reading transcript: Markdown, with the user's follow-up questions marked by a leading ">> ". */
+export function renderTranscript(src: string): string {
+  return renderMarkdown(src).replace(/<p>&gt;&gt; (.*?)<\/p>/g, '<p class="you">$1</p>');
+}
+
+/** Plain-text excerpt of a transcript, for list previews. */
+export function excerpt(src: string, max = 200): string {
+  const text = src.replace(/^#+\s+.*$/gm, "").replace(/^>> .*$/gm, "").replace(/[*_]/g, "").replace(/\s+/g, " ").trim();
+  return text.length > max ? text.slice(0, max).replace(/\s+\S*$/, "") + "…" : text;
+}
