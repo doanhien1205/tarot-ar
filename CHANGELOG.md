@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows
   composited on-device), then save it or pass it to the system share sheet.
 - A journal of past readings, stored in the browser and usable offline.
 - Sign in with Google (Firebase Auth) to keep the journal in your account.
+- A choice of reader in Settings: Claude through the Anthropic API, any chat
+  model on Amazon Bedrock with a Bedrock API key (Claude, GLM, Mistral, …),
+  or Google Gemini.
 - A public community feed: post a reading, optionally with your question, and
   remove it at any time. Access is enforced by `firestore.rules`.
 
