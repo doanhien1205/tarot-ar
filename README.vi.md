@@ -40,6 +40,14 @@ Hai cách, chọn một:
 
 Model: `claude-opus-5-5`, có bật fallback phía server khi model từ chối. Prompt nằm ở `src/reading.ts`.
 
+## Quay video, nhật ký và cộng đồng
+
+- **Quay video:** tick "Quay video lần trải bài này" ở màn hình đầu. Video được dựng ngay trên máy (camera, lá bài, nhãn, câu hỏi) và chỉ nằm trên máy bạn; bấm "Lưu video" để lưu hoặc chia sẻ qua bảng chia sẻ của hệ thống.
+- **Nhật ký:** mọi lần trải bài tự lưu trong trình duyệt, không cần tài khoản, không cần mạng. Mở bằng nút sổ ở góc trên.
+- **Cộng đồng:** đăng nhập bằng Google để giữ nhật ký theo tài khoản và đăng một lần trải bài lên bảng tin công khai (có thể kèm câu hỏi hoặc không, gỡ được bất cứ lúc nào).
+
+Phần tài khoản chạy trên Firebase, cấu hình ở `src/firebase.config.ts` (đặt `null` để tắt). Dự án Firebase cần: bật đăng nhập Google, thêm tên miền chạy app vào Authorized domains, tạo Firestore và xuất bản luật trong `firestore.rules`.
+
 ## Deploy
 
 `.github/workflows/deploy.yml` build và đẩy lên GitHub Pages mỗi lần push vào `main`. Cần bật một lần: **Settings → Pages → Source: GitHub Actions**. Nếu dùng proxy, thêm repository variable `VITE_AI_PROXY_URL`.

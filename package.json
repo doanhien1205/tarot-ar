@@ -1,7 +1,7 @@
 {
   "name": "huyen-anh-tarot-ar",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AR tarot in the browser: shuffle, draw and reveal with hand gestures, readings by Claude.",
   "license": "MIT",
   "homepage": "https://doanhien1205.github.io/tarot-ar/",
@@ -35,6 +35,7 @@
     "@fontsource/be-vietnam-pro": "^5.3.0",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@mediapipe/tasks-vision": "^1.2.3",
+    "firebase": "^13.5.0",
     "three": "^0.187.0"
   },
   "devDependencies": {

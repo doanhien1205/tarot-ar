@@ -3,3 +3,5 @@ dist
 public/vendor
 .env*
 *.local
+*-debug.log
+.firebase
