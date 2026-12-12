@@ -1,0 +1,7 @@
+name = "huyen-anh-proxy"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Comma-separated list of sites allowed to use this proxy.
+ALLOWED_ORIGINS = "https://doanhien1205.github.io"

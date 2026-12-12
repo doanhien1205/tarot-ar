@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b0920" />
+    <meta name="description" content="Trải bài Tarot lơ lửng trong căn phòng của bạn: xào và rút bài bằng bàn tay qua camera, Claude luận giải." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Huyền Ảnh · Tarot AR</title>
+  </head>
+  <body data-phase="intro">
+    <video id="cam" playsinline muted></video>
+    <div id="sky" aria-hidden="true"></div>
+    <div id="veil" aria-hidden="true"></div>
+
+    <canvas id="three" aria-hidden="true"></canvas>
+    <main id="table" aria-label="Bàn bài"></main>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <header id="hud">
+      <div class="brand">
+        <span class="brand-name">Huyền Ảnh</span>
+        <span id="status" class="status" hidden></span>
+      </div>
+      <nav class="hud-actions">
+        <button id="btn-flipcam" class="icon-btn" title="Đổi camera" aria-label="Đổi camera" hidden>
+          <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><path d="M9.5 13.5a2.5 2.5 0 0 0 4.6 1.3M14.5 13a2.5 2.5 0 0 0-4.6-1.3M14.4 16.3v-1.6h-1.6M9.6 10.2v1.6h1.6" /></svg>
+        </button>
+        <button id="btn-restart" class="icon-btn" title="Trải bài mới" aria-label="Trải bài mới" hidden>
+          <svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" /></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" title="Cài đặt" aria-label="Cài đặt">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></svg>
+        </button>
+      </nav>
+    </header>
+
+    <section id="intro">
+      <div class="intro-card">
+        <p class="eyebrow">Tarot · Thực tế tăng cường</p>
+        <h1>Huyền Ảnh</h1>
+        <p class="lede">Bộ bài lơ lửng ngay trong căn phòng của bạn. Khua tay để xào, chụm hai ngón để rút, xoè bàn tay để lật — rồi nghe Claude luận giải.</p>
+
+        <label class="field">
+          <span>Điều bạn muốn hỏi</span>
+          <textarea id="question" rows="2" maxlength="300" placeholder="Để trống nếu bạn chỉ muốn một thông điệp cho hôm nay"></textarea>
+        </label>
+
+        <div class="field">
+          <span id="spread-label">Kiểu trải bài</span>
+          <div id="spreads" class="spreads" role="radiogroup" aria-labelledby="spread-label"></div>
+        </div>
+
+        <button id="btn-start" class="primary">Mở camera và bắt đầu</button>
+        <button id="btn-start-nocam" class="ghost-btn">Chơi không cần camera</button>
+        <p class="fine">Hình ảnh camera chỉ được xử lý ngay trên máy bạn, không gửi đi đâu.</p>
+      </div>
+    </section>
+
+    <div id="meter" hidden>
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="52" />
+        <circle id="meter-arc" class="arc" cx="60" cy="60" r="52" />
+      </svg>
+      <button id="btn-skip" class="ghost-btn">Trải bài luôn</button>
+    </div>
+
+    <p id="hint" role="status" aria-live="polite"></p>
+
+    <div id="focus-caption" hidden></div>
+
+    <aside id="sheet" aria-label="Luận giải" hidden>
+      <button id="sheet-handle" class="sheet-handle" aria-label="Thu gọn hoặc mở rộng phần luận giải"><i></i></button>
+      <header class="sheet-head">
+        <h2>Luận giải</h2>
+        <span id="source" class="badge"></span>
+      </header>
+      <div id="reading" class="reading" tabindex="0"></div>
+      <div id="notice" class="notice" hidden></div>
+      <form id="followup" class="followup" hidden>
+        <input id="followup-input" type="text" maxlength="300" placeholder="Hỏi thêm về trải bài này…" autocomplete="off" />
+        <button class="send" aria-label="Gửi"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
+      </form>
+      <footer class="sheet-foot">
+        <button id="btn-copy" class="ghost-btn">Sao chép</button>
+        <button id="btn-again" class="ghost-btn">Trải bài mới</button>
+      </footer>
+    </aside>
+
+    <dialog id="settings">
+      <form method="dialog" class="settings">
+        <h2>Cài đặt</h2>
+        <label class="field" id="key-field">
+          <span>Anthropic API key</span>
+          <input id="api-key" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
+          <small id="key-help">Để Claude luận giải. Key chỉ lưu trong trình duyệt này và chỉ gửi thẳng tới API của Anthropic. Không có key, bạn vẫn nhận được bản luận giải ngoại tuyến.</small>
+        </label>
+        <label class="check"><input id="opt-reversed" type="checkbox" /> <span>Có lá ngược</span></label>
+        <label class="check"><input id="opt-sound" type="checkbox" /> <span>Âm thanh</span></label>
+        <div class="dialog-actions">
+          <button value="cancel" class="ghost-btn">Đóng</button>
+          <button id="settings-save" value="save" class="primary">Lưu</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" role="alert" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
