@@ -1,0 +1,233 @@
+[
+  {
+    "id": "s01",
+    "keywords": ["Sự thật sáng rõ", "Ý tưởng đột phá", "Quyết đoán", "Lời nói minh bạch"],
+    "inAction": [
+      { "theme": "Nhìn thẳng vào sự thật", "points": ["Gọi đúng tên vấn đề thay vì nói vòng", "Tách điều mình biết khỏi điều mình đoán", "Hỏi thẳng câu hỏi mình vẫn né", "Chấp nhận một dữ kiện dù nó không dễ chịu"] },
+      { "theme": "Đón một ý tưởng mới", "points": ["Ghi lại ngay ý nghĩ vừa loé lên", "Thử nhìn bài toán cũ bằng một cách đặt vấn đề khác", "Gạch bỏ những giả định đã lỗi thời", "Phác một bản nháp trước khi ý tưởng nguội"] },
+      { "theme": "Cắt đứt sự lưỡng lự", "points": ["Chọn một hướng và nói rõ lý do", "Đặt hạn chót cho quyết định đang treo", "Dừng hỏi thêm ý kiến khi đã đủ thông tin", "Bỏ một việc không còn đáng giữ"] },
+      { "theme": "Nói rõ ràng và tử tế", "points": ["Viết điều cần nói thành vài câu ngắn", "Nói sự thật mà không dùng nó làm vũ khí", "Xác nhận lại để chắc người kia hiểu đúng", "Giữ lời nói khớp với điều mình nghĩ"] }
+    ],
+    "description": "Một bàn tay vươn ra từ đám mây, nắm chặt chuôi một thanh kiếm dựng thẳng. Mũi kiếm xuyên qua chiếc vương miện vàng, hai bên vắt một cành ô liu và một nhành cọ. Những giọt sáng nhỏ rơi quanh lưỡi kiếm, và bên dưới là dãy núi trơ trọi, lạnh và rõ nét.\n\nÁt Kiếm là khoảnh khắc đầu óc bạn bỗng trong suốt: một ý nghĩ cắt qua lớp sương, một sự thật không thể làm ngơ nữa. Lá bài mời bạn cầm lấy sự sáng suốt ấy và dùng nó để quyết định, nói rõ điều cần nói, đồng thời nhớ rằng lưỡi kiếm có hai cạnh: sự thật cũng cần được trao đi một cách tử tế.",
+    "pairs": {
+      "reinforce": [{ "id": "m11", "why": "cùng đặt sự thật và lẽ phải lên trước" }, { "id": "s14", "why": "ý tưởng sắc bén trưởng thành thành trí tuệ vững" }],
+      "oppose": [{ "id": "m18", "why": "sương mù và nỗi sợ thay cho sự rõ ràng" }, { "id": "c07", "why": "lạc giữa ảo ảnh thay vì chọn một hướng" }]
+    },
+    "upright": {
+      "intro": "Át Kiếm xuôi báo một khoảnh khắc sáng trí. Điều bạn mơ hồ bấy lâu có thể bỗng hiện rõ, kèm theo một ý tưởng hoặc một quyết định mà bạn biết là đúng ngay khi nghĩ tới.",
+      "overview": "Đây là lúc lý trí làm việc tốt nhất. Bạn dễ nhìn ra cốt lõi của vấn đề và gạt đi những thứ rườm rà. Hãy tận dụng sự tỉnh táo này trước khi cảm xúc kéo bạn trở lại vòng cũ.",
+      "work": "Một ý tưởng mới, một hướng giải quyết gọn gàng hay một cuộc trao đổi thẳng thắn có thể mở nút thắt. Trình bày rõ ràng, có dữ kiện đi kèm, bạn dễ thuyết phục được người khác.",
+      "love": "Mối quan hệ cần một cuộc nói chuyện thật lòng. Nói ra điều mình cảm nhận, rõ ràng mà không gay gắt, có thể làm không khí nhẹ đi nhiều. Người độc thân dễ nhận ra mình thật sự muốn gì.",
+      "money": "Bạn có cơ hội nhìn tình hình tài chính một cách tỉnh táo. Lập bảng thu chi, đọc kỹ các điều khoản và quyết định dựa trên con số, không dựa trên cảm giác lúc đó.",
+      "health": "Đầu óc minh mẫn giúp bạn nhận ra thói quen nào đang làm mình mệt. Một kế hoạch đơn giản và rõ ràng cho giấc ngủ, bữa ăn, vận động sẽ dễ giữ hơn những lời hứa chung chung.",
+      "spirit": "Sự bình an lúc này đến từ việc thôi tự lừa mình. Khi bạn dám thừa nhận điều mình biết là thật, tâm trí bớt phải gồng và có chỗ cho những hiểu biết mới."
+    },
+    "reversed": {
+      "intro": "Át Kiếm ngược cho thấy sự sáng suốt đang bị che lấp hoặc bị dùng sai chỗ. Ý nghĩ có thể rối, hoặc quá sắc đến mức làm đau người nghe. Năng lượng vẫn ở đó, chỉ cần được định hướng lại.",
+      "overview": "Bạn có thể đang nghĩ quá nhiều mà chưa ra kết luận, hoặc vội phán xét khi chưa đủ dữ kiện. Hãy viết ra các luồng suy nghĩ, tách cái thật khỏi cái tưởng, rồi mới quyết.",
+      "work": "Thông tin lộn xộn, chỉ dẫn không rõ hay một cuộc họp nhiều lời ít ý có thể làm bạn mệt. Đề nghị mọi người chốt lại mục tiêu bằng văn bản trước khi bắt tay làm tiếp.",
+      "love": "Một câu nói thiếu cân nhắc dễ để lại vết xước, hoặc hai người đang hiểu sai ý nhau. Thay vì tranh luận ai đúng, hãy hỏi lại người kia thật sự muốn nói gì.",
+      "money": "Dễ ra quyết định tài chính khi đầu óc chưa thông, hoặc ký vào thứ mình chưa hiểu hết. Hoãn lại một nhịp, đọc lại các con số và hỏi người có chuyên môn nếu cần.",
+      "health": "Căng thẳng trong đầu có thể biểu hiện thành đau đầu, khó ngủ hay mỏi mắt. Giảm bớt màn hình, cho mình những quãng nghỉ ngắn, và đi khám nếu các dấu hiệu kéo dài.",
+      "spirit": "Tâm trí ồn ào khiến bạn khó nghe thấy chính mình. Thử vài phút ngồi yên, chỉ đếm hơi thở; sự rõ ràng thường quay lại khi bạn thôi cố ép nó xuất hiện."
+    }
+  },
+  {
+    "id": "s02",
+    "keywords": ["Thế giằng co", "Né tránh quyết định", "Bịt mắt cho yên", "Cân bằng mong manh"],
+    "inAction": [
+      { "theme": "Nhận ra mình đang giằng co", "points": ["Thấy hai lựa chọn kéo mình về hai phía", "Gọi tên điều mình sợ mất ở mỗi bên", "Thừa nhận rằng đứng yên cũng là một lựa chọn", "Để ý xem sự bế tắc đã kéo dài bao lâu"] },
+      { "theme": "Đối diện quyết định đang hoãn", "points": ["Liệt kê những việc mình cứ để mai tính", "Đặt một ngày cụ thể để trả lời", "Hỏi điều gì sẽ xảy ra nếu không chọn", "Chia quyết định lớn thành một bước nhỏ"] },
+      { "theme": "Tháo dần tấm băng che mắt", "points": ["Tìm thêm thông tin mình đang cố tránh", "Lắng nghe một người nhìn thấy điều mình không thấy", "Cho phép cảm xúc lên tiếng thay vì đè xuống", "Nhìn thẳng vào điều mình biết nhưng chưa nhận"] },
+      { "theme": "Giữ thăng bằng có ý thức", "points": ["Tạm nghỉ để bình tâm trước khi chọn", "Lắng lại bằng vài hơi thở chậm", "Không để người khác ép mình chọn vội", "Biết khi nào sự trung lập đã thành trốn tránh"] }
+    ],
+    "description": "Một người phụ nữ mặc áo trắng ngồi trên chiếc ghế đá, mắt bị bịt bằng dải vải. Hai tay bắt chéo trước ngực, mỗi tay giơ một thanh kiếm dài vươn ra hai phía. Sau lưng là mặt biển lặng với những mỏm đá nhô lên, và một vầng trăng lưỡi liềm treo phía trên.\n\nHai Kiếm nói về thế cân bằng được giữ bằng cách không nhìn. Tư thế ấy che chắn được trái tim, nhưng cũng khiến cánh tay mỏi dần. Lá bài mời bạn tự hỏi mình đang tránh nhìn điều gì, và liệu đã đến lúc hạ một thanh kiếm xuống, tháo tấm băng ra để chọn chưa.",
+    "pairs": {
+      "reinforce": [{ "id": "s08", "why": "cùng tự giới hạn tầm nhìn của chính mình" }, { "id": "m12", "why": "dừng lại giữa hai ngả, chưa bước tiếp" }],
+      "oppose": [{ "id": "m07", "why": "dứt khoát chọn hướng và tiến lên" }, { "id": "s12", "why": "lao thẳng tới thay vì ngồi yên chờ" }]
+    },
+    "upright": {
+      "intro": "Hai Kiếm xuôi cho thấy bạn đang đứng giữa hai lựa chọn và tạm thời chọn cách không chọn. Sự yên ổn này có thật, nhưng nó được giữ bằng cách nhắm mắt trước một phần sự thật.",
+      "overview": "Có một quyết định đang chờ, và bạn nghiêng về việc hoãn lại cho đỡ căng thẳng. Hãy hỏi mình còn thiếu thông tin gì, hay thật ra đã biết câu trả lời mà chưa muốn nhận.",
+      "work": "Bạn có thể bị kẹt giữa hai phương án, hai người hoặc hai ưu tiên. Giữ trung lập một thời gian là hợp lý, nhưng kéo dài quá lâu dễ khiến cơ hội trôi qua.",
+      "love": "Có điều gì đó cả hai đang tránh nói tới, hoặc bạn đang lưỡng lự giữa các hướng đi. Sự im lặng giữ hoà khí trước mắt, nhưng sớm muộn cũng cần một lần nói thật.",
+      "money": "Một khoản chi, một hợp đồng hay một lựa chọn tài chính đang bị treo. Đặt hai phương án cạnh nhau trên giấy, ghi rõ được và mất, sẽ giúp bạn nhìn khách quan hơn.",
+      "health": "Giữ mọi thứ bên trong có thể khiến cơ thể căng cứng, nhất là vai và cổ. Cho mình thời gian thả lỏng, và đừng bỏ qua những tín hiệu cơ thể mà bạn vẫn lờ đi.",
+      "spirit": "Tĩnh lặng là tốt khi nó giúp bạn lắng nghe, chưa tốt khi nó chỉ để khỏi phải cảm. Thử ngồi yên và hỏi trái tim mình nghiêng về đâu, rồi tin vào câu trả lời ấy."
+    },
+    "reversed": {
+      "intro": "Hai Kiếm ngược cho thấy tấm băng che mắt đang lỏng ra. Thông tin mới lộ diện, hoặc áp lực đã đủ lớn để bạn không thể đứng giữa mãi. Đây là lúc buộc phải chọn, dù chưa hoàn toàn sẵn sàng.",
+      "overview": "Điều bị né tránh đang lên tiếng. Bạn có thể thấy bối rối vì quá nhiều thông tin cùng lúc. Hãy lọc ra hai ba điều quan trọng nhất và dựa vào đó để quyết.",
+      "work": "Một sự thật về dự án hay đồng nghiệp có thể vỡ ra, buộc bạn phải đứng về một phía. Chọn dựa trên giá trị và dữ kiện, rồi nói rõ quyết định của mình với những người liên quan.",
+      "love": "Những điều chưa nói đang dần lộ ra, có thể gây xáo trộn nhưng cũng mở đường cho sự thành thật. Đừng vội đóng cửa; hãy nghe hết trước khi đưa ra kết luận.",
+      "money": "Thông tin tài chính bị bỏ quên có thể quay lại: một khoản nợ, một khoản phí, một hạn thanh toán. Đối diện sớm sẽ đỡ hơn để nó dồn lại. Lên lịch xử lý từng việc một.",
+      "health": "Sự căng thẳng kìm nén lâu có thể đang đòi được chú ý qua mệt mỏi hay khó ngủ. Hãy chia sẻ với người tin cậy, và đi khám nếu những dấu hiệu ấy không giảm.",
+      "spirit": "Nhìn thấy sự thật có thể chói mắt lúc đầu. Cho mình thời gian thích nghi, rồi hỏi: nếu không còn sợ, mình sẽ chọn gì? Câu trả lời thường đã ở sẵn đó."
+    }
+  },
+  {
+    "id": "s03",
+    "keywords": ["Đau lòng", "Lời nói như dao", "Gọi tên nỗi buồn", "Sự thật nhức nhối"],
+    "inAction": [
+      { "theme": "Cho phép mình đau", "points": ["Thừa nhận rằng chuyện này thật sự làm mình tổn thương", "Khóc khi cần, không tự trách vì yếu đuối", "Dành thời gian riêng để buồn cho trọn", "Không ép mình phải ổn ngay lập tức"] },
+      { "theme": "Nhìn lại những lời đã làm đau", "points": ["Ghi lại câu nói nào còn văng vẳng trong đầu", "Phân biệt lời người khác nói và điều mình tự nói thêm", "Cân nhắc lời mình trước khi nói lúc giận", "Xin lỗi nếu chính mình đã làm ai đó đau"] },
+      { "theme": "Đặt tên cho nỗi buồn", "points": ["Viết nhật ký về điều mình đã mất", "Kể với một người biết lắng nghe", "Gọi đúng cảm xúc: thất vọng, ghen, cô đơn hay tủi", "Tìm một người tư vấn nếu nỗi buồn quá nặng"] },
+      { "theme": "Đối diện sự thật khó nghe", "points": ["Chấp nhận điều đã xảy ra như nó đã xảy ra", "Thôi tìm cách giải thích cho điều không thể đổi", "Rút ra một bài học mà không tự hành hạ", "Để sự thật làm rõ mình cần gì tiếp theo"] }
+    ],
+    "description": "Một trái tim đỏ lơ lửng giữa không trung, bị ba thanh kiếm đâm xuyên từ trên xuống. Phía sau là bầu trời xám nặng nề, mây dày và những vệt mưa xiên chéo. Không có người, không có cảnh vật, chỉ còn nỗi đau được phơi ra rõ ràng như một biểu tượng.\n\nBa Kiếm không làm nhẹ đi cảm giác bị tổn thương. Nó thừa nhận rằng có những lời nói, những sự thật cắt vào lòng thật. Lá bài mời bạn đừng giả vờ là không sao, hãy để mưa rơi, gọi tên nỗi buồn của mình, vì cơn mưa nào được để rơi cũng sẽ đến lúc tạnh.",
+    "pairs": {
+      "reinforce": [{ "id": "c05", "why": "cùng nói về mất mát và tiếc nuối" }, { "id": "s10", "why": "nỗi đau đi đến tận cùng của nó" }],
+      "oppose": [{ "id": "c02", "why": "hai trái tim đồng điệu và được chữa lành" }, { "id": "m17", "why": "hy vọng trong trẻo sau cơn bão" }]
+    },
+    "upright": {
+      "intro": "Ba Kiếm xuôi chạm vào một nỗi đau lòng: một lời nói sắc, một sự thật khó chịu hay một mất mát. Lá bài không bảo bạn phải vượt qua ngay, chỉ mời bạn thừa nhận rằng mình đang đau.",
+      "overview": "Bạn có thể đang trải qua thất vọng, chia tay hay cảm giác bị phản bội. Cố gạt đi thường làm nỗi buồn ở lại lâu hơn. Gọi tên nó ra là bước đầu tiên để nó bắt đầu nhẹ bớt.",
+      "work": "Một lời phê bình nặng, một dự án đổ vỡ hay một mâu thuẫn với đồng nghiệp có thể khiến bạn buồn. Cho mình một khoảng lắng, rồi tách phần góp ý có ích khỏi phần làm tổn thương.",
+      "love": "Lá này thường gắn với nỗi đau trong tình cảm: hiểu lầm, xa cách hay chia ly. Hãy để mình buồn, và nếu còn muốn hàn gắn, nói chuyện khi cả hai đã đủ bình tĩnh để nghe nhau.",
+      "money": "Một khoản mất mát hay thất vọng về tiền bạc có thể đến kèm cảm giác hụt hẫng. Đừng ra quyết định lớn khi lòng còn rối; ghi lại tình hình rồi xử lý khi đã bình tâm hơn.",
+      "health": "Nỗi buồn có thể nằm trong cơ thể: tức ngực, mệt mỏi, ăn không ngon. Hãy chăm phần căn bản, ngủ đủ, ăn uống tử tế, và đi khám nếu những dấu hiệu ấy kéo dài.",
+      "spirit": "Đau là một phần của việc từng yêu thương và hy vọng. Thay vì hỏi vì sao chuyện này xảy ra với mình, thử hỏi nỗi đau này đang cho mình biết mình trân trọng điều gì."
+    },
+    "reversed": {
+      "intro": "Ba Kiếm ngược cho thấy vết thương đang bắt đầu lành. Nỗi đau vẫn còn đó, nhưng bớt sắc, và bạn đã có thể nhìn lại mà không bị cuốn đi hoàn toàn.",
+      "overview": "Bạn đang dần buông một nỗi đau cũ, hoặc học cách tha thứ cho người khác hay cho chính mình. Đôi khi quá trình này chậm và lặp lại; điều đó hoàn toàn bình thường.",
+      "work": "Sau một giai đoạn khó khăn ở nơi làm việc, không khí có thể dịu lại. Hãy nhìn lại điều đã xảy ra một cách bình tĩnh, giữ lại bài học, và để phần còn lại khép lại.",
+      "love": "Một mối quan hệ có thể bước vào giai đoạn hàn gắn, hoặc bạn đang học cách buông người cũ. Tha thứ không có nghĩa là quên; nó chỉ có nghĩa là bạn không còn mang vết thương theo mỗi ngày.",
+      "money": "Sau một mất mát, bạn bắt đầu lấy lại thăng bằng. Hãy lập lại kế hoạch chi tiêu đơn giản và rút ra điều cần đổi, thay vì tự trách mình vì sai lầm cũ.",
+      "health": "Cơ thể và tâm trí đang dần hồi phục. Tiếp tục nhịp sinh hoạt nhẹ nhàng, và nếu nỗi buồn cứ quay lại nặng nề, tìm đến một người tư vấn hay bác sĩ là một bước chăm sóc tốt.",
+      "spirit": "Nếu bạn còn ôm chặt nỗi đau vì sợ quên điều đã mất, thử viết một lá thư không gửi để nói lời tạm biệt. Buông ra một chút cũng là cách tôn trọng câu chuyện ấy."
+    }
+  },
+  {
+    "id": "s04",
+    "keywords": ["Nghỉ ngơi", "Hồi phục", "Tĩnh tâm", "Chuẩn bị chặng mới"],
+    "inAction": [
+      { "theme": "Cho phép mình nghỉ thật sự", "points": ["Tắt thông báo trong vài giờ", "Ngủ đủ giấc mà không thấy có lỗi", "Hoãn những việc không thật sự gấp", "Dành một ngày không lịch hẹn"] },
+      { "theme": "Phục hồi sau giai đoạn căng", "points": ["Ăn uống chậm rãi và đúng bữa", "Đi bộ nhẹ thay vì tập nặng", "Để cơ thể có thời gian lành sau ốm hay mệt", "Lùi khỏi những cuộc tranh luận chưa cần giải quyết"] },
+      { "theme": "Lắng tâm trí xuống", "points": ["Ngồi yên mười phút mỗi ngày", "Viết ra những suy nghĩ đang chạy vòng", "Tìm một không gian yên tĩnh để ở một mình", "Nghe nhạc nhẹ hoặc đọc vài trang sách"] },
+      { "theme": "Sắp xếp trước khi bước tiếp", "points": ["Nhìn lại chặng vừa qua đã dạy mình gì", "Xác định một ưu tiên cho giai đoạn tới", "Chuẩn bị dần những thứ cần thiết", "Đợi đến khi thấy đủ sức rồi mới quay lại"] }
+    ],
+    "description": "Trong một nhà nguyện, hình một hiệp sĩ nằm trên nắp quan tài đá, hai tay chắp lại trước ngực như đang cầu nguyện. Ba thanh kiếm treo trên tường phía trên, mũi chĩa xuống, và một thanh kiếm thứ tư nằm dọc thân quan tài. Ở góc trên có một ô cửa kính màu, mang lại chút ánh sáng dịu.\n\nBốn Kiếm là khoảng lặng sau trận chiến. Những thanh kiếm đã được treo lên, chưa bị vứt đi, chỉ tạm nghỉ. Lá bài mời bạn dừng lại, để thân và tâm được hồi phục, tin rằng nghỉ ngơi không phải là bỏ cuộc mà là cách chuẩn bị cho chặng tiếp theo.",
+    "pairs": {
+      "reinforce": [{ "id": "m09", "why": "lùi lại một mình để soi rọi và hồi sức" }, { "id": "m14", "why": "tìm lại nhịp cân bằng và chữa lành" }],
+      "oppose": [{ "id": "w08", "why": "guồng quay nhanh, mọi thứ dồn dập" }, { "id": "w10", "why": "ôm quá nhiều việc, không chịu đặt xuống" }]
+    },
+    "upright": {
+      "intro": "Bốn Kiếm xuôi là lời mời dừng lại. Sau một giai đoạn căng thẳng, thân và tâm của bạn cần được nghỉ thật sự, không phải nghỉ trong khi vẫn lo nghĩ về mọi thứ.",
+      "overview": "Đây không phải lúc để xông pha. Bạn sẽ làm tốt hơn nếu tạm lùi lại, sắp xếp suy nghĩ và hồi sức. Những việc quan trọng vẫn sẽ còn đó khi bạn quay lại với đầu óc sáng hơn.",
+      "work": "Nếu được, hãy nghỉ phép, giảm tải hoặc chỉ tập trung vào việc thiết yếu. Một quãng nghỉ có chủ đích giúp bạn tránh kiệt sức và thường mang lại góc nhìn mới cho vấn đề cũ.",
+      "love": "Mối quan hệ có thể cần một khoảng lặng nhẹ nhàng, ít tranh luận và nhiều thời gian bình yên bên nhau. Người độc thân có thể muốn dành thời gian cho riêng mình trước khi mở lòng.",
+      "money": "Không phải lúc cho những quyết định lớn. Giữ nguyên tình hình, theo dõi các khoản chi quen thuộc, và để các lựa chọn quan trọng chờ đến khi bạn tỉnh táo và có đủ thông tin.",
+      "health": "Cơ thể đang cần nghỉ. Ưu tiên giấc ngủ, giảm cường độ vận động, ăn uống nhẹ nhàng. Nếu bạn đang hồi phục sau ốm, hãy cho mình đủ thời gian thay vì vội quay lại nhịp cũ.",
+      "spirit": "Tĩnh lặng là đất màu mỡ cho sự hiểu biết. Thiền, cầu nguyện hay chỉ ngồi yên bên cửa sổ đều có thể giúp bạn nghe lại tiếng nói bên trong vốn bị tiếng ồn che khuất."
+    },
+    "reversed": {
+      "intro": "Bốn Kiếm ngược có hai hướng: hoặc bạn đang kiệt sức vì không chịu nghỉ, hoặc quãng lặng đã đủ và đến lúc quay lại. Hãy lắng nghe xem mình đang ở bên nào.",
+      "overview": "Nếu bạn cứ gồng mãi, cơ thể và tâm trí có thể buộc bạn dừng theo cách khó chịu hơn. Nếu bạn đã nghỉ lâu, có thể đang có chút ngại ngần khi trở lại. Cả hai đều cần một bước nhỏ.",
+      "work": "Bạn có thể đang làm liên tục mà hiệu quả giảm dần. Hãy đặt lịch nghỉ cụ thể như đặt lịch họp. Nếu vừa trở lại sau thời gian vắng, bắt đầu từ những việc nhỏ để lấy lại nhịp.",
+      "love": "Sự mệt mỏi dễ khiến bạn cáu gắt hay xa cách với người thân. Nói thẳng rằng mình đang cần nghỉ sẽ tốt hơn để người kia tự đoán. Nếu đã sẵn sàng, đây cũng có thể là lúc kết nối lại.",
+      "money": "Áp lực tiền bạc có thể khiến bạn khó dừng lại suy nghĩ. Thử dành một buổi để rà soát tình hình một cách bình tĩnh, thay vì lo lắng rải rác cả ngày.",
+      "health": "Cơ thể có thể đang gửi tín hiệu quá tải: mất ngủ, đau nhức, dễ ốm. Đừng xem nhẹ những điều đó. Cắt bớt việc, ngủ sớm hơn, và đi khám nếu tình trạng kéo dài.",
+      "spirit": "Nghỉ ngơi không cần phải được kiếm bằng công sức. Nếu bạn chỉ cho phép mình nghỉ khi đã kiệt sức, thử thay đổi điều đó bằng một quãng nghỉ ngắn mỗi ngày."
+    }
+  },
+  {
+    "id": "s05",
+    "keywords": ["Thắng mà mất", "Xung đột", "Cái tôi", "Hơn thua"],
+    "inAction": [
+      { "theme": "Cân nhắc cái giá của chiến thắng", "points": ["Hỏi mình được gì và mất gì sau cuộc tranh cãi", "Nhận ra khi thắng lý lẽ mà mất lòng người", "Đừng đổi một mối quan hệ lấy một lần đúng", "Xem lại điều mình thật sự muốn đạt được"] },
+      { "theme": "Nhìn rõ cuộc xung đột", "points": ["Gọi tên điều đang thật sự gây mâu thuẫn", "Nghe phía bên kia nói hết trước khi đáp", "Tạm rời cuộc tranh luận khi cơn giận lên cao", "Chọn trận nào đáng đấu, trận nào nên bỏ"] },
+      { "theme": "Nhận diện cái tôi của mình", "points": ["Để ý khi mình muốn đúng hơn là muốn hiểu", "Thừa nhận một điểm mình đã sai", "Không giữ thể diện bằng cách hạ người khác", "Tự hỏi nỗi sợ nào đang nằm dưới sự cứng đầu"] },
+      { "theme": "Bước ra khỏi vòng hơn thua", "points": ["Từ chối tham gia những cuộc đấu không cần thiết", "Đặt ranh giới với người hay gây sự", "Đi khỏi khi môi trường chỉ toàn tranh giành", "Tìm cách để cả hai cùng có lối ra"] }
+    ],
+    "description": "Một người đàn ông đứng phía trước với nụ cười nhếch mép, ôm ba thanh kiếm, hai thanh khác nằm dưới chân như vừa thu được. Phía sau, hai người khác quay lưng bỏ đi về phía bờ nước, một người cúi gằm mặt, dáng điệu thất thế. Bầu trời phủ những đám mây xé vụn, gió như còn thổi mạnh.\n\nNăm Kiếm kể về một chiến thắng có vị đắng: có người giành được phần hơn, nhưng xung quanh chỉ còn sự xa cách. Lá bài mời bạn tự hỏi cuộc tranh chấp này có thật đáng không, và cái giá của việc được là người đúng có lớn hơn điều bạn thu về.",
+    "pairs": {
+      "reinforce": [{ "id": "w05", "why": "cùng va chạm, ai cũng muốn phần hơn" }, { "id": "s07", "why": "đặt lợi riêng lên trước lòng tin" }],
+      "oppose": [{ "id": "c02", "why": "có đi có lại thay vì hơn thua" }, { "id": "m14", "why": "dung hoà thay vì giành phần thắng" }]
+    },
+    "upright": {
+      "intro": "Năm Kiếm xuôi cho thấy một cuộc xung đột mà ai đó thắng nhưng không ai thật sự vui. Lá bài mời bạn nhìn lại: việc giành phần đúng có làm mất đi điều gì quý hơn không.",
+      "overview": "Không khí xung quanh có thể căng thẳng, đầy so đo. Bạn có thể là người thắng, người thua hoặc người đứng giữa. Dù ở vị trí nào, hãy cân nhắc liệu cuộc chiến này có đáng tiếp tục.",
+      "work": "Cạnh tranh nội bộ, tranh công hoặc một cuộc tranh luận gay gắt có thể đang diễn ra. Giữ sự chuyên nghiệp, ghi lại các thoả thuận rõ ràng, và tránh dùng chiêu khiến mình mất uy tín về lâu dài.",
+      "love": "Hai người dễ rơi vào vòng tranh cãi để phân thắng thua thay vì để hiểu nhau. Nếu mỗi lần nói chuyện đều thành cuộc đấu, hãy dừng lại và hỏi điều cả hai thật sự cần.",
+      "money": "Dễ có tranh chấp về tiền bạc, chia phần không đều hoặc cám dỗ lợi về mình bằng mọi giá. Minh bạch các khoản chung và đừng đánh đổi lòng tin lấy một chút lợi trước mắt.",
+      "health": "Căng thẳng do xung đột kéo dài có thể làm bạn mất ngủ hoặc dễ cáu. Tìm cách xả bớt bằng vận động nhẹ, đi bộ, hay viết, thay vì nghiền ngẫm lại cuộc cãi vã mãi.",
+      "spirit": "Cái tôi luôn muốn được công nhận là đúng. Thử để ý khi nào mình bám vào lý lẽ chỉ để không phải cảm thấy yếu thế. Buông được điều đó thường mang lại sự nhẹ nhõm."
+    },
+    "reversed": {
+      "intro": "Năm Kiếm ngược cho thấy cuộc xung đột đang lắng xuống. Bạn hoặc người kia có thể đã thấm mệt với hơn thua, và có mong muốn làm hoà, dù còn chút ngượng ngùng.",
+      "overview": "Đây là lúc tốt để buông bớt sự cứng đầu và nhìn lại điều đã xảy ra. Có thể bạn thấy hối tiếc về lời nói hay cách hành xử. Nhận lỗi đúng phần mình sẽ giúp mọi việc nhẹ đi.",
+      "work": "Không khí căng thẳng có thể dịu lại nếu ai đó chủ động mở lời. Một cuộc trò chuyện riêng, ngắn và thẳng thắn, giúp khép lại mâu thuẫn tốt hơn nhiều so với im lặng chịu đựng.",
+      "love": "Sau cãi vã, cả hai có cơ hội làm lành. Một lời xin lỗi chân thành, không kèm điều kiện, có thể mở lại cánh cửa. Nếu mâu thuẫn cứ lặp lại, hãy cùng tìm nguyên nhân gốc.",
+      "money": "Một tranh chấp về tiền bạc có thể tìm được cách giải quyết. Ngồi lại, đặt các con số lên bàn và chấp nhận một phương án vừa phải, thay vì cố giành phần hơn tuyệt đối.",
+      "health": "Khi cuộc xung đột lắng xuống, cơ thể cũng cần thời gian để thả lỏng. Chú ý giấc ngủ và nhịp thở, và nhẹ nhàng với mình nếu cảm xúc còn trồi sụt một thời gian.",
+      "spirit": "Hối tiếc là dấu hiệu lương tâm của bạn vẫn đang làm việc. Đừng để nó thành tự trách; hãy dùng nó để quyết định lần sau mình muốn hành xử thế nào."
+    }
+  },
+  {
+    "id": "s06",
+    "keywords": ["Rời vùng sóng gió", "Chuyển tiếp", "Hành trình sang bờ mới", "Hy vọng lặng lẽ"],
+    "inAction": [
+      { "theme": "Rời khỏi điều làm mình kiệt sức", "points": ["Nhận ra khi một nơi chốn không còn hợp với mình", "Chọn rời đi dù trong lòng còn buồn", "Không quay lại tranh cãi điều đã qua", "Mang theo những gì cần, để lại điều nặng nề"] },
+      { "theme": "Đi qua giai đoạn chuyển tiếp", "points": ["Chấp nhận cảm giác lưng chừng giữa cũ và mới", "Giữ một vài thói quen quen thuộc làm điểm tựa", "Kiên nhẫn với mình khi mọi thứ chưa ổn định", "Chia việc chuyển đổi thành từng chặng nhỏ"] },
+      { "theme": "Hướng về bờ yên hơn", "points": ["Hình dung rõ nơi mình muốn đến", "Lên kế hoạch cho chuyến đi hay lần chuyển nhà", "Chọn môi trường giúp mình bình tâm", "Ghi nhận mỗi bước đã tiến gần hơn"] },
+      { "theme": "Để người khác giúp mình qua sông", "points": ["Nhận lời giúp đỡ từ người tin cậy", "Hỏi kinh nghiệm của người đã đi qua chặng này", "Chăm sóc những người đang đi cùng mình", "Cảm ơn người đã đưa mình qua lúc khó"] }
+    ],
+    "description": "Một người lái đò dùng sào đẩy chiếc thuyền nhỏ qua mặt nước. Trên thuyền, một người phụ nữ trùm khăn ngồi co mình, bên cạnh là một đứa trẻ, và sáu thanh kiếm cắm thẳng đứng ở mũi thuyền. Nước phía bên phải gợn sóng, còn phía trước bờ bên kia lặng hơn.\n\nSáu Kiếm nói về việc rời đi khỏi vùng nước động, không phải trong niềm hân hoan mà trong sự lặng lẽ và mỏi mệt. Những thanh kiếm vẫn theo cùng, như nỗi buồn chưa thể bỏ lại ngay. Lá bài mời bạn tin vào chuyến đi, nhận sự giúp đỡ, và từng chút hướng về nơi bình yên hơn.",
+    "pairs": {
+      "reinforce": [{ "id": "c08", "why": "cùng rời bỏ điều không còn nuôi dưỡng" }, { "id": "m13", "why": "khép một chương để bước sang chương mới" }],
+      "oppose": [{ "id": "s02", "why": "ngồi yên một chỗ, chưa dám chọn hướng" }, { "id": "p04", "why": "giữ chặt điều cũ vì sợ mất" }]
+    },
+    "upright": {
+      "intro": "Sáu Kiếm xuôi báo một giai đoạn chuyển tiếp: bạn đang rời khỏi một quãng khó khăn để hướng về nơi yên ổn hơn. Có thể còn buồn, nhưng hướng đi đã đúng.",
+      "overview": "Những điều làm bạn mệt mỏi đang dần ở lại phía sau. Hành trình này có thể chậm và lặng lẽ, nhưng mỗi bước đều đưa bạn ra xa vùng sóng gió. Hãy kiên nhẫn với tốc độ của mình.",
+      "work": "Có thể bạn đang chuyển việc, chuyển bộ phận hoặc rời một dự án căng thẳng. Thay đổi này nghiêng về hướng tích cực. Bàn giao gọn gàng và học cách thích nghi từ từ với nhịp mới.",
+      "love": "Mối quan hệ có thể vừa đi qua giai đoạn khó và đang tìm lại sự êm đềm. Người vừa chia tay có thể bắt đầu thấy nhẹ hơn. Cho phép mình đi tiếp mà không cần quên hết.",
+      "money": "Tình hình tài chính có dấu hiệu dần ổn định sau một thời gian chao đảo. Tiếp tục đi từng bước, giữ chi tiêu hợp lý, và tránh quay lại những thói quen từng gây khó khăn.",
+      "health": "Cơ thể đang trong quá trình hồi phục. Theo đúng hướng dẫn chăm sóc đã có, nghỉ ngơi đủ, và nếu có dấu hiệu kéo dài hay bất thường, hãy đi khám để yên tâm hơn.",
+      "spirit": "Không phải mọi chuyến đi đều cần niềm vui để có ý nghĩa. Đôi khi chỉ cần biết mình đang đi xa khỏi nỗi đau là đủ. Tin vào dòng nước và người cầm sào cùng bạn."
+    },
+    "reversed": {
+      "intro": "Sáu Kiếm ngược cho thấy cuộc chuyển tiếp đang gặp trắc trở. Bạn có thể khó rời đi, hoặc đã đi nhưng vẫn mang theo quá nhiều hành lý cũ trong lòng.",
+      "overview": "Có điều gì đó giữ bạn lại: nỗi sợ, trách nhiệm, hay thói quen. Hãy tự hỏi mình đang níu kéo vì cần hay vì quen. Bỏ bớt một món hành lý cũ có thể giúp thuyền nhẹ hơn.",
+      "work": "Việc chuyển đổi có thể bị trì hoãn hoặc không suôn sẻ như dự tính. Thay vì bỏ cuộc, hãy xác định điểm nghẽn cụ thể và giải quyết từng cái, kể cả nhờ người hỗ trợ.",
+      "love": "Những tổn thương cũ có thể đang theo bạn vào mối quan hệ mới, hoặc bạn khó dứt khỏi một người đã không còn hợp. Nói chuyện với người tin cậy để nhìn rõ điều mình đang mang theo.",
+      "money": "Những khoản nợ hay thói quen chi tiêu cũ có thể làm chậm bước tiến. Liệt kê những gì đang kéo mình lại, và chọn xử lý dứt điểm một khoản trước khi bắt đầu kế hoạch mới.",
+      "health": "Sự mệt mỏi từ giai đoạn trước có thể chưa hết. Đừng ép mình phải khoẻ ngay. Giữ nhịp nghỉ ngơi đều đặn, và đi khám nếu triệu chứng cứ quay lại.",
+      "spirit": "Đôi khi mình rời đi về thân thể nhưng tâm trí vẫn ở bờ cũ. Thử viết ra những điều mình muốn để lại phía sau, rồi đọc to chúng lên như một lời chia tay nhỏ."
+    }
+  },
+  {
+    "id": "s07",
+    "keywords": ["Chiến thuật", "Làm một mình", "Điều chưa nói hết", "Lối đi vòng"],
+    "inAction": [
+      { "theme": "Tính toán bước đi khôn khéo", "points": ["Quan sát kỹ trước khi hành động", "Chọn thời điểm ít bị cản trở nhất", "Tìm lối đi khác khi đường thẳng bị chặn", "Chuẩn bị phương án dự phòng"] },
+      { "theme": "Tự xoay xở một mình", "points": ["Làm việc độc lập khi nhóm chậm chạp", "Giữ kế hoạch riêng cho tới khi chín", "Tin vào năng lực của bản thân", "Biết khi nào cần gọi người hỗ trợ"] },
+      { "theme": "Xem lại những điều chưa nói", "points": ["Tự hỏi mình đang giấu điều gì và vì sao", "Để ý những người nói không khớp với làm", "Không chia sẻ thông tin nhạy cảm vội vàng", "Cân nhắc cái giá của việc giữ bí mật lâu"] },
+      { "theme": "Chọn đường vòng có trách nhiệm", "points": ["Giữ sự khéo léo trong giới hạn của trung thực", "Không lấy phần không thuộc về mình", "Chuẩn bị giải thích nếu bị hỏi tới", "Nhìn lại liệu mình có đang trốn tránh"] }
+    ],
+    "description": "Một người đàn ông rón rén bước khỏi khu trại, tay ôm năm thanh kiếm, đầu ngoái lại phía sau với nụ cười như vừa thoát được. Hai thanh kiếm khác vẫn cắm dưới đất. Phía xa là những căn lều sặc sỡ và vài bóng người nhỏ, dường như chưa nhận ra điều gì.\n\nBảy Kiếm nói về sự khôn khéo, những kế hoạch được thực hiện lặng lẽ và một mình. Đó có thể là chiến thuật tinh tế, cũng có thể là sự lẩn tránh. Lá bài mời bạn xem mình đang đi đường vòng vì thông minh hay vì né tránh, và điều gì đang bị bỏ lại phía sau.",
+    "pairs": {
+      "reinforce": [{ "id": "m01", "why": "cùng khéo léo dùng mưu và công cụ" }, { "id": "s05", "why": "đặt phần lợi của mình lên trước" }],
+      "oppose": [{ "id": "m11", "why": "minh bạch và chịu trách nhiệm về hành động" }, { "id": "p03", "why": "làm cùng nhóm, công khai đóng góp" }]
+    },
+    "upright": {
+      "intro": "Bảy Kiếm xuôi cho thấy một giai đoạn cần tính toán và khéo léo. Bạn có thể đang tự mình xoay xở, giữ kín vài điều, hoặc chọn lối đi vòng thay vì đối đầu trực diện.",
+      "overview": "Chiến thuật và sự nhạy bén là thế mạnh lúc này. Nhưng hãy để ý ranh giới giữa khôn ngoan và gian dối, giữa giữ kín và che giấu. Đôi khi chính bạn cũng cần cảnh giác với người xung quanh.",
+      "work": "Bạn có thể làm tốt hơn nếu tự chủ động và có chiến lược rõ, thay vì chờ cả nhóm. Đồng thời, kiểm tra kỹ các thoả thuận và bảo vệ ý tưởng của mình trước những người thiếu minh bạch.",
+      "love": "Có thể còn những điều chưa được nói hết trong mối quan hệ, từ một phía hoặc cả hai. Nếu bạn thấy cần giữ bí mật, hãy tự hỏi điều đó bảo vệ ai và cái giá về lâu dài là gì.",
+      "money": "Cẩn trọng với những lời mời có vẻ quá dễ dàng hay những người không rõ ràng. Giữ thông tin tài chính cá nhân kín đáo và đọc kỹ mọi cam kết trước khi đặt bút ký.",
+      "health": "Bạn có thể đang cố tự xử lý một mối lo sức khoẻ mà không nói với ai. Chia sẻ với người thân hoặc đi khám nếu có dấu hiệu kéo dài sẽ an toàn hơn là tự đoán.",
+      "spirit": "Làm một mình đôi khi là cần thiết để nghe rõ mình. Nhưng nếu sự cô độc đến từ việc không dám để ai thấy con người thật, hãy thử mở lòng với một người đáng tin."
+    },
+    "reversed": {
+      "intro": "Bảy Kiếm ngược cho thấy những điều bị giấu đang có nguy cơ lộ ra, hoặc lương tâm của bạn đã bắt đầu lên tiếng. Đây là lúc thôi đi đường vòng và nói thẳng.",
+      "overview": "Một kế hoạch kín có thể bị phát hiện, hoặc bạn mệt vì phải giữ bí mật. Thành thật bây giờ thường ít đau hơn để sự thật tự bung ra sau này. Hãy chọn thời điểm và cách nói phù hợp.",
+      "work": "Thông tin bị che giấu có thể được công khai, buộc mọi người phải đối mặt. Nếu bạn có phần liên quan, chủ động nhận trách nhiệm sẽ giữ được uy tín hơn là chống chế.",
+      "love": "Sự thật về một điều chưa nói có thể đến. Dù khó, đó là cơ hội để mối quan hệ dựa trên nền thành thật hơn. Nếu bạn là người giữ bí mật, hãy chủ động mở lời.",
+      "money": "Những khoản chi giấu giếm hay sắp xếp không minh bạch có thể bị lộ ra. Hãy rà soát lại, công khai với người liên quan, và sửa chữa những gì còn kịp sửa.",
+      "health": "Đừng giấu các triệu chứng với bác sĩ hay người thân vì ngại. Nói rõ những gì bạn đang trải qua giúp nhận được sự chăm sóc phù hợp hơn và giảm bớt gánh lo một mình.",
+      "spirit": "Cảm giác áy náy là lời nhắc nhẹ nhàng của lương tâm. Thay vì phớt lờ, hãy hỏi mình cần làm gì để thấy nhẹ lòng: xin lỗi, trả lại, hay đơn giản là nói thật."
+    }
+  }
+]

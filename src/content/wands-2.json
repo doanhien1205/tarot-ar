@@ -1,0 +1,233 @@
+[
+  {
+    "id": "w08",
+    "keywords": ["Tốc độ", "Tin tức dồn dập", "Mọi thứ vào guồng", "Hướng đi thẳng"],
+    "inAction": [
+      { "theme": "Bắt kịp nhịp đang tăng tốc", "points": ["Trả lời ngay những việc đã chờ quá lâu", "Chốt một quyết định trong ngày thay vì để sang tuần", "Đi nhanh nhưng vẫn nhìn đường", "Dọn bớt việc phụ để chạy được việc chính"] },
+      { "theme": "Đón tin tức đang bay tới", "points": ["Kiểm tra hộp thư và tin nhắn bị bỏ quên", "Hồi âm một lời mời hay một cuộc gọi", "Lọc tin thật khỏi tin đồn trước khi phản ứng", "Báo cho người liên quan biết mình đã nhận được"] },
+      { "theme": "Để công việc tự vào guồng", "points": ["Gỡ chỗ nghẽn cuối cùng trong một quy trình", "Tin vào đà đã có, bớt can thiệp thừa", "Giao việc rõ ràng để mọi người cùng chạy", "Ghi lại tiến độ để không bị cuốn đi"] },
+      { "theme": "Giữ một hướng đi thẳng", "points": ["Chọn một đích đến và nói nó ra thành lời", "Từ chối những ngả rẽ làm loãng sức", "Hỏi mỗi việc có đưa mình tới đích không", "Đi thẳng vào vấn đề khi trò chuyện"] }
+    ],
+    "description": "Tám cây gậy bay chéo qua bầu trời trong, song song như một loạt tên vừa được bắn đi, các đầu gậy còn nảy chồi xanh. Bên dưới là vùng đồi thoáng, một dòng sông uốn quanh và một mái nhà nhỏ trên sườn xa. Không có ai trên lá bài, chỉ có chuyển động.\n\nTám Gậy là lúc những gì bị đứng yên bỗng chuyển mình cùng lúc: tin tức tới, việc trôi, cơ hội đến gần. Lá bài mời bạn đón đà ấy bằng sự sẵn sàng, chọn rõ mình muốn bay về đâu, và đừng để tốc độ thay bạn quyết định.",
+    "pairs": {
+      "reinforce": [{ "id": "m07", "why": "cùng lao về phía trước với một hướng rõ" }, { "id": "w12", "why": "năng lượng xông pha và thay đổi nhanh" }],
+      "oppose": [{ "id": "m12", "why": "tạm dừng và chờ thay vì tăng tốc" }, { "id": "s04", "why": "nghỉ ngơi tĩnh lặng giữa chặng đường" }]
+    },
+    "upright": {
+      "intro": "Tám Gậy xuôi cho thấy mọi thứ đang chuyển động nhanh hơn bạn quen. Những việc treo lơ lửng có thể đồng loạt trôi đi, và tin tức dễ đến dồn dập trong một thời gian ngắn.",
+      "overview": "Đây là giai đoạn của đà và nhịp. Bạn không cần đẩy thêm, chỉ cần giữ tay lái và phản hồi kịp. Điều quan trọng là biết mình đang hướng về đâu giữa bao nhiêu thứ cùng bay tới.",
+      "work": "Dự án có thể bất ngờ được duyệt, email và cuộc họp dồn lại, hạn chót đến sớm hơn dự tính. Hãy ưu tiên ba việc chính mỗi ngày và trả lời gọn, rõ, đúng lúc.",
+      "love": "Tình cảm dễ tiến triển nhanh: tin nhắn qua lại liên tục, một cuộc hẹn đến chóng vánh, hoặc một người ở xa bỗng liên lạc. Hãy tận hưởng sự háo hức nhưng vẫn để lòng mình kịp hiểu điều đang diễn ra.",
+      "money": "Tiền có thể vào ra nhanh hơn thường lệ, cả khoản thu lẫn khoản chi. Ghi lại từng giao dịch, đối chiếu sổ sách đều đặn, và tránh quyết định lớn chỉ vì cảm giác phải làm ngay.",
+      "health": "Năng lượng dồi dào nhưng nhịp sống gấp dễ khiến bạn ăn vội, ngủ ít. Giữ vài mốc cố định trong ngày, như bữa sáng và giờ đi ngủ, để cơ thể có chỗ bám khi mọi thứ chạy nhanh.",
+      "spirit": "Đôi khi sự phát triển bên trong cũng đến theo từng đợt dồn dập, như nhiều điều cùng sáng ra một lúc. Hãy ghi lại những nhận biết ấy trước khi chúng trôi qua theo nhịp ngày."
+    },
+    "reversed": {
+      "intro": "Tám Gậy ngược nói về một đà đang bị chững lại hoặc bị đẩy đi quá vội. Năng lượng vẫn có đó, nhưng nó đang tắc ở đâu đó hoặc đang bay lệch khỏi đích bạn muốn.",
+      "overview": "Có thể bạn thấy mọi việc dậm chân tại chỗ, tin chờ mãi không tới, hoặc ngược lại bạn lao đi mà quên kiểm tra hướng. Hãy dừng một nhịp để hỏi: chỗ nghẽn thật sự nằm ở đâu?",
+      "work": "Kế hoạch dễ bị hoãn, thư từ thất lạc, hoặc một việc làm vội phải làm lại. Thay vì thúc mọi người, hãy rà xem khâu nào đang tắc và gỡ đúng khâu đó trước.",
+      "love": "Tình cảm có thể đi quá nhanh khiến một bên thấy ngợp, hoặc liên lạc thưa dần mà không ai nói rõ lý do. Một cuộc trò chuyện thẳng thắn về nhịp độ mỗi người cần thường giúp nhiều hơn là đoán.",
+      "money": "Khoản tiền mong đợi có thể đến chậm, hoặc bạn dễ chi tiêu bốc đồng vì thấy người khác làm. Hãy hoãn những khoản mua lớn vài ngày và kiểm tra lại các hạn thanh toán sắp tới.",
+      "health": "Cơ thể có thể đang phản ứng với nhịp sống quá gấp: mệt mỏi, căng cứng, khó ngủ. Giảm bớt một hai việc không cần thiết, nghỉ giữa giờ, và đi khám nếu những dấu hiệu ấy kéo dài.",
+      "spirit": "Sự sốt ruột muốn mọi thứ đến ngay có thể làm bạn quên rằng có những điều cần thời gian để chín. Thử làm một việc thật chậm mỗi ngày để tập lại cảm giác kiên nhẫn."
+    }
+  },
+  {
+    "id": "w09",
+    "keywords": ["Sự bền bỉ", "Tinh thần cảnh giác", "Gần tới đích", "Sức chịu đựng"],
+    "inAction": [
+      { "theme": "Bền bỉ đi tiếp từng bước", "points": ["Hoàn thành thêm một phần việc dù đang mệt", "Chia chặng cuối thành những đoạn ngắn", "Nhắc mình đã vượt qua những gì trước đây", "Giữ nhịp đều thay vì dốc sức một lần"] },
+      { "theme": "Canh chừng mà không đóng cửa", "points": ["Nhận ra dấu hiệu rủi ro trước khi nó lớn lên", "Đặt ranh giới rõ với những điều từng làm mình đau", "Phân biệt cảnh giác với nghi ngờ mọi người", "Để một vài người tin cậy đứng cạnh mình"] },
+      { "theme": "Nhìn thấy đích đến gần", "points": ["Liệt kê những gì còn lại để xong việc", "Không bắt đầu thêm việc mới lúc này", "Hình dung khoảnh khắc mình chạm đích", "Dồn sức cho phần quan trọng nhất"] },
+      { "theme": "Chăm lo sức chịu đựng", "points": ["Băng bó những vết thương nhỏ trước khi đi tiếp", "Ngủ đủ để giữ được sự tỉnh táo", "Xin giúp đỡ khi gánh đã quá sức", "Ăn uống tử tế trong những ngày căng thẳng"] }
+    ],
+    "description": "Một người đàn ông đầu quấn băng đứng tựa vào cây gậy, hai tay nắm chặt, mắt liếc sang bên đầy dè chừng. Sau lưng anh, tám cây gậy khác cắm thẳng hàng như một hàng rào. Dáng anh mỏi mệt nhưng chưa hề buông, như người vừa qua nhiều trận và vẫn đang chờ trận kế.\n\nChín Gậy là chặng gần cuối, khi sức đã hao mà đích chưa tới. Lá bài mời bạn ghi nhận mình đã đi xa thế nào, chăm lại những vết thương, và giữ lửa thêm một quãng nữa mà không để sự đề phòng biến thành bức tường ngăn mọi người.",
+    "pairs": {
+      "reinforce": [{ "id": "w07", "why": "giữ vững vị trí trước sức ép" }, { "id": "m08", "why": "sức mạnh bền bỉ và lòng kiên nhẫn" }],
+      "oppose": [{ "id": "m00", "why": "tin tưởng hồn nhiên, không chút đề phòng" }, { "id": "w04", "why": "thảnh thơi ăn mừng khi việc đã xong" }]
+    },
+    "upright": {
+      "intro": "Chín Gậy xuôi cho thấy bạn đã đi một chặng dài và mang theo vài vết xước. Bạn mệt, nhưng còn đứng vững, và đích đến có lẽ đã gần hơn bạn tưởng.",
+      "overview": "Đây là lúc của sự kiên trì hơn là của sức bật. Những thử thách vừa qua dạy bạn cảnh giác, và điều đó hữu ích. Chỉ cần giữ sức cho chặng cuối thay vì tiêu nó vào lo lắng.",
+      "work": "Một dự án dài đang tới hồi kết, nhưng có thể còn vài trở ngại hoặc yêu cầu sửa đổi phút chót. Hãy bám vào kế hoạch, chuẩn bị phương án dự phòng, và đừng bỏ dở khi chỉ còn ít bước.",
+      "love": "Những tổn thương cũ có thể khiến bạn dè dặt khi mở lòng. Sự thận trọng là dễ hiểu, nhưng hãy để người trước mặt được đánh giá bằng hành động của chính họ, không phải bằng ký ức về người khác.",
+      "money": "Bạn đã cố gắng giữ vững tài chính qua một giai đoạn khó và có thể sắp qua được. Tiếp tục kiểm soát chi tiêu, giữ quỹ dự phòng, và cẩn trọng với những lời mời gọi nghe quá dễ dàng.",
+      "health": "Cơ thể đang gồng lâu nên dễ mỏi, đau vai gáy hoặc khó thư giãn. Hãy cho mình những quãng nghỉ thật sự, vận động nhẹ, và để ý những cơn đau nhỏ trước khi chúng thành chuyện lớn.",
+      "spirit": "Bạn đã chứng minh với chính mình rằng mình chịu được nhiều hơn mình nghĩ. Giờ là lúc học cách mang sức mạnh ấy một cách mềm hơn, để kiên cường không có nghĩa là luôn phải gồng."
+    },
+    "reversed": {
+      "intro": "Chín Gậy ngược nói về sức chịu đựng đã chạm giới hạn. Sự cảnh giác có thể đã thành mệt mỏi, hoặc thành nghi ngờ với cả những người muốn giúp bạn.",
+      "overview": "Bạn có thể đang muốn bỏ cuộc ngay khi gần xong, hoặc đã phòng thủ lâu đến mức quên vì sao mình bắt đầu. Hãy thử hỏi: mình cần nghỉ, cần người giúp, hay thật sự cần dừng lại?",
+      "work": "Áp lực kéo dài dễ khiến bạn thấy ai cũng là đối thủ, hoặc muốn nghỉ ngang một việc đã gần xong. Trước khi quyết định, hãy nghỉ vài ngày nếu có thể, rồi nhìn lại với đầu óc tỉnh hơn.",
+      "love": "Bức tường bạn dựng để tự bảo vệ có thể đang ngăn cả sự gần gũi. Thử nói thật với người thân yêu rằng bạn đang mệt và đang sợ, thay vì giữ khoảng cách mà không giải thích.",
+      "money": "Căng thẳng tài chính kéo dài có thể khiến bạn hoặc buông xuôi, hoặc nghi ngờ mọi lời khuyên. Hãy ngồi xuống với một người đáng tin để cùng nhìn các con số, từng bước một.",
+      "health": "Dấu hiệu kiệt sức có thể đang rõ dần: ngủ không sâu, dễ cáu, đau nhức kéo dài. Hãy ưu tiên nghỉ ngơi trước mọi việc khác, và đi khám nếu tình trạng không cải thiện sau một thời gian.",
+      "spirit": "Không phải trận nào cũng cần thắng bằng sức một mình. Buông bớt thói quen phòng thủ, để ai đó đứng cạnh, có thể là điều giúp bạn đi nốt quãng còn lại."
+    }
+  },
+  {
+    "id": "w10",
+    "keywords": ["Gánh nặng", "Ôm quá nhiều việc", "Trách nhiệm đè vai", "Chặng về đích"],
+    "inAction": [
+      { "theme": "Nhận diện gánh nặng mình mang", "points": ["Viết ra mọi việc đang đè lên vai", "Đánh dấu những gì thật sự là của mình", "Để ý lúc nào cơ thể căng nhất", "Thừa nhận mình đang mệt, dù chỉ với bản thân"] },
+      { "theme": "Bớt ôm những việc không cần", "points": ["Gạch bỏ một lời hứa không còn hợp lý", "Hoãn những việc không có hạn chót thật", "Thôi làm thay phần việc của người khác", "Nói không với một yêu cầu mới tuần này"] },
+      { "theme": "Chia lại trách nhiệm cho công bằng", "points": ["Nhờ người trong nhà cùng gánh việc chung", "Trao đổi với cấp trên về khối lượng việc", "Hướng dẫn người khác để họ làm được thay mình", "Đặt câu hỏi ai thật sự chịu trách nhiệm việc này"] },
+      { "theme": "Đi nốt quãng đường còn lại", "points": ["Nhìn về đích thay vì nhìn đống việc", "Hoàn tất từng phần rồi đặt xuống ngay", "Tự thưởng nhỏ sau mỗi đoạn đã xong", "Lên kế hoạch để chặng sau nhẹ hơn"] }
+    ],
+    "description": "Một người đàn ông ôm cả mười cây gậy trước ngực, lưng còng xuống, mặt gần như bị bó gậy che khuất. Anh bước từng bước nặng nề về phía một ngôi nhà và những hàng cây phía xa. Đích không còn quá xa, nhưng cách anh mang gánh khiến anh không nhìn thấy đường.\n\nMười Gậy là khi thành công và trách nhiệm chồng lên nhau đến mức thành gánh. Lá bài mời bạn dừng lại để xếp lại bó gậy: cái gì cần mang tiếp, cái gì có thể đặt xuống hay trao cho người khác, để bạn về tới nhà mà vẫn còn sức sống.",
+    "pairs": {
+      "reinforce": [{ "id": "w09", "why": "gồng mình ở chặng cuối dù đã mỏi" }, { "id": "m15", "why": "ràng buộc tự mình chưa chịu tháo ra" }],
+      "oppose": [{ "id": "s04", "why": "đặt mọi thứ xuống để hồi phục" }, { "id": "p09", "why": "thong thả tận hưởng thành quả của mình" }]
+    },
+    "upright": {
+      "intro": "Mười Gậy xuôi cho thấy bạn đang mang nhiều hơn sức mình nên mang. Có thể đó là cái giá của thành công, của lòng tốt, hoặc của thói quen không biết từ chối.",
+      "overview": "Bạn vẫn đang tiến lên, nhưng mỗi bước đều nặng. Vấn đề không hẳn là bạn yếu, mà là cách gánh đang không bền. Hãy xem lại việc nào thật sự phải do bạn làm.",
+      "work": "Khối lượng công việc dễ vượt quá thời gian và sức lực, nhất là khi bạn được tin cậy và khó từ chối. Hãy lập danh sách ưu tiên rõ ràng và trao đổi thẳng về giới hạn của mình.",
+      "love": "Trong một mối quan hệ, bạn có thể đang gánh phần lớn việc nhà, cảm xúc hoặc trách nhiệm. Nói ra điều đó một cách bình tĩnh là bước đầu để hai người chia lại cho công bằng.",
+      "money": "Gánh nặng tài chính như nợ, chi phí gia đình hay nhiều khoản phải lo cùng lúc có thể đè lên vai. Liệt kê toàn bộ để thấy rõ bức tranh, rồi xử lý từng khoản theo thứ tự ưu tiên.",
+      "health": "Căng thẳng kéo dài thường đọng lại ở vai, lưng và giấc ngủ. Đừng đợi xong hết việc mới nghỉ; hãy chen những quãng thả lỏng ngắn vào ngày, và lắng nghe khi cơ thể báo đã đủ.",
+      "spirit": "Cảm giác phải tự mình gánh mọi thứ đôi khi đến từ niềm tin rằng mình chỉ có giá trị khi hữu ích. Bạn vẫn đáng quý ngay cả khi đặt bớt gánh xuống."
+    },
+    "reversed": {
+      "intro": "Mười Gậy ngược là lúc bạn bắt đầu đặt bớt gánh xuống, hoặc là lúc gánh đã quá nặng đến mức không thể mang tiếp. Cả hai đều mở ra cơ hội sắp xếp lại.",
+      "overview": "Có thể bạn đang học cách uỷ thác và nói không, hoặc đang sụp xuống vì đã cố quá lâu. Hãy chọn một việc để buông ngay hôm nay, thay vì đợi cơ thể buộc bạn phải buông.",
+      "work": "Đây là lúc tốt để giao bớt việc, xin thêm nhân lực hoặc đàm phán lại hạn chót. Nếu bạn còn ngại, hãy nhớ rằng một người kiệt sức cũng không giúp được công việc tốt hơn.",
+      "love": "Bạn có thể nhận ra mình đã ôm quá nhiều trách nhiệm trong mối quan hệ. Hãy nói rõ điều mình cần người kia chia sẻ, và cho họ cơ hội góp phần theo cách của họ.",
+      "money": "Có thể bạn đang tìm cách cắt bớt các nghĩa vụ tài chính, hoặc cảm thấy không xoay xở nổi. Ngồi lại với một người am hiểu để lập kế hoạch trả dần thường nhẹ hơn tự gồng một mình.",
+      "health": "Cơ thể có thể đang báo động bằng mệt mỏi, đau lưng hay mất ngủ kéo dài. Hãy giảm tải thật sự, ngủ đủ, và đi khám nếu những dấu hiệu ấy không dịu đi sau khi nghỉ.",
+      "spirit": "Buông gánh không phải là thất bại mà là sự tôn trọng giới hạn của mình. Khi tay rảnh hơn, bạn mới có chỗ để đón những điều nuôi dưỡng mình."
+    }
+  },
+  {
+    "id": "w11",
+    "keywords": ["Háo hức khám phá", "Tin vui", "Tinh thần phiêu lưu", "Ý tưởng mới"],
+    "inAction": [
+      { "theme": "Khám phá điều mình chưa biết", "points": ["Đăng ký một lớp học thử về chủ đề lạ", "Đi một con đường mới đến chỗ quen", "Đọc về một lĩnh vực khác hẳn nghề mình", "Hỏi thêm một câu khi thấy tò mò"] },
+      { "theme": "Đón nhận một tin vui", "points": ["Mở lòng với lời mời vừa đến", "Chia sẻ niềm vui nhỏ với người thân", "Hồi âm sớm khi có cơ hội mới", "Ghi lại điều tốt vừa xảy ra trong ngày"] },
+      { "theme": "Sống với tinh thần phiêu lưu", "points": ["Lên kế hoạch cho một chuyến đi ngắn", "Thử một món ăn, một sở thích chưa từng thử", "Cho phép mình vụng về khi bắt đầu", "Gặp gỡ những người khác với nhóm quen"] },
+      { "theme": "Nuôi một ý tưởng mới", "points": ["Viết ý tưởng ra giấy trước khi nó bay mất", "Làm một bản thử nhỏ trong cuối tuần", "Kể ý tưởng cho một người biết lắng nghe", "Đặt hạn để bước đầu tiên thật sự xảy ra"] }
+    ],
+    "description": "Một chàng trai trẻ mặc áo choàng in hình kỳ nhông, đội mũ có lông chim đỏ, đứng giữa vùng đất cát với những đụn đá và kim tự tháp phía xa. Hai tay cậu cầm một cây gậy cao đang nảy lộc, mắt ngước nhìn lên đầu gậy với vẻ say mê như vừa phát hiện điều gì mới.\n\nTiểu Đồng Gậy là tia lửa tò mò của người mới bắt đầu. Lá bài mời bạn đi theo sự háo hức ấy, thử điều chưa từng thử, đón tin vui với lòng mở, và đặt cho ngọn lửa nhỏ một bước cụ thể để nó không chỉ là cảm hứng thoáng qua.",
+    "pairs": {
+      "reinforce": [{ "id": "m00", "why": "bước vào điều mới với lòng hồn nhiên" }, { "id": "w01", "why": "tia lửa cảm hứng vừa được thắp lên" }],
+      "oppose": [{ "id": "c04", "why": "thờ ơ, không buồn nhìn điều mới" }, { "id": "p12", "why": "chậm rãi theo lối quen, ít mạo hiểm" }]
+    },
+    "upright": {
+      "intro": "Tiểu Đồng Gậy xuôi mang đến năng lượng của sự háo hức. Một tin vui, một ý tưởng hay một chuyến khám phá có thể đang gõ cửa, kéo bạn ra khỏi nhịp sống quen thuộc.",
+      "overview": "Bạn đang ở giai đoạn tò mò và muốn thử. Chưa cần biết hết đường đi, chỉ cần dám bước những bước đầu. Sự nhiệt tình lúc này là nguồn lực quý, hãy dùng nó vào một việc cụ thể.",
+      "work": "Có thể có tin tốt về công việc, một nhiệm vụ mới hoặc cơ hội học kỹ năng khác. Hãy xung phong thử, đặt câu hỏi nhiều, và chấp nhận rằng ban đầu mình sẽ còn non tay.",
+      "love": "Tình cảm mang màu sắc tươi mới: một lời tỏ bày, một buổi hẹn vui, hoặc cảm giác rung động như thuở đầu. Hãy để sự hồn nhiên dẫn đường, nhưng vẫn quan sát xem đôi bên có thật lòng không.",
+      "money": "Một ý tưởng kiếm thêm hoặc một tin vui nhỏ về tiền bạc có thể xuất hiện. Hãy tìm hiểu kỹ và bắt đầu ở quy mô nhỏ trước khi bỏ nhiều công sức hay tiền bạc vào đó.",
+      "health": "Năng lượng tươi mới là dịp tốt để thử một môn vận động mới hoặc thay đổi thói quen. Chọn thứ khiến bạn thấy vui thay vì thấy bị ép, như thế bạn sẽ dễ theo lâu hơn.",
+      "spirit": "Tâm hồn bạn đang khao khát được khám phá. Hãy cho phép mình học như một người mới, không cần giỏi ngay, chỉ cần giữ được niềm thích thú khi tìm ra điều mới mẻ."
+    },
+    "reversed": {
+      "intro": "Tiểu Đồng Gậy ngược nói về sự háo hức chưa tìm được chỗ bám. Ý tưởng nhiều nhưng ít cái đi tới đâu, hoặc niềm hứng khởi tắt nhanh như khi nó đến.",
+      "overview": "Bạn có thể đang nhảy từ việc này sang việc khác, hoặc chần chừ mãi chưa dám bắt đầu. Hãy chọn một ý tưởng duy nhất và cam kết với nó trong một khoảng thời gian rõ ràng.",
+      "work": "Dễ có những dự án bỏ dở hoặc tin tức chậm đến. Thay vì ôm thêm việc mới, hãy hoàn tất một việc đang dang dở và xin góp ý từ người có kinh nghiệm hơn.",
+      "love": "Cảm xúc có thể bùng lên rồi nguội nhanh, hoặc một bên thiếu sự nghiêm túc. Nếu bạn thấy mình chóng chán, hãy hỏi xem điều mình tìm là người kia hay chỉ là cảm giác mới lạ.",
+      "money": "Dễ chi tiền cho những sở thích mới rồi bỏ ngang, hoặc bị cuốn vào ý tưởng kiếm tiền nghe hấp dẫn mà thiếu cơ sở. Hãy đợi vài ngày trước khi mua sắm theo hứng.",
+      "health": "Bạn có thể bắt đầu nhiều thói quen tốt rồi bỏ giữa chừng. Thay vì đặt mục tiêu lớn, hãy chọn một việc thật nhỏ, như đi bộ mười phút, và giữ nó đều đặn trong hai tuần.",
+      "spirit": "Sự bồn chồn muốn tìm điều mới có thể che đi nhu cầu được đi sâu vào một điều. Thử ở lại lâu hơn với một thực hành, một cuốn sách, và xem nó mở ra gì."
+    }
+  },
+  {
+    "id": "w12",
+    "keywords": ["Đam mê", "Tinh thần xông pha", "Thay đổi chóng vánh", "Hành động táo bạo"],
+    "inAction": [
+      { "theme": "Đi theo điều mình đam mê", "points": ["Dành thời gian cho việc khiến mình hứng khởi nhất", "Nói thật về điều mình muốn theo đuổi", "Để cảm hứng dẫn tới một việc làm cụ thể", "Tìm những người cùng chung ngọn lửa"] },
+      { "theme": "Xông pha vào việc còn ngại", "points": ["Nhận một nhiệm vụ khó mà người khác né", "Gọi cuộc điện thoại mình đã trì hoãn", "Bắt đầu trước khi cảm thấy sẵn sàng hoàn toàn", "Đứng ra bảo vệ một ý kiến mình tin"] },
+      { "theme": "Đón nhận thay đổi đang đến nhanh", "points": ["Chuẩn bị sẵn tinh thần cho một chuyến đi hay chuyển chỗ", "Thích nghi nhanh khi kế hoạch đổi hướng", "Giữ lại những gì cốt lõi khi mọi thứ xoay vần", "Xem thay đổi như một chuyến phiêu lưu"] },
+      { "theme": "Hành động táo bạo nhưng có hướng", "points": ["Chọn một đích đến rõ trước khi phi nước đại", "Tính trước một bước lùi nếu cần", "Kiểm tra xem lòng can đảm có đang thành liều lĩnh", "Hoàn tất điều đã khởi xướng"] }
+    ],
+    "description": "Một kỵ sĩ mặc giáp, khoác áo in hình kỳ nhông, ngồi trên con ngựa đang chồm hai chân trước. Anh cầm một cây gậy nảy lộc, mũ cắm chùm lông đỏ bay phần phật như ngọn lửa. Phía sau là sa mạc với những kim tự tháp, như thể anh sắp phi qua vùng đất ấy trong chớp mắt.\n\nKỵ Sĩ Gậy là sức nóng của đam mê đang muốn lên đường. Lá bài mời bạn dám hành động, dám đổi thay, dám đi về phía điều làm mình sống động, đồng thời giữ một tay trên dây cương để ngọn lửa đưa bạn tới nơi chứ không chỉ cháy thật to rồi tắt.",
+    "pairs": {
+      "reinforce": [{ "id": "w08", "why": "chuyển động nhanh và dồn dập" }, { "id": "m07", "why": "quyết tâm lao về phía trước" }],
+      "oppose": [{ "id": "p12", "why": "chậm mà chắc, từng bước một" }, { "id": "m14", "why": "điều độ, pha trộn và kiên nhẫn" }]
+    },
+    "upright": {
+      "intro": "Kỵ Sĩ Gậy xuôi mang năng lượng của người sẵn sàng lên đường. Có điều gì đó thôi thúc bạn hành động ngay, thay đổi nhanh, và theo đuổi điều mình thật sự đam mê.",
+      "overview": "Đây là giai đoạn của sự dấn thân. Sự tự tin và nhiệt huyết giúp bạn vượt qua những do dự cũ. Chỉ cần nhớ rằng ngọn lửa mạnh cần có hướng, nếu không nó dễ lan ra khắp nơi.",
+      "work": "Bạn có thể được giao một việc cần tốc độ và sự táo bạo, hoặc muốn chuyển sang hướng mới. Hãy dùng nhiệt huyết để mở đường, nhưng ghi lại kế hoạch đủ rõ để người khác theo kịp.",
+      "love": "Tình cảm nồng nhiệt và nhiều đam mê, có thể có một người đến đầy cuốn hút. Hãy tận hưởng sự hứng khởi, đồng thời để ý xem cảm xúc ấy có đi cùng sự quan tâm lâu dài không.",
+      "money": "Bạn dễ muốn hành động nhanh với tiền bạc: một khoản đầu tư cho bản thân, một chuyến đi, một cơ hội kinh doanh. Hãy đặt giới hạn chi tiêu trước khi bắt đầu để sự hào hứng không đi quá xa.",
+      "health": "Năng lượng dồi dào, thích hợp với những hoạt động thể chất mạnh. Hãy khởi động kỹ, đừng ép cơ thể vượt ngưỡng chỉ vì đang hưng phấn, và nhớ uống đủ nước, ngủ đủ giấc.",
+      "spirit": "Ngọn lửa trong bạn đang muốn được sống trọn. Hãy hỏi điều gì thật sự làm mình thấy mình đang sống, và để hành động của bạn trả lời câu hỏi đó."
+    },
+    "reversed": {
+      "intro": "Kỵ Sĩ Gậy ngược là ngọn lửa đang cháy loạn hoặc bị dồn nén. Bạn có thể quá nóng vội, đổi ý liên tục, hoặc đầy năng lượng mà không biết dồn vào đâu.",
+      "overview": "Những quyết định bốc đồng gần đây có thể đang để lại hậu quả cần xử lý. Trước khi lao vào việc mới, hãy dừng lại một nhịp, chọn một hướng duy nhất, và đi tới cùng với nó.",
+      "work": "Dễ có những dự án khởi đầu rầm rộ rồi bỏ dở, hoặc va chạm vì bạn thiếu kiên nhẫn với người khác. Hãy hoàn tất một việc trước khi nhận thêm, và lắng nghe trước khi phản ứng.",
+      "love": "Tình cảm có thể đến nhanh rồi đi nhanh, hoặc có những cơn nóng giận khiến hai người tổn thương. Hãy chậm lại để hiểu nhau, và tránh nói những lời quyết liệt khi đang bực.",
+      "money": "Chi tiêu theo cảm hứng hoặc quyết định tiền bạc vội vàng có thể khiến bạn hụt hơi. Đặt một quy tắc chờ một ngày trước mỗi khoản chi lớn, và xem lại ngân sách tháng này.",
+      "health": "Năng lượng thất thường dễ khiến bạn tập quá sức rồi bỏ ngang, hoặc bồn chồn khó ngủ. Hãy tìm một nhịp vận động vừa phải và đều đặn, và chú ý những chấn thương nhỏ.",
+      "spirit": "Sự sốt ruột có thể đang che đi điều bạn thật sự tìm kiếm. Thử ngồi yên vài phút mỗi ngày để phân biệt đâu là đam mê thật, đâu chỉ là ý muốn được chạy trốn."
+    }
+  },
+  {
+    "id": "w13",
+    "keywords": ["Sự tự tin", "Ấm áp", "Sức hút tự nhiên", "Quyết tâm rực sáng"],
+    "inAction": [
+      { "theme": "Đứng vững trong sự tự tin", "points": ["Nhận lời khen mà không chối đẩy", "Nói ý kiến của mình trong cuộc họp", "Mặc thứ khiến mình thấy là chính mình", "Bước vào căn phòng với dáng thẳng lưng"] },
+      { "theme": "Lan toả sự ấm áp quanh mình", "points": ["Hỏi thăm một người đang im lặng", "Mời bạn bè đến nhà ăn một bữa", "Khích lệ ai đó vừa bắt đầu việc mới", "Đón người mới vào nhóm một cách cởi mở"] },
+      { "theme": "Dùng sức hút cho điều tốt", "points": ["Kết nối hai người có thể giúp nhau", "Truyền cảm hứng bằng cách làm gương", "Đứng ra kêu gọi cho một việc chung", "Để người khác cũng được tỏa sáng cạnh mình"] },
+      { "theme": "Giữ lửa quyết tâm cho mục tiêu", "points": ["Viết mục tiêu và đặt nơi dễ thấy", "Sắp xếp ngày quanh việc quan trọng nhất", "Không để lời nghi ngờ làm mình chùn bước", "Chăm sóc bản thân để lửa không cạn"] }
+    ],
+    "description": "Một nữ hoàng ngồi trên ngai đá chạm hình sư tử, tay phải cầm cây gậy nảy lộc, tay trái cầm một bông hướng dương. Dưới chân bà, một con mèo đen ngồi thẳng nhìn về phía trước. Bà ngồi chân hơi dang, thế ngồi cởi mở và vững chãi, quanh ngai là những bông hướng dương và bầu trời sáng.\n\nNữ Hoàng Gậy là ngọn lửa đã biết mình là ai. Lá bài mời bạn sống tự tin và ấm áp, để sự hiện diện của mình sưởi ấm người xung quanh, theo đuổi mục tiêu bằng quyết tâm rõ ràng mà không cần ai cho phép.",
+    "pairs": {
+      "reinforce": [{ "id": "m03", "why": "nuôi dưỡng và sức sáng tạo dồi dào" }, { "id": "w06", "why": "tự tin đứng trước đám đông" }],
+      "oppose": [{ "id": "c04", "why": "khép kín, thờ ơ và thiếu lửa" }, { "id": "m09", "why": "lùi vào trong thay vì tỏa ra" }]
+    },
+    "upright": {
+      "intro": "Nữ Hoàng Gậy xuôi là sự tự tin ấm áp của người biết giá trị bản thân. Bạn có sức hút tự nhiên, và lúc này người khác dễ tìm đến bạn để được truyền thêm năng lượng.",
+      "overview": "Bạn đang ở vị trí thuận lợi để thể hiện mình và dẫn dắt bằng sự nhiệt tình. Hãy tin vào khả năng của mình, nói rõ điều mình muốn, và cứ để ánh sáng của mình được nhìn thấy.",
+      "work": "Khả năng giao tiếp và truyền cảm hứng giúp bạn nổi bật, có thể được giao vai trò kết nối hoặc dẫn dắt nhóm. Hãy dùng sự tự tin để mở đường, đồng thời ghi nhận đóng góp của người khác.",
+      "love": "Bạn toả ra sức hút khó cưỡng. Trong mối quan hệ, sự ấm áp và thẳng thắn của bạn giúp hai người gần nhau hơn. Người độc thân dễ gặp ai đó khi đang làm điều mình yêu thích.",
+      "money": "Bạn có khả năng biến sở trường và các mối quan hệ thành nguồn thu. Hãy tự tin đặt giá đúng cho công sức của mình, và quản lý tiền bạc với cùng sự chủ động như khi theo đuổi mục tiêu.",
+      "health": "Sức sống dồi dào, tinh thần tươi sáng. Hãy giữ năng lượng ấy bằng vận động ngoài trời, nắng sớm và những hoạt động khiến bạn vui, đồng thời đừng quên dành thời gian nghỉ cho riêng mình.",
+      "spirit": "Bạn đang học cách yêu chính mình một cách vững vàng, không cần người khác xác nhận. Khi ngọn lửa bên trong ổn định, bạn có thể sưởi ấm người khác mà không bị cháy cạn."
+    },
+    "reversed": {
+      "intro": "Nữ Hoàng Gậy ngược là ngọn lửa đang chập chờn. Sự tự tin có thể lung lay, hoặc lửa hướng sai chỗ, thành ghen tị, đòi hỏi hay nhu cầu được chú ý.",
+      "overview": "Bạn có thể đang so sánh mình với người khác và thấy thiếu, hoặc cố kiểm soát để giữ vị trí. Hãy quay về hỏi: mình đang cần điều gì mà chưa tự trao cho mình?",
+      "work": "Dễ có cảm giác bị lấn át, hoặc bạn ôm quá nhiều để chứng tỏ năng lực. Thay vì cạnh tranh ngầm, hãy nói rõ đóng góp của mình và học cách chia sẻ ánh đèn với đồng nghiệp.",
+      "love": "Sự bất an có thể biến thành ghen tuông hoặc đòi hỏi đối phương phải chứng minh tình cảm. Hãy nói thẳng nỗi lo của mình, và tìm lại những việc giúp bạn thấy có giá trị bên ngoài mối quan hệ.",
+      "money": "Có thể bạn chi tiêu để tạo hình ảnh hoặc để tự an ủi khi thấy chưa đủ. Xem lại các khoản chi gần đây và hỏi khoản nào thật sự phục vụ cuộc sống của bạn.",
+      "health": "Năng lượng có thể tụt khi bạn cho đi quá nhiều mà ít được nạp lại. Hãy ngủ đủ, ăn đúng bữa, giảm bớt cam kết xã hội, và để ý những dấu hiệu mệt mỏi kéo dài.",
+      "spirit": "Sự tự tin thật không đến từ việc hơn người khác. Thử liệt kê những điều bạn tự hào về mình, không kèm so sánh, để ngọn lửa được nuôi từ bên trong."
+    }
+  },
+  {
+    "id": "w14",
+    "keywords": ["Tầm nhìn xa", "Khả năng dẫn dắt", "Dám chịu trách nhiệm", "Tinh thần khởi nghiệp"],
+    "inAction": [
+      { "theme": "Vạch ra tầm nhìn dài hạn", "points": ["Viết ra điều mình muốn đạt trong năm năm tới", "Nhìn bức tranh lớn trước khi sa vào chi tiết", "Chia tầm nhìn thành những mốc cụ thể", "Kể tầm nhìn ấy cho người cùng đi"] },
+      { "theme": "Dẫn dắt người khác bằng làm gương", "points": ["Đi trước ở phần việc khó nhất", "Giao việc kèm niềm tin, không kèm kiểm soát", "Lắng nghe ý kiến trước khi chốt quyết định", "Nâng đỡ người có tiềm năng trong nhóm"] },
+      { "theme": "Đứng ra nhận trách nhiệm", "points": ["Đưa ra quyết định khi mọi người còn chần chừ", "Nhận phần sai thay vì đổ cho hoàn cảnh", "Giữ lời hứa với những người tin mình", "Chịu kết quả của lựa chọn mình đã làm"] },
+      { "theme": "Khởi xướng điều chưa ai làm", "points": ["Đề xuất một cách làm mới trong nhóm", "Bắt đầu một dự án riêng dù còn nhỏ", "Biến một ý tưởng thành kế hoạch hành động", "Chấp nhận rủi ro có tính toán"] }
+    ],
+    "description": "Một vị vua ngồi trên ngai có lưng tựa chạm hình sư tử và kỳ nhông, tay phải cầm cây gậy nảy lộc. Ông hơi nghiêng người về phía trước, như sắp đứng dậy để hành động. Áo choàng của ông cũng in hình kỳ nhông tự cắn đuôi, và dưới chân ngai có một con kỳ nhông nhỏ đang bò.\n\nVua Gậy là ngọn lửa đã trưởng thành thành tầm nhìn và sự dẫn dắt. Lá bài mời bạn đứng ra cầm lái, nhìn xa hơn những việc trước mắt, dám quyết định và chịu trách nhiệm, đồng thời truyền lửa để người khác cùng đi với bạn.",
+    "pairs": {
+      "reinforce": [{ "id": "m04", "why": "quyền chủ động và khả năng dẫn dắt" }, { "id": "m01", "why": "ý chí biến tầm nhìn thành hiện thực" }],
+      "oppose": [{ "id": "s02", "why": "né tránh quyết định, giữ thế chờ" }, { "id": "m12", "why": "tạm dừng và buông thay vì cầm lái" }]
+    },
+    "upright": {
+      "intro": "Vua Gậy xuôi là người dẫn đường có tầm nhìn và dám hành động. Lá bài cho thấy bạn đang có đủ kinh nghiệm và nhiệt huyết để đứng ra định hướng cho mình và cho người khác.",
+      "overview": "Bạn nhìn thấy những khả năng mà người khác chưa thấy, và có sức để biến chúng thành hiện thực. Hãy tin vào trực giác lãnh đạo của mình, đồng thời để mọi người được góp phần vào kế hoạch.",
+      "work": "Đây là thời điểm tốt để nhận vai trò dẫn dắt, khởi động dự án riêng hoặc đề xuất một hướng đi lớn. Hãy trình bày tầm nhìn rõ ràng và chuẩn bị sẵn người, nguồn lực để thực hiện.",
+      "love": "Bạn thể hiện tình cảm bằng sự chủ động, che chở và những kế hoạch chung cho tương lai. Hãy nhớ rằng người bạn đời cần được cùng quyết định, không chỉ được dẫn đi theo.",
+      "money": "Bạn có khả năng nhìn ra cơ hội và chịu trách nhiệm với quyết định tài chính của mình. Hãy lập kế hoạch dài hạn, tham khảo người hiểu biết, và cân nhắc rủi ro trước những bước lớn.",
+      "health": "Năng lượng mạnh và ý chí cao giúp bạn giữ được thói quen tốt. Hãy lấy chính sức khoẻ làm một phần của tầm nhìn, và nhớ rằng người dẫn dắt cũng cần nghỉ ngơi để giữ được sự minh mẫn.",
+      "spirit": "Bạn đang trưởng thành thành người có thể truyền cảm hứng cho người khác. Sống đúng với giá trị của mình mỗi ngày là cách dẫn dắt sâu sắc nhất."
+    },
+    "reversed": {
+      "intro": "Vua Gậy ngược là ngọn lửa lãnh đạo bị đẩy quá đà hoặc bị bóp nghẹt. Bạn có thể đang áp đặt, đặt kỳ vọng quá cao, hoặc vội quyết định mà chưa hỏi ai.",
+      "overview": "Tầm nhìn của bạn vẫn có giá trị, nhưng cách bạn dẫn có thể đang làm người khác xa lánh hoặc kiệt sức. Hãy chậm lại, lắng nghe nhiều hơn, và xem lại kỳ vọng nào là thực tế.",
+      "work": "Dễ có va chạm vì bạn muốn mọi việc theo ý mình và theo tốc độ của mình. Thử giao quyền thật sự cho một người trong nhóm và để họ làm theo cách của họ.",
+      "love": "Bạn có thể đang kiểm soát hoặc đòi hỏi người kia sống theo hình mẫu của mình. Hãy hỏi đối phương họ mong muốn điều gì, và sẵn lòng nhường bước ở những chuyện không quá quan trọng.",
+      "money": "Những quyết định tài chính vội vàng hoặc tham vọng quá lớn có thể khiến bạn chịu áp lực. Hãy rà lại các cam kết, giảm bớt rủi ro, và hỏi ý kiến người khác trước khi tiếp tục.",
+      "health": "Áp lực tự đặt ra có thể khiến bạn căng thẳng, nóng nảy hoặc mất ngủ. Hãy giảm bớt kỳ vọng với chính mình, dành thời gian nghỉ thật sự, và đi khám nếu căng thẳng kéo dài.",
+      "spirit": "Người dẫn dắt giỏi cũng biết lúc nào nên lùi lại. Buông bớt nhu cầu kiểm soát có thể giúp bạn thấy những con đường mà ý chí một mình không mở ra."
+    }
+  }
+]

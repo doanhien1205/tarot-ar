@@ -1,0 +1,233 @@
+[
+  {
+    "id": "c08",
+    "keywords": ["Rời bỏ điều cũ", "Tìm ý nghĩa sâu hơn", "Lắng nghe nội tâm", "Can đảm bước đi"],
+    "inAction": [
+      { "theme": "Rời khỏi điều không còn nuôi dưỡng", "points": ["Nhận ra một mối quan hệ hay công việc đã cạn", "Thôi cố lấp đầy chiếc cốc đã thiếu từ lâu", "Gói ghém hành lý mà không cần ai cho phép", "Cảm ơn những gì đã qua trước khi quay lưng"] },
+      { "theme": "Tìm kiếm ý nghĩa sâu hơn", "points": ["Hỏi mình điều gì thật sự khiến mình thấy sống", "Đọc, đi, gặp những người mở ra góc nhìn mới", "Chấp nhận rằng thành công bên ngoài chưa đủ", "Dành thời gian cho câu hỏi chưa có lời đáp"] },
+      { "theme": "Lắng nghe tiếng nói bên trong", "points": ["Để ý cảm giác trống rỗng thay vì lấp nó đi", "Viết nhật ký về điều mình đang thiếu", "Đi bộ một mình để nghe rõ suy nghĩ", "Tin vào linh cảm dù chưa giải thích được"] },
+      { "theme": "Bước đi dù chưa thấy đích", "points": ["Chấp nhận đi trong đêm với ánh trăng mờ", "Bắt đầu bằng một bước nhỏ khỏi chỗ quen", "Chịu đựng cảm giác chông chênh của khoảng giữa", "Để người thân biết mình cần đi một đoạn"] }
+    ],
+    "description": "Một người khoác áo choàng đỏ, tay chống gậy, lặng lẽ quay lưng bước đi trong đêm. Phía sau là tám chiếc cốc xếp chồng ngay ngắn, nhưng hàng trên còn một khoảng trống. Trước mặt người ấy là dòng nước, những vách đá và vầng trăng vừa như đang tròn vừa như đang khuyết.\n\nTám Cốc không nói rằng những gì bạn xây là vô nghĩa; nó chỉ hỏi liệu chúng còn nuôi dưỡng bạn không. Lá bài mời bạn thành thật với khoảng trống ấy, và nếu cần, đủ dũng cảm rời đi để tìm điều sâu hơn, kể cả khi chưa biết con đường dẫn tới đâu.",
+    "pairs": {
+      "reinforce": [{ "id": "m09", "why": "lùi lại để tìm ngọn đèn bên trong" }, { "id": "m13", "why": "khép lại một chương để đi tiếp" }],
+      "oppose": [{ "id": "c06", "why": "níu giữ chốn quen thuộc của ngày cũ" }, { "id": "p04", "why": "giữ chặt điều mình đang có" }]
+    },
+    "upright": {
+      "intro": "Tám Cốc xuôi nói về lúc bạn nhận ra một điều từng quan trọng nay không còn nuôi dưỡng mình. Việc rời đi không vì giận dữ hay thất bại, mà vì một phần trong bạn muốn tìm thứ sâu hơn.",
+      "overview": "Bạn có thể đã đầu tư nhiều công sức vào một điều đang dần nhạt. Lá bài không bảo bạn phải bỏ ngay, nhưng khuyên bạn thôi tự thuyết phục rằng mọi thứ vẫn ổn khi lòng mình biết là không.",
+      "work": "Công việc có thể vẫn ổn định nhưng không còn khiến bạn hứng thú. Đây là lúc nghĩ nghiêm túc về hướng đi tiếp theo: học thêm, đổi vai trò hay chuẩn bị rời đi có kế hoạch, không bốc đồng.",
+      "love": "Một mối quan hệ có thể đang thiếu điều cốt lõi dù bề ngoài vẫn đủ đầy. Hãy hỏi mình đang ở lại vì yêu hay vì quen. Với người độc thân, đây là lúc buông dần một hình bóng cũ.",
+      "money": "Bạn dễ thấy rằng tiền bạc hay sự an toàn không bù được cảm giác trống. Nếu tính chuyện thay đổi lớn, hãy để dành một khoản đệm trước để bước đi không phải trong hoảng hốt.",
+      "health": "Sự mệt mỏi có thể đến từ việc ở quá lâu trong một nhịp sống không hợp. Một chuyến đi ngắn, một buổi đi bộ dài hay vài ngày ngủ đủ có thể giúp bạn nghe cơ thể rõ hơn.",
+      "spirit": "Đây là mùa của người hành hương: đi tìm ý nghĩa thay vì thành tích. Sự cô đơn trên đường không phải dấu hiệu bạn sai, mà là không gian để câu hỏi lớn có chỗ lên tiếng."
+    },
+    "reversed": {
+      "intro": "Tám Cốc ngược cho thấy bạn đang đứng giữa ngưỡng cửa: biết điều cũ không còn hợp nhưng chưa dám buông. Cũng có thể bạn đã đi rồi quay lại, chưa chắc vì muốn hay vì sợ.",
+      "overview": "Sự lưỡng lự kéo dài dễ làm bạn mệt hơn cả quyết định. Hãy viết ra điều bạn sợ mất nếu rời đi và điều bạn mất mỗi ngày nếu ở lại, rồi nhìn hai danh sách thật bình tĩnh.",
+      "work": "Bạn có thể đã nghĩ đến chuyện nghỉ việc nhiều lần mà vẫn chưa làm gì. Thay vì chờ một ngày đủ can đảm, hãy thử một bước nhỏ như cập nhật hồ sơ hay hỏi chuyện một người trong ngành khác.",
+      "love": "Bạn dễ níu một mối quan hệ chỉ vì sợ cô đơn, hoặc quay lại với người cũ khi chưa hiểu vì sao đã chia tay. Hãy cho mình thời gian để biết mình thật sự cần gì.",
+      "money": "Nỗi sợ mất an toàn có thể khiến bạn bám vào một nguồn thu đã không còn hợp. Lập một kế hoạch chuyển tiếp với con số cụ thể sẽ làm bước đi bớt đáng sợ hơn.",
+      "health": "Căng thẳng vì do dự lâu ngày có thể biểu hiện qua giấc ngủ chập chờn hay mệt mỏi khó tả. Hãy nghỉ ngơi đúng nghĩa, và đi khám nếu những dấu hiệu này kéo dài.",
+      "spirit": "Có lẽ bạn đang cố giữ một phiên bản cũ của mình vì nó quen thuộc. Buông không có nghĩa là phủ nhận quá khứ; đó là cách để bạn mang theo bài học mà không mang theo gánh nặng."
+    }
+  },
+  {
+    "id": "c09",
+    "keywords": ["Mãn nguyện", "Ước mong thành hiện thực", "Tận hưởng niềm vui", "Biết đủ"],
+    "inAction": [
+      { "theme": "Cảm nhận sự mãn nguyện", "points": ["Dừng lại nhìn những gì mình đã đạt được", "Cho phép mình thấy vui mà không cần lý do", "Ghi lại một điều đã thành như mong đợi", "Thôi so sánh niềm vui của mình với người khác"] },
+      { "theme": "Đón nhận điều ước thành hình", "points": ["Nhận lời khen hay tin vui một cách tự nhiên", "Nhìn lại mục tiêu cũ nay đã chạm tới", "Nói lời cảm ơn với những người góp phần", "Đặt điều ước tiếp theo rõ ràng hơn"] },
+      { "theme": "Tận hưởng khoảnh khắc hiện tại", "points": ["Ăn một bữa ngon mà không vội", "Dành buổi tối cho thú vui mình yêu thích", "Mời bạn bè cùng chia một niềm vui nhỏ", "Tắt điện thoại để có mặt trọn vẹn"] },
+      { "theme": "Giữ niềm vui có chiều sâu", "points": ["Phân biệt điều làm mình vui thật với điều chỉ để khoe", "Biết điểm dừng trong ăn uống và mua sắm", "Hỏi mình niềm vui này có bền không", "Cho đi một phần những gì mình có"] }
+    ],
+    "description": "Một người đàn ông đẫy đà ngồi trên chiếc ghế gỗ, hai tay khoanh trước ngực, đội mũ đỏ, nét mặt hài lòng như vừa được toại nguyện. Phía sau ông là một chiếc bàn cong phủ khăn xanh, trên đó chín chiếc cốc vàng xếp thành hàng ngay ngắn như một bộ sưu tập đáng tự hào.\n\nChín Cốc thường được gọi là lá bài điều ước. Lá bài mời bạn dừng lại tận hưởng những gì đã có được, cho phép mình vui một cách trọn vẹn, đồng thời tự hỏi niềm vui ấy có đến từ sâu bên trong hay chỉ nằm trên mặt bàn để người khác nhìn vào.",
+    "pairs": {
+      "reinforce": [{ "id": "c03", "why": "niềm vui càng đầy khi được sẻ chia" }, { "id": "m19", "why": "cùng nói về niềm vui giản dị và rõ ràng" }],
+      "oppose": [{ "id": "c05", "why": "chỉ nhìn vào những gì đã đổ" }, { "id": "p05", "why": "cảm giác thiếu thốn và bị bỏ ngoài" }]
+    },
+    "upright": {
+      "intro": "Chín Cốc xuôi là lá bài của sự toại nguyện. Một mong muốn có thể đang thành hình, hoặc bạn đang ở giai đoạn đủ đầy để ngồi xuống, thở ra và thấy hài lòng với những gì mình đang có.",
+      "overview": "Mọi thứ nghiêng về hướng thuận lợi, và bạn có quyền tận hưởng điều đó. Đừng vội tìm mục tiêu kế tiếp; hãy để mình cảm nhận trọn vẹn thành quả trước khi đi tiếp.",
+      "work": "Một nỗ lực có thể được đền đáp: dự án suôn sẻ, lời khen từ cấp trên hay cảm giác mình đang làm đúng việc. Hãy ghi nhận phần công sức của mình và của đồng nghiệp.",
+      "love": "Tình cảm có xu hướng êm ấm và dễ chịu. Người đang yêu có thể thấy hài lòng với nhịp sống chung. Người độc thân dễ tận hưởng sự tự do, và có thể gặp người khiến mình mỉm cười.",
+      "money": "Tài chính có dấu hiệu ổn định, đủ để bạn tự thưởng một chút. Hãy chi cho những điều thật sự mang lại niềm vui, và vẫn giữ một phần cho những kế hoạch xa hơn.",
+      "health": "Bạn có thể đang thấy khoẻ và thoải mái. Đây là lúc tận hưởng những thú vui lành mạnh như ăn ngon, ngủ đủ, gặp người thân, miễn là bạn vẫn giữ được sự điều độ.",
+      "spirit": "Lòng biết ơn là điều làm niềm vui này sâu hơn. Thử dành vài phút mỗi tối nghĩ về điều đã làm mình mãn nguyện trong ngày; cảm giác đủ thường lớn lên khi được để ý."
+    },
+    "reversed": {
+      "intro": "Chín Cốc ngược cho thấy điều ước có thể đã thành nhưng lòng vẫn chưa thấy đủ. Có khi bạn đang chạy theo thêm, có khi điều mình mong ngay từ đầu chưa thật sự hợp với bạn.",
+      "overview": "Sự hài lòng lúc này có thể hơi hời hợt, dựa vào vẻ bề ngoài hay lời công nhận của người khác. Hãy hỏi mình: nếu không ai nhìn thấy, điều gì vẫn khiến mình thấy vui?",
+      "work": "Bạn có thể đạt được thành tích nhưng thấy trống rỗng, hoặc mải theo danh hiệu mà quên mất lý do mình chọn nghề. Thử định nghĩa lại thành công theo cách của riêng bạn.",
+      "love": "Có thể bạn đang mong đối phương lấp đầy mọi kỳ vọng, hoặc bám vào hình ảnh một mối quan hệ hoàn hảo. Hãy nhìn người trước mặt như họ đang là, không như điều ước của mình.",
+      "money": "Dễ có xu hướng chi tiêu để lấp một khoảng trống cảm xúc. Trước một món đồ lớn, hãy chờ vài ngày rồi hỏi lại mình có còn thật sự muốn có nó không.",
+      "health": "Sự hưởng thụ có thể đang quá đà: ăn uống, rượu bia hay thức khuya. Hãy giảm dần từng chút thay vì cấm đoán gắt gao, và lắng nghe cơ thể nói gì sau mỗi lần buông thả.",
+      "spirit": "Có lẽ bạn cần xem lại điều ước của mình có xuất phát từ trái tim hay từ áp lực bên ngoài. Một điều ước đúng tâm thường đơn giản và lặng lẽ hơn bạn nghĩ."
+    }
+  },
+  {
+    "id": "c10",
+    "keywords": ["Hạnh phúc trọn vẹn", "Gia đình gắn bó", "Bình an được sẻ chia", "Mái nhà tinh thần"],
+    "inAction": [
+      { "theme": "Cảm nhận hạnh phúc trọn vẹn", "points": ["Nhận ra những ngày bình thường cũng đáng quý", "Dừng lại ngắm nhìn người thân đang cười", "Ghi nhớ một khoảnh khắc ấm áp trong ngày", "Cho phép mình tin rằng mình xứng đáng hạnh phúc"] },
+      { "theme": "Vun đắp sợi dây gia đình", "points": ["Ăn cơm cùng nhau mà không nhìn điện thoại", "Gọi điện cho cha mẹ hay anh chị em", "Cùng nhau làm một việc nhà nhỏ", "Kể cho nhau nghe chuyện trong ngày"] },
+      { "theme": "Sẻ chia sự bình an", "points": ["Mời bạn bè đến nhà một buổi tối", "Lắng nghe khi người thân cần nói", "Giải quyết hiểu lầm trước khi nó lớn lên", "Giữ không khí nhẹ nhàng trong những ngày căng"] },
+      { "theme": "Xây một mái nhà cho tâm hồn", "points": ["Tạo không gian sống khiến mình muốn trở về", "Gắn bó với cộng đồng mình thấy thuộc về", "Gìn giữ những nghi thức nhỏ của gia đình", "Định nghĩa gia đình theo cách của mình"] }
+    ],
+    "description": "Một đôi vợ chồng đứng ôm nhau, mỗi người giơ một cánh tay về phía cầu vồng, nơi mười chiếc cốc xếp thành vòng cung giữa trời. Bên cạnh họ, hai đứa trẻ nắm tay nhau nhảy múa. Xa xa là ngôi nhà nhỏ trên đồi, hàng cây xanh và dòng sông hiền hoà chảy qua.\n\nMười Cốc là hình ảnh của niềm vui được chia đều cho mọi người dưới một mái nhà. Lá bài mời bạn trân trọng những gắn bó đang có, chăm chút cho sự bình yên chung, và nhớ rằng hạnh phúc trọn vẹn thường được làm nên từ những ngày rất bình thường.",
+    "pairs": {
+      "reinforce": [{ "id": "p10", "why": "nền tảng gia đình vững bền và ấm áp" }, { "id": "w04", "why": "mái ấm và niềm vui được ăn mừng cùng nhau" }],
+      "oppose": [{ "id": "s03", "why": "nỗi đau làm rạn vỡ sự gắn bó" }, { "id": "s05", "why": "xung đột cái tôi chia rẽ người thân" }]
+    },
+    "upright": {
+      "intro": "Mười Cốc xuôi nói về cảm giác trọn vẹn khi trái tim có nơi để thuộc về. Đó có thể là gia đình, bạn đời hay một nhóm người khiến bạn thấy được yêu thương mà không cần cố gắng.",
+      "overview": "Đời sống cảm xúc đang nghiêng về sự hài hoà. Những xung đột cũ có cơ hội được hoá giải, và bạn dễ cảm nhận rằng mình không phải bước đi một mình trên con đường này.",
+      "work": "Môi trường làm việc có thể ấm áp như một gia đình nhỏ, nơi mọi người hỗ trợ lẫn nhau. Bạn cũng dễ thấy công việc phục vụ cho đời sống, chứ không chiếm hết đời sống.",
+      "love": "Tình cảm có xu hướng bền chặt và chín muồi. Các cặp đôi có thể bàn về chuyện chung sống, cưới hỏi hay con cái. Người độc thân dễ cảm thấy được bạn bè, gia đình bao bọc.",
+      "money": "Tiền bạc lúc này mang ý nghĩa chăm lo cho những người mình thương. Một kế hoạch chung cho gia đình, như sửa nhà hay để dành cho con, có thể là điều đáng ưu tiên.",
+      "health": "Sự bình yên trong nhà có tác động tốt tới giấc ngủ và tâm trạng. Những bữa cơm chung, những buổi đi dạo cùng người thân là cách nghỉ ngơi đơn giản mà hiệu quả.",
+      "spirit": "Bạn có thể cảm nhận một sự kết nối rộng hơn bản thân, như thể mình là một phần của điều gì đó lớn lao và hiền hậu. Hãy giữ cảm giác biết ơn ấy cho những ngày sóng gió."
+    },
+    "reversed": {
+      "intro": "Mười Cốc ngược cho thấy hình ảnh hạnh phúc đang có vết rạn, hoặc bạn đang cố sống theo một khuôn mẫu gia đình hoàn hảo mà lòng không thật sự thấy thoải mái.",
+      "overview": "Có thể có những căng thẳng âm ỉ trong nhà mà chưa ai nói ra. Thay vì giữ vẻ êm đẹp bên ngoài, hãy chọn một lúc yên tĩnh để mở lời về điều đang làm mọi người mệt.",
+      "work": "Việc cân bằng giữa công việc và gia đình có thể đang lệch, khiến bạn thấy có lỗi ở cả hai phía. Hãy chọn một khung giờ cố định dành cho người thân và giữ nó như một cuộc hẹn.",
+      "love": "Bạn và đối phương có thể đang có những kỳ vọng khác nhau về tương lai, hoặc chịu áp lực phải giống những cặp đôi khác. Hãy nói thật về điều mỗi người mong, không phải điều người khác chờ đợi.",
+      "money": "Chuyện tiền bạc dễ trở thành nguồn bất hoà trong nhà. Ngồi xuống cùng nhau lập một bảng chi tiêu minh bạch có thể giúp giảm bớt hiểu lầm và những lời trách móc.",
+      "health": "Căng thẳng gia đình kéo dài có thể ảnh hưởng tới giấc ngủ và sự thèm ăn. Hãy tìm cho mình một khoảng riêng để thở, và trò chuyện với chuyên gia nếu thấy mình kiệt sức.",
+      "spirit": "Có lẽ bạn đang so sánh tổ ấm của mình với một bức tranh lý tưởng. Hạnh phúc không cần hoàn hảo; nó cần thành thật và được chăm sóc mỗi ngày, kể cả trong những lúc vụng về."
+    }
+  },
+  {
+    "id": "c11",
+    "keywords": ["Tin nhắn dịu dàng", "Tò mò cảm xúc", "Trực giác trẻ thơ", "Sáng tạo hồn nhiên"],
+    "inAction": [
+      { "theme": "Đón nhận những tin nhắn dịu dàng", "points": ["Mở lòng trước một lời tỏ bày bất ngờ", "Gửi một lời hỏi thăm không cần lý do", "Để ý những tín hiệu nhỏ từ người quanh mình", "Trả lời bằng sự chân thành thay vì đề phòng"] },
+      { "theme": "Khám phá thế giới cảm xúc", "points": ["Gọi tên cảm xúc đang có trong lòng", "Hỏi người thân họ đang cảm thấy thế nào", "Thử một trải nghiệm khiến tim mình rung động", "Cho phép mình ngạc nhiên trước chính mình"] },
+      { "theme": "Tin vào trực giác trẻ thơ", "points": ["Ghi lại giấc mơ ngay khi vừa tỉnh dậy", "Để ý những trùng hợp nhỏ trong ngày", "Làm theo linh cảm trong một việc không lớn", "Nhìn sự việc bằng đôi mắt chưa định kiến"] },
+      { "theme": "Chơi đùa với sự sáng tạo", "points": ["Vẽ, viết hay hát mà không cần giỏi", "Bắt đầu một sở thích nghệ thuật mới", "Kể một câu chuyện tưởng tượng cho ai đó nghe", "Để ý tưởng kỳ lạ có chỗ được thử"] }
+    ],
+    "description": "Một chàng trai trẻ mặc áo xanh in hoa, đội mũ có khăn quấn, đứng trên bờ biển với những con sóng nhấp nhô phía sau. Cậu cầm một chiếc cốc vàng và ngạc nhiên nhìn chú cá nhỏ đang thò đầu ra khỏi miệng cốc, như thể chiếc cốc vừa lên tiếng trò chuyện.\n\nTiểu Đồng Cốc mang năng lượng của sự ngạc nhiên và lòng tò mò trong trẻo. Lá bài mời bạn đón nhận những điều bất ngờ từ thế giới cảm xúc, lắng nghe trực giác dù nó nghe có vẻ ngây ngô, và để trái tim được học cách nói chuyện theo cách riêng của nó.",
+    "pairs": {
+      "reinforce": [{ "id": "c01", "why": "cùng mở ra một dòng cảm xúc mới mẻ" }, { "id": "m02", "why": "trực giác lặng lẽ dẫn đường" }],
+      "oppose": [{ "id": "s14", "why": "lý trí lạnh lùng át đi rung động non" }, { "id": "c04", "why": "thờ ơ trước điều đang được trao" }]
+    },
+    "upright": {
+      "intro": "Tiểu Đồng Cốc xuôi báo hiệu một tin nhắn dịu dàng, một rung động mới hay một ý tưởng sáng tạo vừa chớm. Điều đến có thể nhỏ, nhưng nó mang theo sự chân thành của người lần đầu dám mở lòng.",
+      "overview": "Bạn đang ở trạng thái dễ cảm nhận và dễ xúc động hơn thường lệ. Hãy để sự tò mò dẫn đường, đặc biệt với những điều bất ngờ mà lý trí ban đầu muốn gạt đi.",
+      "work": "Một ý tưởng mới mẻ hay một hướng sáng tạo có thể xuất hiện. Nếu làm trong lĩnh vực nghệ thuật, chăm sóc hay giáo dục, đây là lúc tốt để thử những cách làm khác thường.",
+      "love": "Một lời tỏ tình, một tin nhắn ngọt ngào hay một cuộc hẹn bất ngờ có thể đang đến. Với người đang yêu, những cử chỉ nhỏ và hồn nhiên sẽ giúp làm mới cảm xúc giữa hai người.",
+      "money": "Bạn có thể nảy ra một cách kiếm thêm từ sở thích hay tài năng sáng tạo. Hãy thử ở quy mô nhỏ trước và ghi chép rõ ràng để biết nó có thật sự khả thi không.",
+      "health": "Cơ thể và cảm xúc đang liên kết chặt chẽ. Những hoạt động vui như vẽ, nghe nhạc hay đi dạo gần nước có thể giúp bạn thư giãn và ngủ ngon hơn vào ban đêm.",
+      "spirit": "Trực giác của bạn lúc này trong trẻo như một đứa trẻ. Hãy để ý giấc mơ, những hình ảnh lặp lại hay cảm giác chợt đến; chúng có thể đang mách bảo điều bạn chưa kịp nghĩ ra."
+    },
+    "reversed": {
+      "intro": "Tiểu Đồng Cốc ngược cho thấy cảm xúc đang dâng lên nhanh hơn khả năng bạn hiểu chúng. Bạn có thể dễ tổn thương, hờn dỗi hoặc phản ứng như một đứa trẻ chưa được dỗ dành.",
+      "overview": "Sự nhạy cảm vốn là món quà, nhưng lúc này nó dễ khiến bạn hiểu lầm người khác hoặc chìm trong tưởng tượng. Trước khi phản ứng, hãy đợi một nhịp và hỏi lại cho rõ.",
+      "work": "Bạn có thể dễ bị tổn thương bởi lời góp ý, hoặc có ý tưởng hay nhưng chưa biết cách trình bày. Hãy tách cảm xúc khỏi nội dung phản hồi, và chuẩn bị kỹ hơn trước khi chia sẻ.",
+      "love": "Tình cảm có thể đang mang màu non nớt: mong đợi quá nhiều, ghen vu vơ hay giận dỗi để được chú ý. Hãy nói thẳng điều mình cần bằng lời, thay vì chờ đối phương tự đoán ra.",
+      "money": "Bạn dễ mua sắm theo cảm hứng hoặc để cảm xúc chi phối các quyết định tiền bạc. Hãy đặt cho mình quy tắc chờ một ngày trước mỗi khoản chi không thật sự cần thiết.",
+      "health": "Tâm trạng lên xuống có thể ảnh hưởng tới giấc ngủ và ăn uống. Hãy giữ một nhịp sinh hoạt đều đặn, viết ra điều làm mình buồn, và tìm người tin cậy để trò chuyện.",
+      "spirit": "Đứa trẻ bên trong bạn có thể đang cần được lắng nghe hơn là bị trách. Hãy đối xử với mình dịu dàng như với một đứa trẻ đang học cách gọi tên cảm xúc."
+    }
+  },
+  {
+    "id": "c12",
+    "keywords": ["Lời mời lãng mạn", "Đi theo trái tim", "Lý tưởng đẹp", "Sự duyên dáng"],
+    "inAction": [
+      { "theme": "Gửi và nhận lời mời lãng mạn", "points": ["Mời người mình quý một buổi hẹn đơn giản", "Nói lời yêu thương bằng cử chỉ cụ thể", "Đón nhận lời ngỏ với sự cởi mở", "Tạo một bất ngờ nhỏ cho người thân"] },
+      { "theme": "Đi theo tiếng gọi của trái tim", "points": ["Chọn việc khiến mình thấy có ý nghĩa", "Dám nói điều mình thật sự cảm thấy", "Theo đuổi một đam mê đã gác lại lâu", "Để cảm xúc góp tiếng trong quyết định"] },
+      { "theme": "Theo đuổi một lý tưởng đẹp", "points": ["Viết ra hình ảnh cuộc sống mình mong muốn", "Tham gia một việc thiện nguyện mình tin", "Giữ niềm tin vào điều tốt dù đời thực khó", "Biến giấc mơ thành một bước làm được"] },
+      { "theme": "Hành xử bằng sự duyên dáng", "points": ["Nói lời khó nghe một cách nhẹ nhàng", "Lắng nghe người khác bằng sự tôn trọng", "Chăm chút cho vẻ ngoài và không gian sống", "Giữ phong thái điềm đạm khi thuyết phục"] }
+    ],
+    "description": "Một hiệp sĩ mặc giáp sáng, đội mũ và đi giày có cánh, cưỡi con ngựa trắng bước chậm rãi. Chàng chìa chiếc cốc vàng ra phía trước như đang dâng một lời mời. Áo choàng của chàng in hình cá, phía trước là dòng sông nhỏ, xa hơn là những ngọn đồi yên ả.\n\nKhác với những kỵ sĩ phi nước đại, Kỵ Sĩ Cốc tiến tới bằng sự dịu dàng và lý tưởng. Lá bài mời bạn đi theo trái tim, trao đi tình cảm một cách đẹp đẽ, nhưng cũng nhớ kiểm tra xem lời hứa của mình có đủ chân để đứng trên mặt đất hay không.",
+    "pairs": {
+      "reinforce": [{ "id": "c02", "why": "lời mời mở ra sự gắn kết hai chiều" }, { "id": "m06", "why": "lựa chọn bằng trái tim và giá trị" }],
+      "oppose": [{ "id": "p12", "why": "tiến chậm, chắc, thực tế hơn mộng mơ" }, { "id": "m04", "why": "kỷ luật và cấu trúc thay cho cảm hứng" }]
+    },
+    "upright": {
+      "intro": "Kỵ Sĩ Cốc xuôi mang đến một lời mời từ trái tim: một cuộc hẹn, một lời đề nghị hay một cơ hội theo đuổi điều mình yêu. Năng lượng này lãng mạn, mềm mại và đầy lý tưởng.",
+      "overview": "Bạn đang được thôi thúc làm theo cảm xúc và những giá trị đẹp. Hãy để trái tim dẫn đường, đồng thời giữ một chút tỉnh táo để giấc mơ có thể đi tới nơi.",
+      "work": "Bạn có thể nhận được một lời mời hợp tác hấp dẫn hoặc muốn chuyển sang công việc có ý nghĩa hơn. Sự sáng tạo và khả năng thuyết phục nhẹ nhàng là thế mạnh của bạn lúc này.",
+      "love": "Đây là lá bài lãng mạn bậc nhất trong bộ Cốc. Một lời tỏ tình hay một buổi hẹn đẹp có thể đang đến. Người đang yêu dễ có những khoảnh khắc ngọt ngào như thuở ban đầu.",
+      "money": "Bạn có thể bị thu hút bởi một ý tưởng kiếm tiền gắn với đam mê. Hãy giữ sự hào hứng, nhưng đặt kỳ vọng vừa phải và tính kỹ chi phí trước khi cam kết.",
+      "health": "Tinh thần phấn chấn giúp cơ thể nhẹ nhõm hơn. Những hoạt động có tính nghệ thuật như khiêu vũ, bơi lội hay đi dạo ven sông có thể vừa vui vừa tốt cho sức khoẻ.",
+      "spirit": "Bạn đang được mời sống theo lý tưởng của mình. Hãy hỏi điều gì khiến bạn thấy cảm động và muốn cống hiến; sự dịu dàng có thể là con đường tâm linh của bạn."
+    },
+    "reversed": {
+      "intro": "Kỵ Sĩ Cốc ngược cho thấy năng lượng lãng mạn đang bị lệch: hứa nhiều mà làm ít, cảm xúc lên xuống thất thường, hoặc mải mơ về điều lý tưởng mà quên điều có thật trước mặt.",
+      "overview": "Bạn hay người quanh bạn có thể đang nói những lời đẹp hơn khả năng thực hiện. Hãy nhìn vào hành động lặp lại theo thời gian, thay vì chỉ nghe những lời hứa hẹn.",
+      "work": "Một dự án có thể nghe rất hay nhưng thiếu kế hoạch cụ thể. Nếu bạn đang có ý tưởng, hãy chia nhỏ thành các bước với thời hạn rõ ràng để nó không chỉ nằm trên giấy.",
+      "love": "Có thể có một người hứa hẹn ngọt ngào nhưng không giữ lời, hoặc chính bạn đang yêu hình ảnh hơn yêu con người thật. Hãy để thời gian và sự nhất quán trả lời thay cho cảm xúc.",
+      "money": "Bạn dễ chi tiêu theo cảm hứng, hoặc tin vào một lời mời quá đẹp để là thật. Hãy hỏi kỹ, đọc kỹ và đừng để sự lãng mạn che mất những con số.",
+      "health": "Cảm xúc thất thường có thể khiến nhịp sinh hoạt rối loạn. Hãy chọn một hai thói quen cố định như giờ ngủ, giờ ăn để làm điểm tựa cho những ngày lòng còn chênh vênh.",
+      "spirit": "Lý tưởng đẹp chỉ có ý nghĩa khi được sống ra. Thử chọn một giá trị bạn hay nói tới và làm một việc nhỏ cho nó trong tuần này, dù không ai biết đến."
+    }
+  },
+  {
+    "id": "c13",
+    "keywords": ["Thấu cảm", "Chăm sóc dịu dàng", "Trực giác sâu lắng", "Sự hiện diện yên tĩnh"],
+    "inAction": [
+      { "theme": "Thấu cảm với người khác", "points": ["Lắng nghe mà không vội đưa lời khuyên", "Đặt mình vào vị trí của người đang buồn", "Ghi nhận cảm xúc của người khác là thật", "Nhìn ra nỗi lo ẩn sau một lời gắt gỏng"] },
+      { "theme": "Chăm sóc bằng sự dịu dàng", "points": ["Nấu một món ăn cho người đang mệt", "Hỏi thăm một người bạn lâu không gặp", "Chăm sóc bản thân như chăm người mình thương", "Tạo không gian an toàn để người khác mở lòng"] },
+      { "theme": "Tin vào trực giác sâu lắng", "points": ["Ngồi yên vài phút trước một quyết định", "Để ý cảm giác trong cơ thể khi gặp ai đó", "Tin vào điều mình biết dù không chứng minh được", "Ghi lại những linh cảm và xem lại sau"] },
+      { "theme": "Giữ sự hiện diện yên tĩnh", "points": ["Ngồi cạnh ai đó mà không cần nói nhiều", "Thở chậm khi cảm xúc dâng lên", "Dành thời gian gần biển, sông hay hồ nước", "Giữ ranh giới để lòng mình không bị cuốn đi"] }
+    ],
+    "description": "Một nữ hoàng ngồi trên ngai đá đặt sát mép biển, nơi sóng lăn tăn vỗ vào những viên sỏi dưới chân. Bà nâng một chiếc cốc vàng chạm trổ cầu kỳ có nắp đậy, hai bên có hình thiên thần, và chăm chú nhìn vào nó. Ngai của bà được trang trí bằng hình những đứa trẻ thuỷ thần và vỏ sò.\n\nNữ Hoàng Cốc là người hiểu cảm xúc từ bên trong, không cần mở nắp cốc mới biết trong đó có gì. Lá bài mời bạn chăm sóc người khác bằng sự thấu cảm sâu, đồng thời giữ chân mình vững trên đất để không bị con sóng của ai cuốn đi.",
+    "pairs": {
+      "reinforce": [{ "id": "m03", "why": "cùng nuôi dưỡng bằng sự ấm áp và bao dung" }, { "id": "m02", "why": "trực giác sâu và sự tĩnh lặng bên trong" }],
+      "oppose": [{ "id": "s13", "why": "lý trí sắc gọn thay cho cảm thông" }, { "id": "w05", "why": "va chạm ồn ào thay vì lắng nghe" }]
+    },
+    "upright": {
+      "intro": "Nữ Hoàng Cốc xuôi là hình ảnh của trái tim rộng lượng và trực giác sâu. Bạn có khả năng cảm nhận điều người khác chưa nói ra, và đem lại cảm giác an toàn chỉ bằng sự hiện diện của mình.",
+      "overview": "Lúc này bạn được khuyến khích dẫn dắt bằng sự thấu hiểu thay vì bằng lý lẽ. Hãy lắng nghe nhiều hơn, tin vào cảm nhận của mình, và dành chỗ cho sự dịu dàng trong mọi việc.",
+      "work": "Khả năng lắng nghe và thấu hiểu khiến bạn trở thành chỗ dựa cho đồng nghiệp. Những vai trò liên quan đến tư vấn, chăm sóc, sáng tạo hay kết nối con người đặc biệt hợp với bạn lúc này.",
+      "love": "Tình cảm có xu hướng sâu lắng và được nuôi dưỡng bằng sự quan tâm thật. Bạn biết cách yêu mà không áp đặt. Người độc thân dễ thu hút những ai cần sự ấm áp chân thành.",
+      "money": "Bạn có thể quyết định tài chính dựa nhiều vào cảm nhận. Điều này có ích nếu đi kèm vài con số cụ thể. Hãy dành một phần cho việc chăm sóc mình và những người thân.",
+      "health": "Cơ thể nhạy với cảm xúc của bạn hơn bạn nghĩ. Ngâm mình trong nước ấm, viết nhật ký hay ngủ sớm có thể giúp bạn xả bớt những gì đã thu nhận từ người khác trong ngày.",
+      "spirit": "Trực giác của bạn đang rất rõ. Thiền bên nước, ghi lại giấc mơ hay đơn giản là ngồi yên có thể giúp bạn chạm vào tầng sâu hơn của chính mình, nơi câu trả lời đã có sẵn."
+    },
+    "reversed": {
+      "intro": "Nữ Hoàng Cốc ngược cho thấy bạn đang ôm quá nhiều cảm xúc của người khác đến mức quên mất mình. Sự thấu cảm vẫn còn đó, chỉ là nó đang chảy ra ngoài mà không quay về nuôi bạn.",
+      "overview": "Bạn có thể đang mệt vì luôn là người lắng nghe, người xoa dịu. Hãy tự hỏi: ai đang chăm sóc mình? Thử nói không với một yêu cầu nhỏ để giữ lại năng lượng cho bản thân.",
+      "work": "Bạn dễ gánh thay cảm xúc của cả nhóm hoặc khó tách công việc khỏi tâm trạng. Hãy đặt ranh giới rõ hơn về thời gian và trách nhiệm, và nhờ hỗ trợ khi thấy quá tải.",
+      "love": "Bạn có thể đang hy sinh quá nhiều, hoặc đọc tâm trạng đối phương đến mức lo âu. Một mối quan hệ lành mạnh cần cả hai cùng chăm nhau; hãy nói rõ bạn cũng cần được quan tâm.",
+      "money": "Bạn dễ chi tiền để làm vui lòng người khác hoặc để xoa dịu nỗi buồn của chính mình. Hãy theo dõi những khoản chi gắn với cảm xúc trong một tháng để thấy rõ khuôn mẫu.",
+      "health": "Kiệt sức về cảm xúc có thể biểu hiện thành mệt mỏi, khó ngủ hay đau đầu. Hãy dành thời gian một mình mỗi ngày, và đi khám nếu tình trạng mệt mỏi kéo dài.",
+      "spirit": "Lòng trắc ẩn cũng cần hướng vào chính bạn. Thử đặt tay lên ngực và hỏi mình đang cần gì hôm nay, rồi đáp lại câu trả lời ấy như cách bạn vẫn đáp lại người khác."
+    }
+  },
+  {
+    "id": "c14",
+    "keywords": ["Bình tĩnh giữa sóng", "Bao dung", "Làm chủ cảm xúc", "Khôn ngoan từ trải nghiệm"],
+    "inAction": [
+      { "theme": "Giữ bình tĩnh giữa sóng gió", "points": ["Hít thở sâu trước khi trả lời một tin nhắn khó", "Đứng ngoài một cuộc tranh cãi để nhìn rõ hơn", "Làm điểm tựa cho người đang hoảng loạn", "Chờ cơn giận lắng xuống rồi mới quyết định"] },
+      { "theme": "Đối xử bằng lòng bao dung", "points": ["Tha thứ cho một lỗi nhỏ của người khác", "Lắng nghe cả những quan điểm trái ngược", "Hướng dẫn người mới bằng sự kiên nhẫn", "Cho người khác cơ hội sửa sai"] },
+      { "theme": "Làm chủ cảm xúc của mình", "points": ["Gọi tên cảm xúc thay vì để nó điều khiển", "Chọn thời điểm phù hợp để nói điều khó", "Giữ lời nói nhẹ nhàng ngay cả khi bất đồng", "Tìm cách xả căng thẳng lành mạnh mỗi ngày"] },
+      { "theme": "Dẫn dắt bằng sự khôn ngoan", "points": ["Chia sẻ kinh nghiệm thay vì ra lệnh", "Cân nhắc cả lý trí lẫn cảm xúc khi quyết định", "Làm gương bằng cách sống điềm đạm", "Nhận trách nhiệm khi mọi việc không như ý"] }
+    ],
+    "description": "Một vị vua ngồi trên ngai đá đặt giữa biển động, xung quanh là những con sóng cuộn trào. Tay phải ông cầm chiếc cốc, tay trái cầm vương trượng, cổ đeo mặt dây hình con cá. Một bên ngai có con cá nhảy vọt lên khỏi mặt nước, phía bên kia là con thuyền đang vượt sóng.\n\nVua Cốc không đứng ngoài cảm xúc; ông ở ngay giữa chúng mà vẫn vững vàng. Lá bài mời bạn đón nhận mọi con sóng trong lòng mà không để chúng lật thuyền, dùng sự điềm tĩnh và lòng bao dung để dẫn dắt chính mình và những người xung quanh.",
+    "pairs": {
+      "reinforce": [{ "id": "m14", "why": "cân bằng và điềm tĩnh giữa các dòng chảy" }, { "id": "s14", "why": "lý trí và lòng bao dung cùng dẫn dắt" }],
+      "oppose": [{ "id": "w12", "why": "bốc đồng chạy theo cơn hứng nhất thời" }, { "id": "m16", "why": "con sóng ập tới làm chao đảo mọi thứ" }]
+    },
+    "upright": {
+      "intro": "Vua Cốc xuôi nói về sự trưởng thành trong cảm xúc. Bạn vẫn cảm nhận sâu sắc mọi điều, nhưng không để cảm xúc lái mình; bạn chọn cách phản ứng một cách bình tĩnh và bao dung.",
+      "overview": "Dù hoàn cảnh xung quanh có thể nhiều biến động, bạn có khả năng giữ cho lòng mình yên. Người khác có thể tìm đến bạn như một điểm tựa, và lời khuyên điềm đạm của bạn có sức nặng.",
+      "work": "Bạn có thể được giao vai trò dẫn dắt hoặc hoà giải. Khả năng giữ bình tĩnh trước áp lực và thấu hiểu người cùng làm giúp bạn quản lý hiệu quả mà không cần lớn tiếng.",
+      "love": "Tình cảm nghiêng về sự chín chắn và ổn định. Bạn hoặc đối phương biết lắng nghe, biết nhường và không để cơn giận làm tổn thương nhau. Người độc thân dễ thu hút một người trưởng thành, ấm áp.",
+      "money": "Bạn có xu hướng quyết định tài chính một cách cân nhắc, không hoảng loạn trước biến động. Hãy tiếp tục giữ thói quen ấy, và sẵn sàng giúp đỡ người thân khi có điều kiện.",
+      "health": "Sự điềm tĩnh trong lòng có lợi cho sức khoẻ lâu dài. Những thói quen như thiền, bơi hay đi bộ nhịp đều có thể giúp bạn giữ thăng bằng cả thân lẫn tâm.",
+      "spirit": "Bạn đang học cách để cảm xúc đến và đi như những con sóng mà không bị cuốn theo. Sự thanh thản này không phải là vô cảm, mà là niềm tin rằng mình có thể đứng vững."
+    },
+    "reversed": {
+      "intro": "Vua Cốc ngược cho thấy cảm xúc đang bị dồn nén dưới vẻ ngoài bình thản. Bạn có thể tỏ ra lạnh lùng, hoặc để những cảm xúc chưa được gọi tên điều khiển hành vi một cách ngầm.",
+      "overview": "Sự kiềm chế quá lâu dễ dẫn tới những lúc bùng nổ bất ngờ hoặc lạnh nhạt khó hiểu. Hãy tìm một người tin cậy hay một cuốn sổ để nói ra điều đang bị giữ lại.",
+      "work": "Bạn có thể đang giữ vẻ chuyên nghiệp đến mức xa cách, hoặc dùng cảm xúc để tác động người khác. Thử chia sẻ thành thật hơn với đồng nghiệp về điều bạn đang lo.",
+      "love": "Một trong hai người có thể đang im lặng thay vì nói thật, hoặc dùng sự lạnh nhạt như một cách kiểm soát. Hãy chọn một buổi yên tĩnh để mở lời, bắt đầu bằng cảm xúc của chính mình.",
+      "money": "Cảm xúc chưa được giải toả có thể dẫn tới chi tiêu thất thường hoặc giữ tiền quá chặt. Hãy xem lại các quyết định gần đây và hỏi mình đã chọn vì lý do gì.",
+      "health": "Cảm xúc bị kìm nén có thể biểu hiện qua căng cơ, đau đầu hay giấc ngủ kém. Hãy tìm cách giải toả như vận động, viết lách, và đi khám nếu các dấu hiệu kéo dài.",
+      "spirit": "Bình tĩnh thật sự không đến từ việc đè nén, mà từ việc cho phép cảm xúc được có mặt. Thử ngồi yên với một cảm xúc khó trong vài phút mà không phán xét nó."
+    }
+  }
+]

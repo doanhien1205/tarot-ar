@@ -1,0 +1,233 @@
+[
+  {
+    "id": "p08",
+    "keywords": ["Rèn nghề miệt mài", "Chăm chút chi tiết", "Tập trung sâu", "Tiến bộ từng ngày"],
+    "inAction": [
+      { "theme": "Rèn một kỹ năng đến nơi đến chốn", "points": ["Dành một khung giờ cố định mỗi ngày để luyện tập", "Học lại phần căn bản mà mình từng làm qua loa", "Tìm một người giỏi hơn để xin nhận xét thật", "Làm lại một việc cũ cho tốt hơn lần trước"] },
+      { "theme": "Chăm chút từng chi tiết nhỏ", "points": ["Kiểm tra lại sản phẩm trước khi gửi đi", "Để ý những khâu người khác hay bỏ qua", "Ghi chép lỗi sai để lần sau tránh", "Dọn gọn chỗ làm việc trước khi bắt tay"] },
+      { "theme": "Giữ sự tập trung không xao nhãng", "points": ["Tắt thông báo trong lúc làm việc khó", "Làm xong một việc rồi mới sang việc khác", "Chọn ít mục tiêu hơn nhưng làm sâu hơn", "Tìm niềm vui ngay trong nhịp làm việc"] },
+      { "theme": "Ghi nhận tiến bộ từng ngày", "points": ["Xếp các sản phẩm đã làm cạnh nhau để so sánh", "Đo tiến bộ bằng tuần, không bằng giờ", "Tự thưởng khi hoàn thành một chặng nhỏ", "Kiên nhẫn với giai đoạn chưa thấy kết quả"] }
+    ],
+    "description": "Một người thợ trẻ ngồi trên chiếc ghế gỗ, cúi xuống khắc ngôi sao năm cánh lên đồng tiền bằng búa và đục. Sáu đồng đã xong được treo dọc thân cột bên cạnh, một đồng nằm dưới chân chờ đến lượt. Xa phía sau là thị trấn, nhưng anh không ngẩng lên nhìn.\n\nTám Tiền là lá của tay nghề được mài giũa qua lặp lại. Lá bài mời bạn quay về với công việc trước mặt, làm nó thật tử tế, và tin rằng sự thành thạo không đến từ cảm hứng nhất thời mà từ hàng trăm lần làm đi làm lại một cách chú tâm.",
+    "pairs": {
+      "reinforce": [{ "id": "p03", "why": "tay nghề được nâng lên nhờ làm việc nghiêm túc" }, { "id": "p12", "why": "cùng nhịp bền bỉ, chậm mà chắc" }],
+      "oppose": [{ "id": "w11", "why": "cả thèm chóng chán thay vì đi đến cùng" }, { "id": "c07", "why": "mơ nhiều hướng thay vì luyện một việc" }]
+    },
+    "upright": {
+      "intro": "Tám Tiền xuôi nói về giai đoạn bạn đang học nghề hoặc nâng nghề. Không có gì hào nhoáng ở đây, chỉ có sự chú tâm, sự lặp lại và niềm vui lặng lẽ khi thấy tay mình khéo dần lên.",
+      "overview": "Đây là lúc nên đầu tư thời gian vào một kỹ năng cụ thể. Kết quả có thể chưa hiện ra ngay, nhưng mỗi lần làm cẩn thận đều đang được cộng dồn vào nền tảng của bạn.",
+      "work": "Công việc nghiêng về sự chuyên môn hoá: một khoá học, một dự án đòi hỏi tỉ mỉ, hay một giai đoạn làm việc chăm chỉ ít ai thấy. Chất lượng bạn tạo ra lúc này sẽ nói thay bạn về sau.",
+      "love": "Tình cảm được vun bằng những việc nhỏ làm đều đặn: nhớ điều người kia thích, giữ lời hẹn, sửa giúp một món đồ. Với người độc thân, hãy để mình được biết đến qua sự chân thành trong việc làm.",
+      "money": "Thu nhập có xu hướng tăng theo tay nghề hơn là nhờ may mắn. Hãy xem việc học thêm như một khoản chăm cho năng lực của mình, và theo dõi chi tiêu với cùng sự cẩn thận ấy.",
+      "health": "Cơ thể đáp lại những thói quen nhỏ được giữ đều: giãn cơ sau giờ ngồi lâu, uống đủ nước, nghỉ mắt. Khi làm việc tập trung, nhớ đứng dậy đi lại để lưng và vai không phải chịu đựng một mình.",
+      "spirit": "Công việc làm bằng cả sự chú tâm có thể trở thành một dạng thiền. Khi bạn hoàn toàn có mặt trong việc đang làm, những lo âu ồn ào thường tự lắng xuống."
+    },
+    "reversed": {
+      "intro": "Tám Tiền ngược cho thấy nhịp rèn luyện đang lệch: hoặc bạn cầu toàn đến mức không dám xong, hoặc làm cho xong mà không còn để tâm. Tay nghề vẫn ở đó, chỉ là cách bạn dùng nó cần được nhìn lại.",
+      "overview": "Sự lặp lại có thể đã biến thành nhàm chán, hoặc bạn đang mài mãi một chi tiết không ai cần. Hãy hỏi mình việc này đang phục vụ mục tiêu nào, rồi điều chỉnh mức độ kỹ lưỡng cho vừa.",
+      "work": "Dễ có cảm giác công việc đơn điệu, hoặc chất lượng bị sụt vì làm vội. Thử đặt một tiêu chuẩn đủ tốt rõ ràng cho từng việc, và chủ động xin một nhiệm vụ mới để học thêm điều khác.",
+      "love": "Bạn có thể đang dồn hết sức cho công việc mà để người thương chờ, hoặc chăm chút mối quan hệ theo kiểu đòi hỏi hoàn hảo. Dành một buổi trọn vẹn cho nhau, không điện thoại, không việc dở dang.",
+      "money": "Có thể bạn đang làm nhiều mà chưa được trả xứng, hoặc tiêu tiền vào những công cụ chưa thật cần. Xem lại giá trị công sức của mình và thẳng thắn bàn về mức thù lao khi thích hợp.",
+      "health": "Ngồi lâu, căng mắt và làm quá giờ dễ để lại dấu trên cơ thể. Hãy chia việc thành từng quãng có nghỉ xen giữa, và đi khám nếu những cơn mỏi hay đau kéo dài không giảm.",
+      "spirit": "Khi giá trị bản thân bị buộc chặt vào việc làm giỏi, mỗi lỗi nhỏ đều nặng nề. Hãy cho phép mình là người đang học, và nhớ rằng bạn đáng quý cả khi chưa hoàn thiện."
+    }
+  },
+  {
+    "id": "p09",
+    "keywords": ["Tự chủ", "Thành quả tự tay", "Tận hưởng thanh nhàn", "Phẩm giá và gu riêng"],
+    "inAction": [
+      { "theme": "Đứng vững bằng sức mình", "points": ["Tự trang trải các nhu cầu chính của mình", "Ra quyết định mà không cần ai gật đầu thay", "Biết rõ mình có bao nhiêu và cần bao nhiêu", "Giữ một khoản riêng cho sự an tâm"] },
+      { "theme": "Trân trọng thành quả tự tay làm", "points": ["Nhìn lại chặng đường đã đi để thấy mình đã lớn", "Kể cho mình nghe những việc khó đã vượt qua", "Chăm sóc thứ mình đã gây dựng", "Không xem nhẹ thành tựu chỉ vì nó lặng lẽ"] },
+      { "theme": "Cho phép mình tận hưởng", "points": ["Dành một buổi chiều chỉ để thong thả", "Ăn một bữa ngon mà không thấy có lỗi", "Ở một mình mà không thấy cô đơn", "Đi dạo trong vườn hay công viên gần nhà"] },
+      { "theme": "Sống theo gu và phẩm giá riêng", "points": ["Chọn đồ dùng ít mà đẹp, bền", "Giữ chuẩn mực của mình dù không ai nhìn", "Từ chối điều làm mình thấy rẻ rúng", "Bày biện không gian sống cho dễ chịu"] }
+    ],
+    "description": "Một người phụ nữ mặc áo choàng thêu hoa đứng giữa vườn nho trĩu quả. Bàn tay đeo găng của bà đỡ một con chim ưng đội mũ trùm, tay kia khẽ chạm vào những đồng tiền xếp thành giàn bên cạnh. Phía xa là một ngôi nhà vững chãi, và dưới chân có con ốc sên nhỏ bò chậm.\n\nChín Tiền là lá của sự đủ đầy tự mình làm nên. Lá bài mời bạn dừng lại thưởng thức những gì công sức đã mang về, và nhận ra rằng tự do thật sự đến từ việc biết mình đứng vững được, chứ không chỉ từ việc có nhiều.",
+    "pairs": {
+      "reinforce": [{ "id": "c09", "why": "cùng niềm mãn nguyện khi điều mong đã thành" }, { "id": "p14", "why": "thành đạt vững vàng do chính mình gây dựng" }],
+      "oppose": [{ "id": "p05", "why": "thiếu thốn và phải trông vào người khác" }, { "id": "w10", "why": "gánh quá nhiều, không còn chỗ để tận hưởng" }]
+    },
+    "upright": {
+      "intro": "Chín Tiền xuôi nói về một sự sung túc có phẩm giá: bạn đã làm việc đủ lâu, đủ kỹ để giờ có thể thở ra. Đây là phần thưởng của kỷ luật, và bạn được phép tận hưởng nó.",
+      "overview": "Bạn đang ở một vị trí tương đối độc lập, ít phải trông vào ai. Hãy dùng khoảng thong thả này để chăm sóc bản thân và nghĩ xem mình muốn sống chậm rãi, đẹp đẽ theo cách nào.",
+      "work": "Công việc có thể đã đến độ chín: bạn được tin tưởng, tự quyết nhiều hơn, hoặc có điều kiện làm theo cách riêng. Đây cũng là lúc tốt để cân nhắc làm tự do hay phát triển một dự án của mình.",
+      "love": "Bạn bước vào tình cảm từ chỗ đầy đặn chứ không phải thiếu hụt. Người độc thân có thể thấy hài lòng với chính mình. Người đang yêu sẽ thấy mối quan hệ khoẻ hơn khi mỗi bên giữ được khoảng riêng.",
+      "money": "Tài chính nghiêng về ổn định nhờ những lựa chọn cẩn thận trước đây. Hãy tiếp tục giữ nếp tiết kiệm, đồng thời cho mình chi tiêu có chủ ý vào những thứ thật sự nâng chất lượng sống.",
+      "health": "Cơ thể hưởng lợi từ nhịp sống thong thả: ngủ đủ, ăn uống tinh tế hơn, đi bộ giữa cây xanh. Hãy xem việc nghỉ ngơi là một phần của thành công, không phải phần thưởng hiếm hoi.",
+      "spirit": "Sự bình yên lúc này đến từ cảm giác tự tin vào chính mình. Như con chim ưng được thuần, những bản năng của bạn đã được rèn để phục vụ điều bạn chọn, không còn kéo bạn đi."
+    },
+    "reversed": {
+      "intro": "Chín Tiền ngược nói về sự đủ đầy chưa đem lại bình yên: có thể bạn đang dựa vào vật chất để thấy an toàn, làm quá sức để giữ mức sống, hoặc thấy lẻ loi giữa những gì mình có.",
+      "overview": "Hãy xem sự độc lập của bạn đang đứng trên nền nào. Nếu nó phụ thuộc vào một nguồn thu mong manh hay vào việc không bao giờ được nghỉ, đây là lúc điều chỉnh trước khi mệt mỏi tích tụ.",
+      "work": "Bạn có thể đang làm việc liên tục để duy trì hình ảnh thành đạt, hoặc phụ thuộc vào một người, một khách hàng duy nhất. Thử đa dạng hoá nguồn việc và đặt giới hạn rõ cho giờ làm.",
+      "love": "Có thể bạn quen tự lo mọi thứ đến mức khó để ai bước vào, hoặc dùng quà cáp thay cho sự hiện diện. Thử cho phép người khác giúp mình một việc nhỏ, và nói ra rằng bạn cũng cần được quan tâm.",
+      "money": "Chi tiêu để thể hiện hay để khoả lấp cảm xúc dễ làm hao mòn nền tài chính. Xem lại các khoản chi định kỳ, giữ lại những gì thật sự làm bạn vui, và dừng phần còn lại.",
+      "health": "Làm quá sức để giữ mức sống có thể khiến cơ thể đòi nợ qua mỏi mệt, đau đầu hay mất ngủ. Hãy lên lịch nghỉ thật sự, và đi khám nếu những dấu hiệu ấy kéo dài.",
+      "spirit": "Đủ đầy bên ngoài không thay được cảm giác được kết nối. Hãy hỏi mình điều gì khiến bạn thấy sống động ngoài thành tích, và dành thời gian cho những mối quan hệ nuôi dưỡng bạn."
+    }
+  },
+  {
+    "id": "p10",
+    "keywords": ["Di sản", "Gia đình sung túc", "Nền tảng bền lâu", "Gắn bó nhiều thế hệ"],
+    "inAction": [
+      { "theme": "Xây dựng một di sản lâu dài", "points": ["Nghĩ về điều mình muốn để lại sau mười năm", "Ghi lại kinh nghiệm để người sau dùng được", "Giữ gìn một nghề, một món ăn, một nếp nhà", "Chọn những việc có giá trị cả khi mình vắng mặt"] },
+      { "theme": "Chăm lo cho gia đình đủ đầy", "points": ["Cùng nhau lập kế hoạch tài chính cho cả nhà", "Dành thời gian ăn cơm chung đều đặn", "Hỏi thăm ông bà, cha mẹ về chuyện ngày xưa", "Chia sẻ trách nhiệm công bằng giữa các thành viên"] },
+      { "theme": "Đặt nền móng bền vững", "points": ["Xây quỹ dự phòng trước khi nghĩ đến mở rộng", "Lo giấy tờ, hợp đồng cho rõ ràng", "Ưu tiên an toàn lâu dài hơn lợi nhanh", "Bảo trì nhà cửa và những thứ mình đang có"] },
+      { "theme": "Nối kết các thế hệ", "points": ["Lắng nghe người lớn tuổi mà không vội phán xét", "Dạy người trẻ điều mình học được bằng việc làm", "Tìm điểm chung giữa cách nghĩ cũ và mới", "Giữ những ngày sum họp làm điểm tựa"] }
+    ],
+    "description": "Dưới một cổng vòm đá chạm khắc gia huy, một ông lão râu bạc ngồi khoác áo hoa văn, tay vuốt ve hai chú chó trắng. Gần đó, một đôi vợ chồng trò chuyện, đứa trẻ níu áo mẹ nhìn về phía những con chó. Mười đồng tiền xếp thành hình cây sự sống phủ lên toàn cảnh.\n\nMười Tiền là bức tranh của sự sung túc đã bén rễ qua nhiều đời. Lá bài mời bạn nhìn xa hơn nhu cầu trước mắt, chăm lo những gì sẽ còn lại cho người thân, và trân trọng mạng lưới gia đình, cộng đồng đã nâng bạn lên.",
+    "pairs": {
+      "reinforce": [{ "id": "c10", "why": "hạnh phúc gia đình được chia sẻ trọn vẹn" }, { "id": "w04", "why": "mái ấm và những cột mốc chung" }],
+      "oppose": [{ "id": "p05", "why": "thiếu thốn, đứng ngoài mái nhà ấm" }, { "id": "m16", "why": "nền móng đổ vỡ bất ngờ" }]
+    },
+    "upright": {
+      "intro": "Mười Tiền xuôi nói về sự đủ đầy không chỉ cho riêng bạn mà cho cả những người bạn thương. Đây là lá của nền tảng, của nếp nhà, của những thứ được dựng để tồn tại lâu.",
+      "overview": "Những gì bạn gây dựng đang có dấu hiệu bền vững. Hãy nghĩ đến bức tranh lớn: gia đình, cộng đồng, và những giá trị bạn muốn tiếp nối, thay vì chỉ chạy theo mục tiêu ngắn hạn.",
+      "work": "Công việc nghiêng về sự ổn định dài lâu: một tổ chức vững, một doanh nghiệp gia đình, hay một vị trí có thể gắn bó nhiều năm. Hãy xây dựng quy trình và con người để mọi thứ chạy được cả khi bạn không có mặt.",
+      "love": "Tình cảm có xu hướng tiến tới cam kết lâu dài: về chung một nhà, ra mắt gia đình, cùng lo cho tương lai. Sự ấm áp đến từ cảm giác thuộc về một nơi và một nhóm người.",
+      "money": "Tài chính có nền tảng tốt, có thể liên quan đến tài sản chung, nhà cửa hay thừa kế. Hãy minh bạch mọi thoả thuận trong gia đình và lập kế hoạch cho những mục tiêu dài hạn.",
+      "health": "Lá bài nhắc bạn để ý những thói quen sẽ đi theo mình cả đời và cả những gì gia đình truyền lại. Hỏi về tiền sử sức khoẻ trong nhà và giữ lịch khám định kỳ là một cách chăm lo lâu dài.",
+      "spirit": "Bạn là một mắt xích trong một dòng chảy dài hơn đời mình. Biết ơn những người đi trước và nghĩ về người đến sau giúp bạn thấy mình có chỗ đứng và có ý nghĩa."
+    },
+    "reversed": {
+      "intro": "Mười Tiền ngược cho thấy nền móng chung đang có vết nứt: tiền bạc gây căng thẳng trong nhà, hoặc truyền thống trở thành gánh nặng. Gốc rễ vẫn còn, nhưng cần được chăm sóc lại một cách thành thật.",
+      "overview": "Có thể bạn đang chịu áp lực phải giữ hình ảnh một gia đình hay sự nghiệp ổn định, trong khi bên trong không yên. Hãy gọi tên vấn đề thật thay vì che chắn cho nó.",
+      "work": "Sự ổn định trong công việc có thể lung lay, hoặc bạn thấy mắc kẹt trong một vị trí an toàn nhưng không còn hợp. Đánh giá lại xem điều gì đáng giữ và chuẩn bị phương án dự phòng một cách bình tĩnh.",
+      "love": "Mâu thuẫn có thể đến từ kỳ vọng của gia đình hai bên, hoặc chuyện tiền bạc chung chưa rõ ràng. Hãy ngồi lại nói chuyện về giá trị và giới hạn của mỗi người trước khi quyết định lớn.",
+      "money": "Dễ có tranh chấp về tài sản, nợ chung hay chuyện chia phần. Hãy làm rõ giấy tờ, ghi lại các thoả thuận, và tìm người có chuyên môn tư vấn nếu vấn đề vượt quá khả năng tự giải quyết.",
+      "health": "Căng thẳng trong gia đình có thể thể hiện qua giấc ngủ chập chờn hay cơ thể mệt mỏi kéo dài. Tạo cho mình một góc nghỉ ngơi riêng, và đi khám nếu các dấu hiệu không giảm.",
+      "spirit": "Bạn không buộc phải lặp lại mọi khuôn mẫu đã được truyền lại. Hãy giữ những gì nuôi dưỡng bạn, nhẹ nhàng buông những gì không còn hợp, và tự chọn di sản mình muốn để lại."
+    }
+  },
+  {
+    "id": "p11",
+    "keywords": ["Ham học hỏi", "Mục tiêu thực tế", "Cơ hội nảy mầm", "Sự chăm chú"],
+    "inAction": [
+      { "theme": "Học một điều mới đến nơi", "points": ["Đăng ký một khoá học ngắn về kỹ năng mình cần", "Đọc kỹ tài liệu thay vì chỉ lướt qua", "Đặt câu hỏi khi chưa hiểu, kể cả câu hỏi đơn giản", "Thực hành ngay điều vừa học được"] },
+      { "theme": "Đặt mục tiêu thực tế, đo được", "points": ["Viết ra một mục tiêu cho ba tháng tới", "Chia mục tiêu thành từng bước làm được trong tuần", "Lập một bảng theo dõi thu chi đơn giản", "Chọn mục tiêu vừa sức thay vì quá xa vời"] },
+      { "theme": "Nuôi dưỡng cơ hội vừa nhú", "points": ["Đáp lại một lời mời thực tập hay thử việc", "Bắt đầu một dự án nhỏ ngoài giờ", "Gặp gỡ người làm nghề mình đang quan tâm", "Kiên nhẫn để điều mới có thời gian lớn"] },
+      { "theme": "Chăm chú vào điều trước mắt", "points": ["Quan sát kỹ trước khi kết luận", "Làm một việc với toàn bộ sự chú ý", "Ghi lại những điều nhỏ mình nhận ra mỗi ngày", "Trân trọng giai đoạn mới bắt đầu"] }
+    ],
+    "description": "Một chàng trai trẻ đứng giữa cánh đồng xanh, hai tay nâng một đồng tiền vàng ngang tầm mắt và chăm chú ngắm nhìn. Bên cạnh là những luống đất đã cày, một khóm cây nhỏ, và xa xa có dãy núi xanh nhạt. Chàng đứng yên, như thể cả thế giới thu lại trong đồng tiền ấy.\n\nTiểu Đồng Tiền là người học trò của đời sống thực tế. Lá bài mời bạn mang sự tò mò và nghiêm túc vào một điều cụ thể, bắt đầu từ chỗ nhỏ, và tin rằng việc học kỹ hôm nay sẽ thành nền móng cho những gì bạn muốn xây.",
+    "pairs": {
+      "reinforce": [{ "id": "p01", "why": "cùng là hạt giống của một khởi đầu vững" }, { "id": "p08", "why": "học rồi rèn cho đến khi thành thạo" }],
+      "oppose": [{ "id": "w11", "why": "háo hức nhanh rồi bỏ dở giữa chừng" }, { "id": "c04", "why": "thờ ơ trước cơ hội đang được trao" }]
+    },
+    "upright": {
+      "intro": "Tiểu Đồng Tiền xuôi báo hiệu một giai đoạn học hỏi có định hướng. Bạn đang cầm trong tay một cơ hội nhỏ, và sự chăm chú, ham hiểu biết của bạn là thứ sẽ giúp nó lớn lên.",
+      "overview": "Đây là lúc đặt nền cho điều gì đó lâu dài bằng sự kiên nhẫn của người mới học. Hãy nghĩ thực tế, bắt đầu từ bước nhỏ nhất làm được, và đừng ngại vị trí người đi sau.",
+      "work": "Có thể có tin về một khoá học, một vị trí thực tập hay một nhiệm vụ mới cho bạn cơ hội chứng tỏ. Hãy làm thật kỹ những việc được giao, vì sự tin cậy thường bắt đầu từ đó.",
+      "love": "Tình cảm có thể bắt đầu chậm và chân thành, từ những lần gặp đều đặn hay sở thích chung. Hãy thể hiện quan tâm bằng hành động cụ thể, và cho mối quan hệ thời gian để tự lớn lên.",
+      "money": "Đây là lúc tốt để học cách quản lý tiền: lập ngân sách, tìm hiểu kiến thức tài chính cơ bản, tiết kiệm đều một khoản nhỏ. Những thói quen hình thành bây giờ có thể theo bạn rất lâu.",
+      "health": "Bạn dễ tiếp nhận những thói quen mới: tìm hiểu về dinh dưỡng, thử một môn vận động, ngủ đúng giờ hơn. Bắt đầu nhẹ nhàng và quan sát xem cơ thể mình phản hồi thế nào.",
+      "spirit": "Tâm thế của người mới bắt đầu là một món quà: bạn nhìn mọi thứ tươi mới và không vội cho rằng mình đã biết. Hãy giữ sự khiêm tốn và tò mò ấy cả trong đời sống nội tâm."
+    },
+    "reversed": {
+      "intro": "Tiểu Đồng Tiền ngược cho thấy năng lượng học hỏi đang tản mát: bạn có thể học mãi mà chưa dám làm, hoặc để cơ hội trôi qua vì thiếu tập trung. Hạt giống vẫn còn, chỉ cần được chăm cho đều.",
+      "overview": "Có thể bạn đang mơ về kết quả mà chưa sẵn sàng với những bước nhỏ, nhàm chán ở giữa. Hãy chọn một việc duy nhất và cam kết làm nó trong hai tuần trước khi đánh giá lại.",
+      "work": "Bạn có thể đang trì hoãn, bỏ dở việc học hoặc chưa thật sự nghiêm túc với nhiệm vụ được giao. Thử đặt một hạn chót rõ ràng và nhờ một người theo dõi tiến độ cùng bạn.",
+      "love": "Tình cảm có thể thiếu sự chú tâm: hứa nhiều mà làm ít, hoặc chưa sẵn sàng cho một mối quan hệ thật. Hãy thành thật với mình về điều bạn muốn trước khi hứa với ai.",
+      "money": "Dễ bỏ lỡ cơ hội vì chưa tìm hiểu kỹ, hoặc chi tiêu theo cảm hứng mà không theo dõi. Bắt đầu ghi lại mọi khoản chi trong một tháng để thấy rõ tiền đang đi về đâu.",
+      "health": "Bạn có thể bắt đầu nhiều thói quen tốt rồi bỏ ngang. Hãy chọn một việc thật nhỏ như đi bộ mười lăm phút mỗi ngày, giữ nó thật đều, và đi khám nếu có dấu hiệu kéo dài.",
+      "spirit": "Sự thiếu tập trung đôi khi là dấu hiệu bạn đang sợ thất bại. Cho phép mình làm chưa tốt, vì người học trò nào cũng cần những lần vụng về để lớn lên."
+    }
+  },
+  {
+    "id": "p12",
+    "keywords": ["Chăm chỉ bền bỉ", "Đáng tin cậy", "Chậm mà chắc", "Trách nhiệm"],
+    "inAction": [
+      { "theme": "Làm việc chăm chỉ mỗi ngày", "points": ["Giữ một lịch làm việc đều đặn kể cả khi không hứng", "Hoàn thành phần việc khó nhất vào buổi sáng", "Làm xong việc nhỏ thay vì chờ việc lớn", "Chấp nhận những ngày tẻ nhạt là một phần của tiến trình"] },
+      { "theme": "Trở thành người đáng tin", "points": ["Giữ đúng hẹn, đúng hạn", "Chỉ hứa những gì mình chắc làm được", "Báo trước khi có thay đổi", "Để kết quả thay lời nói về mình"] },
+      { "theme": "Tiến chậm nhưng chắc chắn", "points": ["Lập kế hoạch chi tiết trước khi bắt đầu", "Kiểm tra từng bước trước khi đi tiếp", "Không chạy theo lối tắt hấp dẫn", "Đo tiến bộ theo tháng thay vì theo ngày"] },
+      { "theme": "Gánh vác trách nhiệm đến cùng", "points": ["Nhận phần việc của mình mà không đùn đẩy", "Theo một dự án đến khi hoàn tất", "Chăm lo những việc nhà ít ai để ý", "Nhận lỗi và sửa khi mình sai"] }
+    ],
+    "description": "Một kỵ sĩ mặc giáp ngồi trên con ngựa đen to khoẻ đang đứng yên. Chàng nâng một đồng tiền vàng trong tay, mắt nhìn nó chăm chú. Trước mặt là những thửa ruộng đã cày xới gọn gàng, mũ và dây cương của ngựa đều cài những nhánh lá xanh. Không có gì vội vã trong khung cảnh này.\n\nKỵ Sĩ Tiền là người không bỏ cuộc giữa chừng. Lá bài mời bạn tin vào sức mạnh của sự đều đặn: làm từng phần việc một cách chu đáo, giữ lời, và để thành quả đến theo nhịp của nó, như mùa màng trên cánh đồng kia.",
+    "pairs": {
+      "reinforce": [{ "id": "p07", "why": "kiên nhẫn chăm sóc cho đến mùa gặt" }, { "id": "m04", "why": "kỷ luật và cấu trúc vững vàng" }],
+      "oppose": [{ "id": "w12", "why": "bốc đồng và thay đổi chóng vánh" }, { "id": "s12", "why": "lao tới vội vàng, thiếu kế hoạch" }]
+    },
+    "upright": {
+      "intro": "Kỵ Sĩ Tiền xuôi nói về sức mạnh của sự bền bỉ. Bạn có thể không phải người nhanh nhất, nhưng khả năng làm đều, làm kỹ và giữ lời sẽ đưa bạn đi xa hơn nhiều người khác.",
+      "overview": "Đây là giai đoạn của những bước đi chắc chắn. Hãy tập trung vào quy trình hơn là kết quả tức thì, và tin rằng sự kiên trì đang lặng lẽ tích luỹ thành điều đáng giá.",
+      "work": "Bạn có thể được giao những trách nhiệm cần sự tin cậy cao. Hãy duy trì chất lượng ổn định, lên kế hoạch kỹ, và đừng để việc thiếu sự công nhận tức thời làm bạn nản lòng.",
+      "love": "Tình cảm được thể hiện qua sự chung thuỷ và những việc làm cụ thể hơn là lời hoa mỹ. Bạn hoặc người ấy có thể chậm mở lòng, nhưng một khi đã cam kết thì thường rất bền.",
+      "money": "Tài chính nghiêng về tăng trưởng chậm mà chắc nhờ tiết kiệm đều và chi tiêu có kế hoạch. Tránh những lời mời làm giàu nhanh, và giữ nhịp tích luỹ mà bạn đã xây dựng.",
+      "health": "Thói quen đều đặn là đồng minh lớn nhất của bạn: ăn đúng bữa, ngủ đúng giờ, vận động vừa sức mỗi ngày. Không cần thay đổi lớn, chỉ cần giữ những điều tốt đang có.",
+      "spirit": "Có một sự bình an trong việc làm tròn bổn phận mỗi ngày. Bạn không cần những trải nghiệm đột phá để trưởng thành; sự kiên định với những điều giản dị cũng là một con đường."
+    },
+    "reversed": {
+      "intro": "Kỵ Sĩ Tiền ngược cho thấy sự bền bỉ đã chuyển thành ì trệ hoặc cứng nhắc. Bạn có thể đang làm việc như một cỗ máy, theo thói quen mà quên hỏi mình đang đi đâu.",
+      "overview": "Sự an toàn của nếp cũ có thể đang giữ chân bạn khỏi những thay đổi cần thiết. Hãy thử thay đổi một điều nhỏ trong thói quen để xem mình có đang thật sự tiến lên không.",
+      "work": "Công việc có thể trở nên đơn điệu, hoặc bạn bị kẹt trong cách làm cũ dù nó không còn hiệu quả. Thử đề xuất một cải tiến nhỏ, hoặc học thêm một kỹ năng để làm mới chính mình.",
+      "love": "Mối quan hệ có thể rơi vào lối mòn, thiếu niềm vui và sự bất ngờ. Hãy rủ người ấy làm một điều chưa từng làm cùng nhau, và nói về những gì mỗi người đang thật sự mong muốn.",
+      "money": "Có thể bạn quá thận trọng đến mức bỏ lỡ điều đáng thử, hoặc tiếp tục đổ tiền vào một việc không còn hiệu quả. Rà soát lại các khoản chi cố định và cân nhắc điều gì đáng điều chỉnh.",
+      "health": "Lối sống lặp lại, ít vận động có thể khiến cơ thể nặng nề, uể oải. Thêm chút chuyển động vào ngày của bạn, đổi tuyến đường đi bộ, và đi khám nếu sự mệt mỏi kéo dài.",
+      "spirit": "Khi mọi ngày giống nhau, tâm hồn dễ khô cằn. Hãy tìm lại lý do ban đầu khiến bạn bắt đầu con đường này, và cho phép mình thử điều mới mà không phải bỏ đi sự vững vàng."
+    }
+  },
+  {
+    "id": "p13",
+    "keywords": ["Chăm lo thiết thực", "Ấm cúng", "Quản lý khéo", "Gần gũi thiên nhiên"],
+    "inAction": [
+      { "theme": "Chăm lo bằng việc làm cụ thể", "points": ["Nấu một bữa ăn ngon cho người mình thương", "Chuẩn bị sẵn những thứ cả nhà sẽ cần", "Giúp một người bạn giải quyết việc thực tế", "Chăm sóc bản thân như cách chăm người khác"] },
+      { "theme": "Tạo một không gian ấm cúng", "points": ["Sắp xếp lại góc nhà cho gọn và dễ chịu", "Đặt một chậu cây xanh nơi bàn làm việc", "Mời bạn bè đến nhà dùng bữa", "Giữ nhịp sinh hoạt gia đình đều đặn"] },
+      { "theme": "Quản lý nguồn lực khéo léo", "points": ["Lập kế hoạch chi tiêu cho cả tháng", "Cân bằng giữa công việc và việc nhà", "Tận dụng những gì đang có trước khi mua thêm", "Phân việc hợp lý cho các thành viên"] },
+      { "theme": "Kết nối với thiên nhiên và cơ thể", "points": ["Đi dạo trong vườn hoặc công viên mỗi tuần", "Trồng một ít rau thơm trong chậu", "Ăn theo mùa, chọn thực phẩm tươi", "Lắng nghe khi cơ thể cần nghỉ"] }
+    ],
+    "description": "Một người phụ nữ ngồi trên ngai đá chạm hình dê và trái cây, giữa một khu vườn um tùm hoa hồng. Bà ôm trong lòng một đồng tiền vàng lớn, cúi nhìn nó với vẻ dịu dàng như ôm một đứa trẻ. Dưới chân có chú thỏ nhỏ, trên cao là vòm hoa lá rủ xuống.\n\nNữ Hoàng Tiền là người biến sự đủ đầy thành sự ấm áp cho người xung quanh. Lá bài mời bạn chăm lo cuộc sống bằng những việc thiết thực, quản lý nhà cửa và tiền bạc khéo léo, và nhớ để dành một phần chăm sóc ấy cho chính mình.",
+    "pairs": {
+      "reinforce": [{ "id": "m03", "why": "cùng năng lượng nuôi dưỡng và sung túc" }, { "id": "p09", "why": "sự đủ đầy được tận hưởng có chừng mực" }],
+      "oppose": [{ "id": "p05", "why": "thiếu thốn và lạnh lẽo bên ngoài" }, { "id": "s13", "why": "lý trí sắc lạnh thay cho sự ấm áp" }]
+    },
+    "upright": {
+      "intro": "Nữ Hoàng Tiền xuôi là hình ảnh của người vừa thực tế vừa ấm áp. Bạn có khả năng chăm lo cho bản thân và người khác bằng những việc rất đời thường mà đầy tình cảm.",
+      "overview": "Đây là lúc để vun vén cho cuộc sống quanh mình: nhà cửa, sức khoẻ, tài chính, các mối quan hệ. Sự khéo léo trong việc quản lý những điều nhỏ sẽ tạo ra cảm giác an toàn cho cả bạn và người thân.",
+      "work": "Bạn có thể được trông cậy nhờ khả năng tổ chức và sự chu đáo. Công việc thuận lợi khi bạn kết hợp hiệu quả với sự quan tâm đến con người, đặc biệt trong vai trò hỗ trợ hay quản lý.",
+      "love": "Tình cảm ấm áp, gần gũi, được thể hiện qua sự chăm sóc cụ thể. Người đang yêu có thể nghĩ đến việc xây tổ ấm chung. Người độc thân dễ thu hút người trân trọng sự ổn định và chân thành.",
+      "money": "Bạn có khả năng quản lý tiền bạc khéo, vừa biết tiết kiệm vừa biết chi cho những điều làm cuộc sống dễ chịu. Tiếp tục giữ sổ sách rõ ràng và cân nhắc nhu cầu của cả gia đình.",
+      "health": "Cơ thể đáp lại tốt sự chăm sóc tự nhiên: bữa ăn tươi, giấc ngủ đủ, thời gian ngoài trời. Hãy để ý những tín hiệu nhỏ như mỏi vai hay khó ngủ, và cho mình nghỉ khi cần.",
+      "spirit": "Đời sống tinh thần của bạn bén rễ trong những điều giản dị: một khu vườn, một bữa cơm, một ngôi nhà ấm. Sự thiêng liêng có thể nằm ngay trong cách bạn chăm sóc thế giới quanh mình."
+    },
+    "reversed": {
+      "intro": "Nữ Hoàng Tiền ngược cho thấy năng lượng chăm sóc bị lệch: bạn có thể lo cho mọi người mà quên mình, hoặc bận rộn với việc nhà, việc cơ quan đến mức không còn thời gian để sống.",
+      "overview": "Có thể bạn đang ôm quá nhiều trách nhiệm hoặc lo xa về những điều chưa xảy ra. Hãy xem việc nào thật sự cần mình, việc nào có thể chia sẻ, và cho phép mình nghỉ ngơi.",
+      "work": "Bạn có thể đang gánh phần việc của người khác hoặc khó cân bằng giữa công việc và gia đình. Thử nói rõ giới hạn của mình và nhờ hỗ trợ trước khi kiệt sức.",
+      "love": "Bạn có thể chăm sóc người kia theo kiểu kiểm soát, hoặc cảm thấy mình cho đi mà không được đáp lại. Hãy nói ra nhu cầu của mình một cách nhẹ nhàng, thay vì chờ người kia tự nhận ra.",
+      "money": "Nỗi lo về tiền có thể khiến bạn quá dè sẻn, hoặc ngược lại chi nhiều cho người khác mà quên phần mình. Xem lại ngân sách và dành ra một khoản nhỏ chỉ dành cho chính bạn.",
+      "health": "Bỏ bê bản thân lâu ngày dễ dẫn tới mệt mỏi, ăn uống thất thường, ngủ không sâu. Hãy dành cho mình sự chăm sóc bạn vẫn dành cho người khác, và đi khám nếu mệt kéo dài.",
+      "spirit": "Bạn không cần kiệt sức để chứng minh mình là người tốt. Chăm sóc chính mình không phải ích kỷ, đó là cách giữ cho nguồn yêu thương của bạn không cạn."
+    }
+  },
+  {
+    "id": "p14",
+    "keywords": ["Thành đạt vững chãi", "Hào phóng", "Biết giữ của", "Dẫn dắt thực tế"],
+    "inAction": [
+      { "theme": "Xây dựng thành công vững chãi", "points": ["Đặt mục tiêu dài hạn và giữ nhịp theo đuổi", "Ra quyết định dựa trên số liệu thật", "Đầu tư thời gian vào nền tảng hơn là bề nổi", "Xây dựng uy tín qua nhiều năm làm việc"] },
+      { "theme": "Rộng rãi với người xung quanh", "points": ["Chia sẻ cơ hội với người đang cần", "Giúp đỡ mà không đòi hỏi đáp lại", "Ghi nhận công sức của những người cùng làm", "Đóng góp cho cộng đồng nơi mình sống"] },
+      { "theme": "Giữ gìn và quản lý tài sản", "points": ["Theo dõi tình hình tài chính định kỳ", "Phân biệt rõ giữa chi tiêu và tích luỹ", "Bảo vệ những gì mình đã gây dựng", "Lập kế hoạch cho những năm sau"] },
+      { "theme": "Dẫn dắt bằng sự thực tế", "points": ["Làm gương bằng việc làm, không bằng lời", "Hướng dẫn người khác từng bước cụ thể", "Giữ bình tĩnh khi có biến động", "Chịu trách nhiệm về quyết định của mình"] }
+    ],
+    "description": "Một vị vua mặc áo choàng thêu chùm nho ngồi trên ngai trang trí đầu bò, giữa khu vườn sum suê quả chín. Một tay ông cầm quyền trượng, tay kia đặt lên đồng tiền vàng trên đùi. Chân ông đặt hờ trên tảng đá, sau lưng là lâu đài vững chãi.\n\nVua Tiền là người đã đạt được thành công nhờ sự kiên trì và biết dùng của cải một cách khôn ngoan. Lá bài mời bạn đứng vững trong những gì mình đã gây dựng, dùng nguồn lực ấy để nâng đỡ người khác, và dẫn dắt bằng sự điềm tĩnh, thực tế.",
+    "pairs": {
+      "reinforce": [{ "id": "m04", "why": "cấu trúc và quyền chủ động vững vàng" }, { "id": "p10", "why": "sung túc bền lâu cho nhiều người" }],
+      "oppose": [{ "id": "p05", "why": "túng thiếu và bất an" }, { "id": "w12", "why": "bốc đồng thay vì vững chãi" }]
+    },
+    "upright": {
+      "intro": "Vua Tiền xuôi đại diện cho sự thành đạt chín chắn. Bạn có khả năng biến nỗ lực thành kết quả bền vững, và sự vững vàng của bạn tạo ra cảm giác an toàn cho những người xung quanh.",
+      "overview": "Những gì bạn gây dựng đang ở giai đoạn ổn định. Hãy tận dụng vị trí này để quản lý tốt nguồn lực, đưa ra những quyết định chín chắn, và chia sẻ thành quả một cách hào phóng.",
+      "work": "Bạn có thể ở vị trí lãnh đạo hoặc được giao quản lý những việc quan trọng. Hãy dẫn dắt bằng kinh nghiệm thực tế, ra quyết định dựa trên dữ liệu, và quan tâm đến sự phát triển của đội ngũ.",
+      "love": "Tình cảm vững chãi, đáng tin, người ta có thể dựa vào bạn. Hãy nhớ rằng sự quan tâm không chỉ là lo về vật chất; thời gian và sự lắng nghe cũng là món quà quý.",
+      "money": "Tài chính có xu hướng ổn định nhờ quản lý khôn ngoan. Hãy tiếp tục có kế hoạch dài hạn, cân bằng giữa tích luỹ và hưởng thụ, và cân nhắc dùng một phần để giúp đỡ người khác.",
+      "health": "Bạn có nền tảng thể chất tốt khi giữ được lối sống điều độ. Hãy chú ý đừng để những bữa tiệc, bữa ăn thịnh soạn hay công việc ngồi nhiều làm lệch đi sự cân bằng đã có.",
+      "spirit": "Sự thịnh vượng thật sự bao gồm cả sự bình an bên trong. Hãy dùng thành công của mình như một cách phục vụ cuộc sống, và nhớ rằng giá trị của bạn không chỉ nằm ở những gì bạn sở hữu."
+    },
+    "reversed": {
+      "intro": "Vua Tiền ngược cho thấy mối quan hệ với thành công và tiền bạc đang lệch: có thể bạn tham công tiếc việc, hoặc bắt đầu đo mọi thứ bằng giá trị vật chất mà quên đi điều khác.",
+      "overview": "Sự chú tâm vào thành tích có thể đang lấn át những phần khác của cuộc sống. Hãy tự hỏi mình đang làm việc để sống, hay đang sống để làm việc, rồi điều chỉnh từ một việc nhỏ.",
+      "work": "Bạn có thể quá cứng nhắc trong cách quản lý, hoặc đặt lợi nhuận lên trên con người. Thử lắng nghe ý kiến của đội ngũ và cân nhắc những giá trị không đo được bằng con số.",
+      "love": "Có thể bạn thể hiện tình cảm chủ yếu qua vật chất, hoặc quá bận rộn để thật sự có mặt. Hãy dành một khoảng thời gian không liên quan đến công việc để kết nối với người thân.",
+      "money": "Nỗi lo mất mát có thể khiến bạn quá keo kiệt, hoặc khao khát thêm nữa đẩy bạn vào quyết định rủi ro. Xem lại mục tiêu tài chính và hỏi mình bao nhiêu là đủ.",
+      "health": "Làm việc quá sức và căng thẳng kéo dài có thể ảnh hưởng tới giấc ngủ, tiêu hoá hay huyết áp. Hãy nghỉ ngơi chủ động, giảm bớt tiệc tùng, và đi khám định kỳ nếu thấy cơ thể có dấu hiệu bất thường.",
+      "spirit": "Khi mọi thứ được đo bằng tiền, những điều quý giá nhất dễ bị bỏ qua. Hãy dành thời gian cho những việc không mang lại lợi ích vật chất nhưng nuôi dưỡng tâm hồn bạn."
+    }
+  }
+]

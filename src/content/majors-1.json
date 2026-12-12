@@ -1,0 +1,365 @@
+[
+  {
+    "id": "m00",
+    "keywords": ["Khởi đầu mới", "Tự do", "Niềm tin hồn nhiên", "Bước vào điều chưa biết"],
+    "inAction": [
+      { "theme": "Bắt đầu từ trang giấy trắng", "points": ["Nhận một công việc, một chuyến đi hay một mối quan hệ mới", "Thử một điều mình chưa từng làm", "Để lại sau lưng những nhãn dán cũ về bản thân", "Đến với việc mới bằng tâm thế của người học"] },
+      { "theme": "Sống nhẹ và tự do", "points": ["Mang theo ít đồ, ít lo toan hơn", "Nói \"có\" với một lời mời bất ngờ", "Đi một con đường khác về nhà", "Cho phép mình đổi ý mà không thấy có lỗi"] },
+      { "theme": "Tin vào điều tốt đang chờ", "points": ["Tin rằng mình sẽ học được trên đường đi", "Nhìn người lạ bằng sự tò mò thay vì nghi ngại", "Cười với những sai sót nhỏ của mình", "Giữ lại sự ngạc nhiên trước những điều giản dị"] },
+      { "theme": "Bước qua ngưỡng cửa còn bỏ ngỏ", "points": ["Gửi đi lá đơn đã soạn từ lâu", "Chấp nhận rằng mình chưa biết hết mọi thứ", "Đặt một bước đầu tiên dù kế hoạch chưa trọn", "Hỏi han để biết vực sâu đến đâu trước khi nhảy"] }
+    ],
+    "description": "Một chàng trai mặc áo choàng sặc sỡ đứng ngay mép vực, mặt ngửa lên trời. Một tay chàng cầm bông hồng trắng, tay kia vác cây gậy treo túi hành lý nhỏ trên vai. Chú chó trắng nhảy cẫng bên chân, như vừa reo vui vừa nhắc chàng nhìn xuống. Sau lưng là mặt trời rực rỡ và dãy núi phủ tuyết.\n\nChàng Khờ là con số không, là lúc mọi khả năng còn để ngỏ. Lá bài mời bạn bước tới với lòng tin và sự tò mò, nhưng vẫn giữ một con mắt tỉnh táo như chú chó nhỏ kia: dám đi, và biết mình đang đi đâu.",
+    "pairs": {
+      "reinforce": [{ "id": "w01", "why": "cùng một tia lửa khởi đầu đầy hứng khởi" }, { "id": "w08", "why": "cùng chuyển động nhanh và nhẹ" }],
+      "oppose": [{ "id": "m04", "why": "khuôn khổ chặt chẽ đối lại sự tự do" }, { "id": "p04", "why": "giữ chặt thay vì buông tay lên đường" }]
+    },
+    "upright": {
+      "intro": "Chàng Khờ xuôi mở ra một chặng mới mà bạn chưa có bản đồ. Đây không phải sự dại dột, mà là sự cởi mở của người sẵn lòng học từ đầu và tin rằng con đường sẽ dần hiện ra.",
+      "overview": "Bạn đang đứng trước một ngưỡng cửa: một thay đổi, một ý định hay một chuyến đi. Lá bài nghiêng về phía dám thử, với một trái tim nhẹ và một túi hành lý vừa đủ.",
+      "work": "Có thể bạn sắp nhận một vai trò mới, chuyển ngành hoặc bắt đầu một dự án riêng. Sự thiếu kinh nghiệm lúc này không phải điểm yếu nếu bạn chịu hỏi, chịu học và chịu sai.",
+      "love": "Tình cảm mang màu tươi mới và tự nhiên. Người độc thân dễ gặp ai đó theo cách không ngờ. Người đang yêu có thể làm mới mối quan hệ bằng một trải nghiệm chung chưa từng có.",
+      "money": "Bạn dễ muốn tiêu cho trải nghiệm hơn là đồ vật. Điều đó không sai, miễn là có một khoản đệm phía sau. Trước khi dấn vào việc gì mới, hãy biết rõ mình có thể mất bao nhiêu.",
+      "health": "Năng lượng của sự mới mẻ hợp với việc thử một môn vận động khác hoặc ra ngoài trời nhiều hơn. Hãy vui chơi, nhưng đừng quên khởi động và để ý những bước chân của mình.",
+      "spirit": "Tâm hồn bạn đang khao khát sự ngạc nhiên. Thử sống một ngày như người mới đến thành phố này: nhìn kỹ, hỏi nhiều, và để mình bất ngờ trước những điều quen thuộc."
+    },
+    "reversed": {
+      "intro": "Chàng Khờ ngược là năng lượng khởi đầu bị lệch nhịp: hoặc lao đi quá vội mà chẳng nhìn đường, hoặc đứng mãi ở mép vực không dám bước. Câu hỏi là bạn đang ở phía nào.",
+      "overview": "Có thể bạn đang liều với một quyết định chưa cân nhắc, hoặc để nỗi sợ giữ chân mình quá lâu. Hãy viết ra điều tệ nhất có thể xảy ra, rồi xem nó có thật đáng sợ như bạn nghĩ.",
+      "work": "Một ý tưởng hấp dẫn nhưng thiếu kế hoạch có thể khiến bạn hụt chân. Ngược lại, bạn cũng có thể đang bỏ lỡ cơ hội vì chờ cảm giác chắc chắn hoàn toàn. Hãy làm một phép thử nhỏ trước.",
+      "love": "Có thể bạn đang tin người quá nhanh, hoặc lao vào một mối quan hệ chỉ vì cảm giác mới lạ. Hãy để thời gian cho thấy người kia qua hành động, và lắng nghe những lời bạn bè thật lòng nhắc.",
+      "money": "Dễ có những khoản chi bốc đồng hoặc lời mời làm giàu nghe quá tốt để là thật. Trước khi xuống tiền, hãy chờ hai mươi bốn giờ và hỏi ý kiến một người tỉnh táo hơn mình.",
+      "health": "Sự chủ quan có thể dẫn đến va vấp nhỏ: thức khuya, bỏ bữa, chơi thể thao không khởi động. Hãy chậm lại một nhịp, và đi khám nếu một cơn đau hay mệt cứ quay lại mãi.",
+      "spirit": "Có lúc tự do bị nhầm với trốn chạy. Hãy hỏi mình: mình đang đi tới điều gì, hay chỉ đang rời khỏi điều gì? Câu trả lời thật sẽ giúp bước chân vững hơn."
+    }
+  },
+  {
+    "id": "m01",
+    "keywords": ["Ý chí", "Sự tập trung", "Hiện thực hoá ý tưởng", "Đủ đầy công cụ"],
+    "inAction": [
+      { "theme": "Đặt ý chí vào một mục tiêu", "points": ["Viết ra một điều mình thật sự muốn đạt được", "Nói với chính mình: việc này do mình chọn", "Quyết định dứt khoát thay vì chờ hoàn cảnh", "Đứng ra nhận phần việc mình làm tốt nhất"] },
+      { "theme": "Gom sự chú ý về một điểm", "points": ["Tắt thông báo trong một giờ làm việc sâu", "Làm xong một việc trước khi mở việc khác", "Gạch bớt những mục không thật cần thiết", "Giữ một nghi thức nhỏ để bắt đầu ngày làm việc"] },
+      { "theme": "Biến ý tưởng thành việc làm", "points": ["Làm bản nháp đầu tiên ngay hôm nay", "Chia ý tưởng lớn thành ba bước cụ thể", "Trình bày kế hoạch với một người có thể giúp", "Đo lại kết quả sau mỗi tuần"] },
+      { "theme": "Dùng đúng những gì mình có", "points": ["Liệt kê kỹ năng, mối quen biết và nguồn lực sẵn có", "Kết hợp hai thế mạnh tưởng như không liên quan", "Hỏi mượn công cụ thay vì đợi mua đủ", "Tin rằng mình đã có đủ để bắt đầu"] }
+    ],
+    "description": "Một người đứng sau chiếc bàn, tay phải giơ cây đũa trắng lên trời, tay trái chỉ xuống đất. Trên đầu anh là biểu tượng vô cực, quanh hông là con rắn tự cắn đuôi. Trên bàn bày đủ bốn vật: cây gậy, chiếc cốc, thanh kiếm và đồng tiền. Hoa hồng đỏ và hoa huệ trắng nở quanh anh.\n\nNhà Ảo Thuật là lúc bạn nhận ra mình đã có trong tay mọi thứ cần thiết. Lá bài mời bạn ngừng chờ điều kiện hoàn hảo, gom ý chí về một hướng và làm cho điều mình nghĩ trở thành điều mình chạm được.",
+    "pairs": {
+      "reinforce": [{ "id": "w01", "why": "ý tưởng mới cần bàn tay biết làm" }, { "id": "m07", "why": "ý chí được dồn vào một hướng đi" }],
+      "oppose": [{ "id": "c07", "why": "mơ mộng tản mát thay vì tập trung" }, { "id": "s02", "why": "giằng co không dám quyết định" }]
+    },
+    "upright": {
+      "intro": "Nhà Ảo Thuật xuôi nói rằng bạn có đủ công cụ và đủ sức để biến một ý định thành hiện thực. Điều cần lúc này là sự tập trung và một hành động đầu tiên rõ ràng.",
+      "overview": "Năng lượng của bạn đang thuận để khởi sự. Những kỹ năng tưởng rời rạc có thể kết nối với nhau một cách bất ngờ. Hãy chọn một mục tiêu và dồn sức vào đó thay vì chia nhỏ ra nhiều nơi.",
+      "work": "Đây là lúc tốt để trình bày ý tưởng, đề xuất dự án hoặc nhận một vai trò đòi hỏi sự chủ động. Khả năng nói và thuyết phục của bạn đang sắc, hãy dùng nó cho việc có thực chất.",
+      "love": "Bạn có sức hút và biết cách bày tỏ. Với người độc thân, đây là lúc chủ động làm quen. Với người đang yêu, một cử chỉ có chủ đích sẽ nói nhiều hơn những lời hứa chung chung.",
+      "money": "Bạn có thể tìm ra cách kiếm thêm từ một kỹ năng sẵn có. Hãy lập kế hoạch rõ ràng, ghi chép thu chi, và biến khả năng thành nguồn thu ổn định thay vì những lần thắng may.",
+      "health": "Ý chí mạnh giúp bạn giữ một thói quen mới. Hãy chọn một mục tiêu cụ thể như đi bộ mỗi tối hay ngủ trước mười một giờ, rồi theo dõi nó bằng một cuốn sổ nhỏ.",
+      "spirit": "Bạn là cầu nối giữa điều mình tin và điều mình làm. Mỗi lần hành động khớp với giá trị của mình, bạn sẽ thấy vững vàng hơn bất kỳ lời khẳng định nào."
+    },
+    "reversed": {
+      "intro": "Nhà Ảo Thuật ngược cho thấy tài năng vẫn còn đó nhưng chưa được dùng đúng chỗ. Có thể năng lượng đang bị phân tán, hoặc lời nói đang đi xa hơn việc làm.",
+      "overview": "Bạn có thể đang bắt đầu quá nhiều việc mà chưa xong việc nào, hoặc nghi ngờ khả năng của mình. Hãy chọn lại một việc duy nhất và hoàn thành nó trước khi mở ra điều mới.",
+      "work": "Có dấu hiệu của những lời hứa không được thực hiện, từ người khác hoặc từ chính bạn. Hãy cẩn thận với những người nói hay mà thiếu chi tiết, và tự kiểm lại các cam kết mình đã đưa ra.",
+      "love": "Có thể có sự thao túng tinh vi, hoặc một bên thể hiện rất giỏi nhưng ít thật lòng. Hãy nhìn vào hành động lặp lại theo thời gian, đó là thước đo đáng tin hơn mọi lời ngọt ngào.",
+      "money": "Cẩn thận với những lời mời kiếm tiền nhanh và những người tự nhận là chuyên gia. Trước khi tin, hãy đòi xem bằng chứng cụ thể. Tiền của bạn xứng đáng được bảo vệ bằng sự tỉnh táo.",
+      "health": "Bạn có thể đang ôm quá nhiều việc khiến đầu óc căng và giấc ngủ chập chờn. Hãy bớt một việc trong ngày, nghỉ giữa giờ, và đi khám nếu tình trạng mệt mỏi kéo dài.",
+      "spirit": "Khi lời nói và việc làm lệch nhau, ta thường thấy trống rỗng mà không rõ vì sao. Hãy giữ một lời hứa nhỏ với chính mình trong tuần này, và để niềm tin tự quay về."
+    }
+  },
+  {
+    "id": "m02",
+    "keywords": ["Trực giác", "Điều ẩn giấu", "Sự tĩnh lặng", "Tri thức bên trong"],
+    "inAction": [
+      { "theme": "Lắng nghe tiếng nói bên trong", "points": ["Để ý cảm giác đầu tiên khi gặp một người", "Ghi lại giấc mơ ngay khi vừa thức dậy", "Chờ thêm một đêm trước khi trả lời", "Tin vào điều cơ thể mình đang báo"] },
+      { "theme": "Tôn trọng những điều chưa lộ", "points": ["Chấp nhận rằng chưa phải câu hỏi nào cũng có lời đáp", "Giữ kín một dự định cho tới khi nó chín", "Đọc giữa các dòng trong cuộc trò chuyện", "Không vội kết luận khi thông tin còn thiếu"] },
+      { "theme": "Tạo khoảng lặng mỗi ngày", "points": ["Ngồi yên mười phút không điện thoại", "Đi dạo một mình ở nơi có cây xanh", "Nói ít hơn trong một buổi họp và quan sát", "Tắt bớt tiếng ồn trước giờ ngủ"] },
+      { "theme": "Tìm đến hiểu biết sâu hơn", "points": ["Đọc chậm một cuốn sách khiến mình suy nghĩ", "Viết nhật ký về những gì mình thật sự cảm thấy", "Học một môn cần sự kiên nhẫn và tinh tế", "Hỏi mình: mình đã biết câu trả lời chưa?"] }
+    ],
+    "description": "Một người phụ nữ mặc áo choàng xanh ngồi yên giữa hai cột trụ, một đen khắc chữ B, một trắng khắc chữ J. Trên đầu bà là vương miện hình ba pha mặt trăng, trong lòng là cuộn giấy ghi chữ TORA được che một nửa. Dưới chân là vầng trăng lưỡi liềm, sau lưng là tấm màn thêu quả lựu che khuất mặt nước.\n\nNữ Tư Tế không nói to, bà chỉ chờ bạn đủ yên để nghe. Lá bài mời bạn tạm gác những lời khuyên bên ngoài, quay vào bên trong và tin vào điều mình đã lờ mờ biết từ lâu.",
+    "pairs": {
+      "reinforce": [{ "id": "m18", "why": "cùng đi theo trực giác trong bóng tối" }, { "id": "m09", "why": "cùng tìm câu trả lời trong tĩnh lặng" }],
+      "oppose": [{ "id": "m01", "why": "hành động hướng ngoại đối với lắng nghe bên trong" }, { "id": "w08", "why": "tốc độ ồn ào đối lại sự chờ đợi" }]
+    },
+    "upright": {
+      "intro": "Nữ Tư Tế xuôi nói rằng câu trả lời bạn tìm không nằm ở bên ngoài. Nó đang ở đâu đó trong bạn, chờ bạn đủ tĩnh lặng để nghe thấy và đủ tin để làm theo.",
+      "overview": "Đây chưa phải lúc hành động ồn ào. Có những điều vẫn đang ẩn sau tấm màn và sẽ hiện ra khi đến lúc. Hãy quan sát, lắng nghe và để trực giác dẫn đường trước khi lý trí lên tiếng.",
+      "work": "Có thể có những thông tin chưa được nói ra trong nơi làm việc. Hãy quan sát kỹ trước khi đưa ra ý kiến. Cảm giác của bạn về một dự án hay một người có thể đúng hơn những gì trên giấy tờ.",
+      "love": "Tình cảm lúc này sâu sắc hơn lời nói. Có thể có điều chưa được bày tỏ, từ bạn hoặc từ người kia. Hãy để mọi thứ diễn ra tự nhiên và tin vào cảm giác của mình về mối quan hệ.",
+      "money": "Đừng vội quyết định chuyện tiền bạc khi chưa đủ thông tin. Nếu một khoản giao dịch khiến bạn thấy bất an mà không rõ lý do, hãy coi đó là tín hiệu để tìm hiểu thêm trước khi ký.",
+      "health": "Cơ thể đang gửi những tín hiệu nhỏ mà bạn có thể nghe nếu chịu chậm lại. Hãy chú ý đến giấc ngủ, nhịp nghỉ ngơi và những thay đổi tinh tế trong năng lượng của mình mỗi ngày.",
+      "spirit": "Đây là lúc tốt cho thiền, viết nhật ký hoặc bất kỳ thực hành nào giúp bạn quay vào bên trong. Sự hiểu biết thật thường đến trong im lặng, không phải trong tranh luận."
+    },
+    "reversed": {
+      "intro": "Nữ Tư Tế ngược cho thấy tiếng nói bên trong đang bị át đi. Có thể bạn đang quá bận, quá ồn, hoặc đang cố tình không nghe điều mình đã cảm thấy từ lâu.",
+      "overview": "Bạn có thể đang tìm câu trả lời ở khắp nơi trừ chính mình, hoặc giữ một bí mật đã trở nên nặng nề. Hãy dành một buổi tối không màn hình để nghe lại những gì đang diễn ra trong lòng.",
+      "work": "Có thể bạn đang gạt bỏ một linh cảm về dự án hay đồng nghiệp chỉ vì chưa có bằng chứng. Hãy ghi lại cảm giác đó và tìm thêm thông tin, thay vì giả vờ như nó không tồn tại.",
+      "love": "Những điều không được nói ra đang tạo khoảng cách. Có thể là một bí mật, một nỗi buồn, hoặc một mong muốn bị giấu kín. Hãy chọn một lúc yên tĩnh để mở lời, nhẹ nhàng và thật lòng.",
+      "money": "Bạn có thể đang lờ đi dấu hiệu rằng có điều không ổn trong chuyện tiền bạc. Hãy dành thời gian xem lại sao kê, các khoản phí ẩn và những hợp đồng bạn từng ký vội.",
+      "health": "Có thể bạn đang bỏ qua tín hiệu của cơ thể vì quá bận. Hãy dừng lại để hỏi mình đang thật sự cảm thấy thế nào, và đi khám nếu một dấu hiệu nào đó kéo dài khiến bạn bận lòng.",
+      "spirit": "Khi xa rời nội tâm, ta dễ sống theo kỳ vọng của người khác. Hãy bắt đầu lại từ một thực hành nhỏ: năm phút thở chậm mỗi sáng trước khi cầm điện thoại."
+    }
+  },
+  {
+    "id": "m03",
+    "keywords": ["Nuôi dưỡng", "Sung túc", "Sáng tạo", "Thân thể và thiên nhiên"],
+    "inAction": [
+      { "theme": "Chăm sóc điều mình yêu thương", "points": ["Nấu một bữa ăn ngon cho người thân", "Dành thời gian lắng nghe một người cần mình", "Tưới cây, chăm thú cưng, vun vén góc nhà", "Đối xử dịu dàng với chính mình như với người mình thương"] },
+      { "theme": "Đón nhận sự đủ đầy", "points": ["Cho phép mình tận hưởng niềm vui giản dị", "Nhận lời khen mà không vội chối", "Chia sẻ điều mình có với người xung quanh", "Để ý những gì đang lớn lên trong đời mình"] },
+      { "theme": "Để sự sáng tạo nảy nở", "points": ["Vẽ, viết, may vá hay làm bánh chỉ vì vui", "Bắt đầu một dự án nuôi dưỡng tâm hồn", "Trang trí lại không gian sống của mình", "Cho ý tưởng thời gian để lớn mà không vội"] },
+      { "theme": "Trở về với cơ thể và thiên nhiên", "points": ["Đi chân trần trên cỏ hoặc trên cát", "Ăn chậm và nếm kỹ từng món", "Ngủ đủ và nghỉ khi thấy mệt", "Dành một ngày cuối tuần ở nơi có cây xanh"] }
+    ],
+    "description": "Một người phụ nữ ngồi tựa trên những chiếc gối êm giữa khu vườn, tay cầm vương trượng, đầu đội vương miện mười hai ngôi sao. Áo choàng của bà in hình quả lựu. Bên cạnh là tấm khiên hình trái tim mang biểu tượng sao Kim. Trước mặt là cánh đồng lúa mì chín vàng, phía sau là rừng cây và dòng thác chảy xuống.\n\nNữ Hoàng là sự sống đang nảy nở: mùa màng, sáng tạo, cơ thể được chăm sóc. Lá bài mời bạn chậm lại để vun vén điều mình yêu, và nhớ rằng chính bạn cũng cần được nuôi dưỡng như mọi thứ quanh mình.",
+    "pairs": {
+      "reinforce": [{ "id": "p01", "why": "cùng nói về sự sung túc được nuôi dưỡng" }, { "id": "p13", "why": "chăm sóc ấm áp và thực tế" }],
+      "oppose": [{ "id": "p05", "why": "thiếu thốn đối lại sự đủ đầy" }, { "id": "s03", "why": "nỗi đau lòng đối lại sự ấm áp" }]
+    },
+    "upright": {
+      "intro": "Nữ Hoàng xuôi mang đến năng lượng của sự đủ đầy và nuôi dưỡng. Những gì bạn đã gieo đang bắt đầu lớn lên, và bạn có thể cho phép mình tận hưởng điều đó.",
+      "overview": "Cuộc sống của bạn đang ở một mùa ấm áp. Đây là lúc chăm sóc các mối quan hệ, dự án và chính bản thân. Sự sáng tạo và lòng yêu thương có thể chảy ra dễ dàng hơn thường lệ.",
+      "work": "Công việc có thể đơm hoa từ sự chăm chút lâu dài. Những dự án sáng tạo, việc liên quan đến chăm sóc, giáo dục hay thiết kế đặc biệt thuận lợi. Hãy để sự ấm áp của bạn trở thành thế mạnh.",
+      "love": "Tình cảm được nuôi dưỡng bằng sự quan tâm và gần gũi. Với người đang yêu, đây là mùa của sự ân cần. Với người độc thân, bạn dễ thu hút người khác khi thoải mái là chính mình.",
+      "money": "Có dấu hiệu sung túc và ổn định. Hãy tận hưởng những gì mình có nhưng vẫn tiết chế. Chi cho những điều thật sự làm cuộc sống đẹp hơn, thay vì mua sắm chỉ để lấp đầy cảm giác thiếu.",
+      "health": "Cơ thể đang cần được chăm sóc bằng thức ăn lành, giấc ngủ sâu và thời gian ngoài trời. Hãy lắng nghe nhu cầu của mình và đáp lại bằng sự dịu dàng thay vì những chế độ quá khắt khe.",
+      "spirit": "Thiên nhiên là người thầy lúc này. Ngắm một bông hoa nở, ngồi dưới gốc cây hay nhìn mùa màng thay đổi có thể nhắc bạn rằng mọi thứ đều lớn lên theo nhịp riêng của nó."
+    },
+    "reversed": {
+      "intro": "Nữ Hoàng ngược cho thấy dòng nuôi dưỡng đang bị nghẽn. Có thể bạn đã cho đi quá nhiều mà quên đổ đầy lại, hoặc nguồn sáng tạo đang tạm khô cạn.",
+      "overview": "Bạn có thể thấy kiệt sức vì chăm lo cho người khác, hoặc phụ thuộc quá nhiều vào sự chăm sóc từ bên ngoài. Hãy dành lại một khoảng thời gian chỉ để nuôi dưỡng chính mình.",
+      "work": "Sự sáng tạo có thể bị tắc, hoặc bạn đang gánh phần việc của người khác. Hãy học cách từ chối nhẹ nhàng, và cho ý tưởng nghỉ ngơi một thời gian thay vì cố ép nó ra.",
+      "love": "Có thể có sự mất cân bằng: một người chăm sóc quá nhiều, người kia quá phụ thuộc. Hãy nói về những gì mỗi người cần, và để cả hai đều có chỗ được nuôi dưỡng trong mối quan hệ.",
+      "money": "Có thể bạn đang chi tiêu để bù đắp cảm xúc, hoặc lo lắng về sự thiếu hụt dù không thật sự thiếu. Hãy xem lại chi tiêu tháng qua và tìm ra những khoản chi theo cảm xúc.",
+      "health": "Bạn có thể đang bỏ bê bản thân trong khi lo cho mọi người. Hãy bắt đầu bằng một bữa ăn tử tế và một giấc ngủ đủ. Nếu mệt mỏi kéo dài, hãy đi khám để được kiểm tra kỹ.",
+      "spirit": "Bạn không thể rót nước từ một chiếc bình rỗng. Hãy tìm lại một hoạt động khiến mình thấy được sống, dù nhỏ như ngồi ngắm trời chiều hay chăm một chậu cây."
+    }
+  },
+  {
+    "id": "m04",
+    "keywords": ["Cấu trúc", "Quyền chủ động", "Kỷ luật", "Sự bảo vệ vững vàng"],
+    "inAction": [
+      { "theme": "Dựng khung cho cuộc sống", "points": ["Lập thời gian biểu cho tuần tới", "Sắp xếp lại giấy tờ và tài liệu quan trọng", "Đặt ra quy tắc rõ ràng cho một dự án", "Chia mục tiêu lớn thành các mốc có hạn chót"] },
+      { "theme": "Nắm quyền quyết định của mình", "points": ["Nhận trách nhiệm thay vì đổ lỗi hoàn cảnh", "Đưa ra quyết định và đứng sau nó", "Nói rõ điều mình muốn trong một cuộc thương lượng", "Dẫn dắt khi nhóm cần người định hướng"] },
+      { "theme": "Giữ kỷ luật với chính mình", "points": ["Làm việc quan trọng nhất vào đầu ngày", "Giữ một thói quen dù không có hứng", "Theo dõi tiến độ bằng con số cụ thể", "Hoàn thành điều đã hứa đúng hạn"] },
+      { "theme": "Bảo vệ điều mình trân trọng", "points": ["Đặt ranh giới rõ ràng với những đòi hỏi quá mức", "Lo cho sự an toàn của gia đình", "Đứng ra bênh vực người yếu thế hơn", "Giữ vững lập trường trước áp lực"] }
+    ],
+    "description": "Một vị vua râu dài ngồi trên ngai đá vuông vức, bốn góc ngai khắc đầu cừu đực. Ông mặc áo choàng đỏ khoác ngoài bộ giáp, tay phải cầm vương trượng hình chữ Ankh, tay trái cầm quả cầu vàng. Phía sau là dãy núi đỏ trơ trọi, dưới chân có một dòng sông nhỏ chảy qua.\n\nHoàng Đế là nền móng và trật tự, là người dám nhận trách nhiệm cho vùng đất của mình. Lá bài mời bạn đặt ra cấu trúc, giữ kỷ luật và dùng quyền chủ động để bảo vệ những gì quan trọng, mà không để sự cứng rắn thành lạnh lùng.",
+    "pairs": {
+      "reinforce": [{ "id": "p14", "why": "thành quả từ sự vững vàng và kỷ luật" }, { "id": "s14", "why": "lãnh đạo bằng lý trí và quy tắc" }],
+      "oppose": [{ "id": "m00", "why": "tự do không ràng buộc đối lại trật tự" }, { "id": "w05", "why": "hỗn loạn và va chạm không có người dẫn" }]
+    },
+    "upright": {
+      "intro": "Hoàng Đế xuôi nói về sức mạnh của cấu trúc và trách nhiệm. Đây là lúc bạn đứng vững, đưa ra quyết định và xây một nền móng đủ chắc để những điều khác có thể dựa vào.",
+      "overview": "Cuộc sống đang cần trật tự hơn cảm hứng. Một kế hoạch rõ ràng, một thời gian biểu đều đặn hay một ranh giới được nói ra có thể giúp bạn cảm thấy an toàn và kiểm soát tốt hơn.",
+      "work": "Bạn có thể được giao vai trò dẫn dắt hoặc cần tự đứng ra tổ chức công việc. Hãy đặt quy trình rõ ràng, phân công cụ thể và giữ lời. Sự đáng tin cậy là điều khiến người khác đi theo bạn.",
+      "love": "Tình cảm cần sự ổn định và cam kết. Bạn có thể là chỗ dựa vững vàng cho người kia, nhưng hãy nhớ rằng bảo vệ khác với kiểm soát. Hãy để sự quan tâm đi cùng sự tôn trọng.",
+      "money": "Đây là lúc lập ngân sách, ghi chép thu chi và xây một kế hoạch tài chính dài hạn. Kỷ luật nhỏ hằng tháng sẽ tạo ra sự an tâm mà những quyết định lớn ngẫu hứng không thể có.",
+      "health": "Cơ thể đáp lại tốt với sự đều đặn: ngủ dậy cùng giờ, ăn đúng bữa, vận động theo lịch. Hãy coi sức khỏe là một công trình cần xây đều, không phải một cuộc chạy nước rút.",
+      "spirit": "Kỷ luật cũng có thể là một hình thức yêu thương bản thân. Khi bạn giữ lời với chính mình, bạn đang xây một nơi trú ẩn bên trong vững chãi hơn mọi bức tường."
+    },
+    "reversed": {
+      "intro": "Hoàng Đế ngược cho thấy cấu trúc đang bị lệch: hoặc quá cứng nhắc đến ngột ngạt, hoặc quá lỏng lẻo đến mức không còn ai giữ nhịp. Cả hai đều khiến bạn khó đứng vững.",
+      "overview": "Bạn có thể đang cố kiểm soát mọi thứ vì lo lắng, hoặc ngược lại, thiếu nền nếp khiến mọi việc trôi tuột. Hãy chọn một lĩnh vực để nới lỏng và một lĩnh vực để siết lại cho cân bằng.",
+      "work": "Có thể bạn đang làm việc dưới một người quản lý độc đoán, hoặc chính bạn đang quản lý quá sát. Hãy tìm cách trao đổi thẳng thắn, và nhớ rằng tin tưởng người khác cũng là một kỹ năng lãnh đạo.",
+      "love": "Một bên có thể đang áp đặt quá nhiều, hoặc mối quan hệ thiếu sự cam kết rõ ràng. Hãy hỏi: chúng ta có đang tôn trọng tự do của nhau không? Rồi cùng nhau đặt lại những thỏa thuận công bằng.",
+      "money": "Chi tiêu có thể thiếu kế hoạch, hoặc bạn đang kiểm soát tiền bạc quá chặt đến mức căng thẳng. Hãy lập một ngân sách đơn giản có cả khoản dành cho niềm vui, rồi giữ nó trong một tháng.",
+      "health": "Căng thẳng do ôm đồm trách nhiệm có thể biểu hiện qua đau cơ, đau đầu hay khó ngủ. Hãy học cách giao bớt việc, nghỉ ngơi đúng lúc, và đi khám nếu các triệu chứng kéo dài.",
+      "spirit": "Đôi khi sức mạnh thật nằm ở chỗ dám buông bớt quyền kiểm soát. Hãy thử để một việc nhỏ diễn ra theo cách người khác chọn, và quan sát cảm giác của mình."
+    }
+  },
+  {
+    "id": "m05",
+    "keywords": ["Truyền thống", "Người thầy", "Giá trị chung", "Học hỏi bài bản"],
+    "inAction": [
+      { "theme": "Tìm hiểu cội nguồn của mình", "points": ["Hỏi ông bà, cha mẹ về chuyện ngày xưa", "Tham gia một lễ hội hay nghi thức truyền thống", "Tìm hiểu ý nghĩa đằng sau một phong tục quen thuộc", "Giữ gìn một món ăn hay nếp nhà của gia đình"] },
+      { "theme": "Tìm và trân trọng người thầy", "points": ["Xin lời khuyên từ một người đi trước", "Tham gia một lớp học có người hướng dẫn", "Cảm ơn người đã dạy mình điều quan trọng", "Chia sẻ kinh nghiệm cho người mới vào nghề"] },
+      { "theme": "Sống theo giá trị được chia sẻ", "points": ["Tham gia một cộng đồng có cùng niềm tin", "Tôn trọng quy tắc chung của tập thể", "Cùng người khác làm một việc có ý nghĩa", "Xem lại những giá trị mình muốn truyền lại"] },
+      { "theme": "Học bài bản từ nền tảng", "points": ["Học lại kiến thức cơ bản trước khi làm nâng cao", "Lấy một chứng chỉ hoặc bằng cấp cần thiết", "Theo một quy trình đã được kiểm chứng", "Đọc tài liệu gốc thay vì chỉ đọc tóm tắt"] }
+    ],
+    "description": "Một vị giáo chủ ngồi uy nghiêm giữa hai cột đá, đầu đội mũ miện ba tầng, tay trái cầm cây thánh giá ba thanh, tay phải giơ lên ban phước. Dưới chân ông là hai chiếc chìa khóa đặt chéo. Hai tu sĩ quỳ phía trước, một người khoác áo thêu hoa hồng, một người khoác áo thêu hoa huệ.\n\nGiáo Hoàng là cây cầu nối giữa bạn và kho tri thức chung của nhân loại. Lá bài mời bạn học từ những người đi trước, trân trọng những giá trị đã được thử thách qua thời gian, và tìm cho mình một cộng đồng để cùng lớn lên.",
+    "pairs": {
+      "reinforce": [{ "id": "p03", "why": "học nghề và làm việc theo chuẩn mực" }, { "id": "w04", "why": "nghi lễ chung và mái nhà cộng đồng" }],
+      "oppose": [{ "id": "m00", "why": "tự do phá lối đối lại khuôn phép" }, { "id": "s07", "why": "đi đường riêng lẩn tránh quy tắc chung" }]
+    },
+    "upright": {
+      "intro": "Giáo Hoàng xuôi nói về giá trị của truyền thống, của việc học có người dẫn dắt và của cộng đồng. Bạn không cần tự mình khám phá mọi thứ từ đầu.",
+      "overview": "Đây là lúc tốt để học hỏi bài bản, tìm một người thầy hoặc tham gia vào một tổ chức. Những con đường đã có người đi trước có thể giúp bạn tiết kiệm thời gian và tránh được nhiều vấp ngã.",
+      "work": "Công việc thuận lợi khi bạn theo quy trình và tôn trọng văn hóa tổ chức. Một người cố vấn có thể giúp bạn tiến xa. Đây cũng là thời điểm tốt để học thêm chuyên môn hoặc lấy chứng chỉ.",
+      "love": "Tình cảm có thể hướng tới sự cam kết chính thức như ra mắt gia đình hay bàn chuyện cưới hỏi. Sự hòa hợp về giá trị sống và niềm tin là nền tảng quan trọng cho mối quan hệ lúc này.",
+      "money": "Hãy chọn những cách quản lý tiền truyền thống và đã được kiểm chứng: tiết kiệm đều, tránh nợ không cần thiết. Nếu cần lời khuyên, hãy tìm người có chuyên môn và uy tín rõ ràng.",
+      "health": "Những thói quen cũ mà tốt như ăn cơm nhà, đi ngủ sớm, tập thể dục nhẹ buổi sáng có giá trị hơn bạn nghĩ. Hãy hỏi người có chuyên môn thay vì tự đoán khi có điều cần lưu ý.",
+      "spirit": "Bạn có thể tìm thấy sự bình an trong những nghi thức chung: một buổi lễ, một lớp thiền, một bữa cơm gia đình. Thuộc về một điều lớn hơn bản thân giúp ta thấy vững chãi hơn."
+    },
+    "reversed": {
+      "intro": "Giáo Hoàng ngược cho thấy những khuôn mẫu cũ đang không còn vừa với bạn. Có thể bạn đang muốn tìm con đường riêng, hoặc cảm thấy bị gò bó bởi những quy tắc cứng nhắc.",
+      "overview": "Đây là lúc đặt câu hỏi về những điều được coi là đương nhiên. Không phải truyền thống nào cũng sai, nhưng cũng không phải điều gì cũng phù hợp. Hãy giữ lại phần có ý nghĩa và mạnh dạn bỏ phần không còn đúng.",
+      "work": "Bạn có thể thấy ngột ngạt với quy trình cứng nhắc hoặc văn hóa công ty bảo thủ. Hãy thử đề xuất một cách làm mới có lý lẽ rõ ràng, thay vì âm thầm chống đối hay bỏ cuộc.",
+      "love": "Có thể có áp lực từ gia đình hay xã hội về cách một mối quan hệ nên diễn ra. Hãy cùng người kia nói rõ hai bạn thật sự muốn gì, và xây những quy tắc riêng phù hợp với cả hai.",
+      "money": "Lời khuyên tài chính truyền thống có thể không hợp với hoàn cảnh của bạn. Hãy tự tìm hiểu, đặt câu hỏi và cẩn thận với những người dựa vào danh tiếng để thuyết phục mà thiếu bằng chứng.",
+      "health": "Những quy tắc sức khỏe phổ biến không phải lúc nào cũng hợp với cơ thể bạn. Hãy quan sát xem điều gì thật sự giúp mình khỏe hơn, và trao đổi với bác sĩ khi cần điều chỉnh.",
+      "spirit": "Bạn có thể đang rời khỏi một niềm tin cũ để tìm một hiểu biết của riêng mình. Đó là hành trình chính đáng; hãy đi với sự tò mò, không phải với sự giận dữ."
+    }
+  },
+  {
+    "id": "m06",
+    "keywords": ["Kết nối sâu", "Lựa chọn từ trái tim", "Hoà hợp giá trị", "Sự thật lòng"],
+    "inAction": [
+      { "theme": "Mở lòng để kết nối thật", "points": ["Kể cho người thân nghe một điều mình chưa từng nói", "Lắng nghe trọn vẹn mà không chuẩn bị câu đáp", "Dành thời gian riêng cho người quan trọng", "Cho phép mình được nhìn thấy cả phần chưa hoàn hảo"] },
+      { "theme": "Chọn theo điều trái tim biết", "points": ["Viết ra hai lựa chọn và cảm giác của mình với từng cái", "Hỏi: lựa chọn nào khiến mình nhẹ lòng hơn?", "Không chọn chỉ để làm vừa lòng người khác", "Nhận trách nhiệm trọn vẹn cho điều mình đã chọn"] },
+      { "theme": "Tìm sự đồng điệu về giá trị", "points": ["Nói chuyện với người kia về điều cả hai coi trọng", "Chọn công việc phù hợp với điều mình tin", "Nhìn xem các mối quan hệ có nuôi dưỡng mình không", "Giữ lời hứa như một cách sống thật với giá trị"] },
+      { "theme": "Sống thật với chính mình", "points": ["Thừa nhận điều mình muốn, kể cả khi nó khó nói", "Không đeo mặt nạ để được yêu quý", "Để lời nói và hành động khớp với nhau", "Đối diện cảm xúc thay vì né tránh"] }
+    ],
+    "description": "Một người nam và một người nữ đứng trần trụi trong khu vườn, hai bên một ngọn núi cao. Phía sau người nữ là cây trái có con rắn quấn quanh, phía sau người nam là cây có những ngọn lửa. Trên cao, một thiên thần dang rộng đôi cánh dưới mặt trời rực sáng, giơ tay ban phước cho cả hai.\n\nĐôi Tình Nhân không chỉ nói về tình yêu đôi lứa mà còn về những lựa chọn khiến bạn trở thành chính mình. Lá bài mời bạn chọn bằng cả trái tim lẫn sự tỉnh thức, và xây những kết nối dựa trên sự thật lòng.",
+    "pairs": {
+      "reinforce": [{ "id": "c02", "why": "đồng điệu và gắn kết có qua có lại" }, { "id": "c10", "why": "hạnh phúc trọn vẹn khi giá trị hòa hợp" }],
+      "oppose": [{ "id": "s02", "why": "né tránh lựa chọn thay vì quyết định" }, { "id": "m15", "why": "ràng buộc vì cám dỗ thay vì tự nguyện" }]
+    },
+    "upright": {
+      "intro": "Đôi Tình Nhân xuôi nói về sự kết nối sâu sắc và những lựa chọn xuất phát từ trái tim. Đây là lúc bạn hiểu rõ mình coi trọng điều gì và dám sống theo điều đó.",
+      "overview": "Bạn có thể đứng trước một lựa chọn quan trọng về tình cảm, công việc hay hướng đi. Câu trả lời đúng thường là câu trả lời khớp với giá trị sâu nhất của bạn, không phải điều dễ dàng nhất.",
+      "work": "Sự hợp tác thuận lợi khi các bên cùng chung giá trị và mục tiêu. Nếu đang phải chọn giữa hai hướng đi, hãy chọn hướng khiến bạn thấy mình đang sống đúng với con người mình.",
+      "love": "Tình cảm có chiều sâu và sự đồng điệu. Với người đang yêu, đây là lúc gắn kết hơn qua những cuộc trò chuyện thật lòng. Với người độc thân, bạn dễ gặp ai đó mà mình thấy được hiểu.",
+      "money": "Chuyện tiền bạc chung cần được bàn bạc cởi mở. Hãy chọn những khoản chi phản ánh giá trị của bạn, và khi hợp tác làm ăn, chọn người có cùng nguyên tắc chứ không chỉ cùng lợi ích.",
+      "health": "Sức khỏe tinh thần được nâng đỡ bởi những mối quan hệ ấm áp. Hãy dành thời gian cho người khiến bạn thấy thoải mái, và lắng nghe cơ thể khi nó cần nghỉ ngơi hay gần gũi.",
+      "spirit": "Mối quan hệ quan trọng nhất có lẽ là mối quan hệ với chính mình. Khi bạn chấp nhận cả phần sáng và phần tối trong mình, bạn cũng biết cách yêu người khác trọn vẹn hơn."
+    },
+    "reversed": {
+      "intro": "Đôi Tình Nhân ngược cho thấy có sự lệch pha: giữa bạn và người khác, hoặc giữa điều bạn muốn và điều bạn nghĩ mình nên làm. Kết nối vẫn có thể, nhưng cần sự thật lòng hơn.",
+      "overview": "Bạn có thể đang chọn nửa vời, hoặc để người khác quyết định thay mình. Hãy ngồi lại với câu hỏi: mình thật sự muốn gì? Viết ra điều đó, dù nó chưa hoàn hảo hay chưa ai đồng tình.",
+      "work": "Có thể có xung đột giá trị với đồng nghiệp hay tổ chức. Bạn có thể đang làm điều mình không tin chỉ vì nó an toàn. Hãy tìm một bước nhỏ để đưa công việc gần hơn với điều mình coi trọng.",
+      "love": "Mối quan hệ có thể đang thiếu sự đồng điệu, hoặc có những điều không được nói ra. Một bên có thể đang do dự. Hãy mở lời một cách nhẹ nhàng về điều mỗi người thật sự mong muốn.",
+      "money": "Có thể có bất đồng về chuyện tiền bạc với người thân hay đối tác. Hãy ngồi lại, nói rõ ưu tiên của mỗi bên, và tránh những quyết định tài chính chung khi chưa thật sự thống nhất.",
+      "health": "Căng thẳng trong các mối quan hệ có thể ảnh hưởng tới giấc ngủ và sự thèm ăn. Hãy để ý điều đó, tìm người để tâm sự, và đi khám nếu tình trạng kéo dài khiến bạn mệt mỏi.",
+      "spirit": "Khi muốn và nên kéo về hai phía, ta dễ thấy mình bị chia đôi. Hãy thử viết một lá thư cho chính mình, nói thật điều mình muốn, rồi đọc lại sau vài ngày."
+    }
+  },
+  {
+    "id": "m07",
+    "keywords": ["Quyết tâm", "Làm chủ hướng đi", "Kỷ luật", "Vượt qua trở ngại"],
+    "inAction": [
+      { "theme": "Giữ vững quyết tâm", "points": ["Viết mục tiêu ra giấy và dán ở nơi dễ thấy", "Tiếp tục khi gặp khó thay vì bỏ cuộc", "Nhắc mình vì sao đã bắt đầu", "Chọn một việc và làm cho tới cùng"] },
+      { "theme": "Cầm lái cuộc đời mình", "points": ["Tự quyết định thay vì để hoàn cảnh đẩy đi", "Đặt hướng rõ ràng cho sáu tháng tới", "Từ chối những việc kéo mình lệch hướng", "Chủ động đề xuất thay vì chờ được giao"] },
+      { "theme": "Điều khiển các lực trái chiều", "points": ["Cân bằng giữa lý trí và cảm xúc khi quyết định", "Giữ bình tĩnh khi bị nhiều phía kéo", "Sắp xếp ưu tiên khi có quá nhiều việc", "Biến căng thẳng thành động lực có hướng"] },
+      { "theme": "Vượt qua chướng ngại trên đường", "points": ["Nhìn trở ngại như một phần của hành trình", "Tìm cách đi vòng khi đường thẳng bị chắn", "Ăn mừng mỗi chặng nhỏ đã vượt qua", "Học từ lần thất bại để đi tiếp"] }
+    ],
+    "description": "Một chiến binh đứng thẳng trên cỗ xe đá, mặc giáp, đầu đội vương miện sao, tay cầm cây gậy quyền. Phía trên là tán màn xanh thêu đầy sao. Kéo xe là hai con nhân sư, một đen một trắng, ngồi quay về hai hướng khác nhau. Chàng không cầm dây cương. Phía sau là thành phố và dòng sông.\n\nCỗ Xe là chiến thắng có được nhờ ý chí, không nhờ sức kéo. Lá bài mời bạn xác định rõ mình muốn đi đâu, rồi dùng kỷ luật để giữ cho những lực trái chiều trong mình cùng hướng về một phía.",
+    "pairs": {
+      "reinforce": [{ "id": "w06", "why": "chiến thắng được công nhận sau nỗ lực" }, { "id": "m01", "why": "ý chí tập trung biến thành hành động" }],
+      "oppose": [{ "id": "m12", "why": "dừng lại buông xuôi đối lại tiến lên" }, { "id": "s08", "why": "tự trói mình thay vì làm chủ" }]
+    },
+    "upright": {
+      "intro": "Cỗ Xe xuôi nói về quyết tâm và khả năng làm chủ hướng đi của mình. Bạn có thể vượt qua những trở ngại trước mặt nếu giữ vững tay lái và không để bị phân tán.",
+      "overview": "Đây là lúc tiến lên với mục tiêu rõ ràng. Những mâu thuẫn bên trong có thể vẫn còn, nhưng bạn có đủ sức để điều khiển chúng. Chiến thắng đến từ sự kiên trì, không phải từ may mắn.",
+      "work": "Công việc tiến triển tốt nếu bạn chủ động và kiên định. Đây là thời điểm thuận lợi để theo đuổi một mục tiêu nghề nghiệp, giành một dự án hay vượt qua một kỳ đánh giá quan trọng.",
+      "love": "Tình cảm cần sự chủ động và cam kết rõ ràng. Nếu có khó khăn, hai người có thể cùng vượt qua khi cùng hướng về một mục tiêu. Với người độc thân, đây là lúc can đảm bước tới.",
+      "money": "Kỷ luật tài chính đang mang lại kết quả. Hãy đặt mục tiêu tiết kiệm cụ thể và kiên trì theo đuổi. Tránh để cảm xúc nhất thời hay áp lực từ người khác làm bạn lệch khỏi kế hoạch.",
+      "health": "Bạn có ý chí để theo đuổi một mục tiêu sức khỏe. Hãy kết hợp quyết tâm với sự lắng nghe cơ thể, tập đều nhưng biết nghỉ, để không biến nỗ lực thành sự ép buộc bản thân.",
+      "spirit": "Sự làm chủ thật sự bắt đầu từ bên trong. Khi bạn hiểu và chấp nhận những mặt đối lập trong mình, bạn sẽ dẫn chúng đi cùng một hướng thay vì để chúng giằng co mãi."
+    },
+    "reversed": {
+      "intro": "Cỗ Xe ngược cho thấy năng lượng tiến lên đang bị lạc hướng. Có thể bạn đang cố ép mọi thứ theo ý mình, hoặc bị nhiều lực kéo về các phía khác nhau mà chưa biết chọn đâu.",
+      "overview": "Bạn có thể thấy mình chạy nhiều mà không đi tới đâu, hoặc mất động lực giữa chừng. Hãy dừng xe lại một lúc, nhìn bản đồ, và xác định lại điều bạn thật sự muốn hướng tới.",
+      "work": "Có thể bạn đang ôm quá nhiều mục tiêu cùng lúc, hoặc ép một dự án đi theo cách không phù hợp. Hãy chọn một ưu tiên duy nhất cho tuần này, và chấp nhận rằng đôi khi đi chậm mới là đi đúng.",
+      "love": "Mối quan hệ có thể có sự giằng co: mỗi người muốn kéo về một hướng. Hãy ngừng cố thắng trong các cuộc tranh luận, và thay vào đó hỏi người kia xem cả hai muốn cùng đi về đâu.",
+      "money": "Chi tiêu có thể mất kiểm soát, hoặc bạn đang ép mình đạt mục tiêu tài chính quá nhanh. Hãy xem lại kế hoạch, điều chỉnh cho thực tế hơn, và tránh những quyết định vội vàng vì nôn nóng.",
+      "health": "Cố quá có thể dẫn tới chấn thương hay kiệt sức. Hãy giảm cường độ, nghỉ ngơi đủ và lắng nghe tín hiệu đau mỏi. Nếu có cơn đau kéo dài, đừng ngại đi khám để kiểm tra.",
+      "spirit": "Khi các phần trong mình kéo ngược nhau, ta dễ thấy kiệt sức mà không rõ vì sao. Hãy ngồi lại, gọi tên từng mong muốn đang giằng co, và chọn một điều để đi trước."
+    }
+  },
+  {
+    "id": "m08",
+    "keywords": ["Can đảm dịu dàng", "Kiên nhẫn", "Lòng trắc ẩn", "Thuần phục bản năng"],
+    "inAction": [
+      { "theme": "Can đảm theo cách mềm mại", "points": ["Nói thật điều khó nói bằng giọng bình tĩnh", "Đứng vững mà không cần lớn tiếng", "Đối diện nỗi sợ từng chút một", "Giữ sự tử tế ngay cả khi bị khiêu khích"] },
+      { "theme": "Kiên nhẫn với tiến trình", "points": ["Cho mình thời gian để học một kỹ năng mới", "Chờ cơn giận lắng xuống rồi mới trả lời", "Tiếp tục đều đặn dù chưa thấy kết quả", "Không ép người khác thay đổi theo nhịp của mình"] },
+      { "theme": "Đối xử với mình bằng lòng trắc ẩn", "points": ["Nói với bản thân như nói với một người bạn", "Tha thứ cho lỗi lầm cũ của chính mình", "Nhìn người khó chịu với một chút thấu hiểu", "Chăm sóc nỗi đau thay vì chối bỏ nó"] },
+      { "theme": "Thuần phục cảm xúc mạnh mẽ", "points": ["Gọi tên cảm xúc khi nó vừa trỗi dậy", "Thở chậm năm nhịp trước khi phản ứng", "Chuyển năng lượng bực bội vào vận động", "Lắng nghe điều mà cơn giận đang muốn nói"] }
+    ],
+    "description": "Một người phụ nữ mặc váy trắng, đầu cài vòng hoa, nhẹ nhàng đặt tay lên miệng một con sư tử. Con thú cúi đầu thuần phục, không có dấu hiệu bị ép buộc. Trên đầu nàng là biểu tượng vô cực, eo nàng thắt một vòng hoa. Phía sau là đồng cỏ xanh và ngọn núi xa dưới bầu trời vàng.\n\nSức Mạnh không phải là sức của cơ bắp mà là sức của lòng kiên nhẫn và sự dịu dàng. Lá bài mời bạn đối diện với bản năng và cảm xúc mạnh mẽ của mình không bằng cách đè nén, mà bằng sự thấu hiểu và kiên định.",
+    "pairs": {
+      "reinforce": [{ "id": "m14", "why": "kiên nhẫn và cân bằng từ bên trong" }, { "id": "w09", "why": "bền bỉ giữ vững qua thử thách" }],
+      "oppose": [{ "id": "w05", "why": "va chạm nóng nảy đối lại sự điềm tĩnh" }, { "id": "s05", "why": "thắng bằng mọi giá thay vì bằng lòng tốt" }]
+    },
+    "upright": {
+      "intro": "Sức Mạnh xuôi nói về lòng can đảm dịu dàng. Bạn có thể vượt qua thử thách không phải bằng sự cứng rắn, mà bằng sự kiên nhẫn, lòng trắc ẩn và niềm tin vào chính mình.",
+      "overview": "Bạn đang có sức mạnh nội tâm để đối diện với điều khó khăn. Những cảm xúc mạnh như sợ hãi hay giận dữ có thể được thuần hóa nếu bạn tiếp cận chúng bằng sự bình tĩnh thay vì chống lại.",
+      "work": "Trong công việc, sự điềm tĩnh và kiên trì của bạn được đánh giá cao. Một tình huống căng thẳng hay một đồng nghiệp khó tính có thể được xoa dịu bằng thái độ mềm mỏng nhưng rõ ràng.",
+      "love": "Tình cảm được nuôi dưỡng bằng sự kiên nhẫn và thấu hiểu. Nếu có mâu thuẫn, hãy giữ giọng nói nhẹ nhàng và lắng nghe trước khi phản ứng. Sự dịu dàng có thể chữa lành nhiều hơn bạn nghĩ.",
+      "money": "Sự kiên nhẫn là tài sản lúc này. Tránh những quyết định bốc đồng vì sợ bỏ lỡ hay vì lo lắng. Từng bước đều đặn trong việc tiết kiệm và chi tiêu hợp lý sẽ mang lại sự vững vàng.",
+      "health": "Cơ thể đáp lại tốt khi được đối xử nhẹ nhàng. Hãy chọn những bài tập vừa sức như yoga, đi bộ hay bơi, và kiên nhẫn với tiến trình thay vì ép mình đạt kết quả nhanh.",
+      "spirit": "Sức mạnh thật là khi bạn có thể ôm lấy cả phần hoang dã trong mình mà không sợ hãi. Hãy đối xử với những cảm xúc khó khăn như với một người bạn cần được lắng nghe."
+    },
+    "reversed": {
+      "intro": "Sức Mạnh ngược cho thấy sức lực bên trong đang cạn dần. Có thể bạn đang nghi ngờ bản thân, hoặc những cảm xúc mạnh đang lấn át sự bình tĩnh thường ngày của bạn.",
+      "overview": "Bạn có thể thấy dễ nổi nóng hơn hoặc thiếu tự tin hơn thường lệ. Đó không phải là yếu đuối, mà là dấu hiệu cần nghỉ ngơi và đổ đầy lại. Hãy bắt đầu bằng việc nhận ra mình đang mệt.",
+      "work": "Áp lực có thể khiến bạn phản ứng gay gắt hoặc muốn bỏ cuộc. Trước khi trả lời một email căng thẳng, hãy đợi một lúc. Hãy tìm một người tin cậy để chia sẻ thay vì ôm hết một mình.",
+      "love": "Có thể có những phản ứng nóng nảy hoặc sự thiếu tự tin làm ảnh hưởng tới mối quan hệ. Hãy nhận ra khi mình đang phản ứng từ nỗi sợ, và cho mình thời gian bình tĩnh trước khi nói chuyện.",
+      "money": "Lo lắng về tiền có thể dẫn tới những quyết định vội vàng. Hãy hít thở, nhìn lại tình hình thực tế bằng con số, và tránh hành động khi cảm xúc đang dâng cao.",
+      "health": "Sức lực cạn có thể biểu hiện qua mệt mỏi kéo dài hay dễ cáu gắt. Hãy ưu tiên giấc ngủ, ăn uống đều đặn và giảm bớt việc. Nếu mệt mỏi không giảm, hãy đi khám để kiểm tra.",
+      "spirit": "Tự nghi ngờ là một giọng nói lớn nhưng không phải lúc nào cũng đúng. Hãy viết ra ba lần bạn đã vượt qua khó khăn trước đây, để nhắc mình rằng sức mạnh ấy vẫn còn."
+    }
+  },
+  {
+    "id": "m09",
+    "keywords": ["Lùi lại soi rọi", "Cô tịch có chủ đích", "Ngọn đèn bên trong", "Sự khôn ngoan"],
+    "inAction": [
+      { "theme": "Lùi lại để nhìn rõ hơn", "points": ["Tạm rời mạng xã hội trong vài ngày", "Nhìn lại một năm qua với một cuốn sổ", "Đặt câu hỏi về điều mình thật sự cần", "Hoãn một quyết định lớn để có thời gian suy nghĩ"] },
+      { "theme": "Chọn ở một mình có mục đích", "points": ["Dành một buổi chiều đi dạo một mình", "Đi một chuyến ngắn chỉ có mình và thiên nhiên", "Ăn một bữa một mình mà không cầm điện thoại", "Từ chối một cuộc hẹn để có thời gian nghỉ"] },
+      { "theme": "Thắp ngọn đèn bên trong", "points": ["Viết ra những điều mình đã học được từ trải nghiệm", "Tin vào hiểu biết mình đã tích lũy", "Thiền hoặc cầu nguyện trong yên lặng", "Tìm câu trả lời bên trong trước khi hỏi người khác"] },
+      { "theme": "Chia sẻ sự khôn ngoan đúng lúc", "points": ["Lắng nghe người khác mà không vội khuyên", "Chia sẻ kinh nghiệm khi có người tìm đến", "Làm người dẫn đường cho người mới", "Nói ít mà đủ, khi điều đó thật sự hữu ích"] }
+    ],
+    "description": "Một ông lão râu tóc bạc đứng một mình trên đỉnh núi phủ tuyết, khoác áo choàng xám trùm đầu. Tay phải ông giơ cao chiếc đèn lồng, bên trong là một ngôi sao sáu cánh tỏa sáng. Tay trái ông chống cây gậy dài. Ông nhìn xuống, như đang soi đường cho chính mình và cho ai đó phía dưới.\n\nẨn Sĩ là lúc bạn cần lùi lại khỏi ồn ào để nghe rõ tiếng nói bên trong. Lá bài mời bạn dành thời gian ở một mình có chủ đích, thắp ngọn đèn của sự hiểu biết và để nó dẫn đường cho bước tiếp theo.",
+    "pairs": {
+      "reinforce": [{ "id": "s04", "why": "nghỉ ngơi và lùi lại để hồi phục" }, { "id": "m02", "why": "tri thức tìm thấy trong tĩnh lặng" }],
+      "oppose": [{ "id": "c03", "why": "vui vẻ cộng đồng đối lại cô tịch" }, { "id": "w04", "why": "tụ họp ăn mừng thay vì lui về một mình" }]
+    },
+    "upright": {
+      "intro": "Ẩn Sĩ xuôi mời bạn tạm lùi lại khỏi những ồn ào bên ngoài. Đây là lúc soi rọi bên trong, tìm lại điều thật sự quan trọng và lắng nghe sự khôn ngoan của chính mình.",
+      "overview": "Bạn có thể cảm thấy muốn ở một mình nhiều hơn. Đó không phải là xa lánh, mà là nhu cầu chính đáng để suy ngẫm. Những câu trả lời bạn tìm sẽ rõ hơn khi bạn có không gian yên tĩnh.",
+      "work": "Đây là lúc tốt để làm việc độc lập, nghiên cứu sâu hoặc xem lại hướng đi nghề nghiệp. Thay vì chạy theo nhịp của mọi người, hãy dành thời gian để hỏi mình thật sự muốn đi về đâu.",
+      "love": "Bạn có thể cần khoảng riêng để hiểu mình muốn gì trong tình cảm. Với người đang yêu, hãy nói rõ nhu cầu này để người kia không hiểu lầm. Với người độc thân, đây là lúc hiểu mình trước khi tìm ai.",
+      "money": "Hãy dành thời gian xem lại chi tiêu và mục tiêu tài chính một cách bình tĩnh. Tránh chạy theo trào lưu hay áp lực từ người khác. Quyết định của bạn nên xuất phát từ sự cân nhắc kỹ lưỡng.",
+      "health": "Cơ thể và tâm trí đang cần nghỉ ngơi khỏi kích thích liên tục. Hãy ngủ sớm hơn, bớt màn hình và dành thời gian cho những hoạt động yên tĩnh như đi dạo hay đọc sách.",
+      "spirit": "Đây là thời điểm quý cho thiền, viết nhật ký hoặc tìm hiểu những câu hỏi lớn của đời sống. Ngọn đèn bạn cần không ở đâu xa, nó đang ở trong chính bạn."
+    },
+    "reversed": {
+      "intro": "Ẩn Sĩ ngược cho thấy sự cô tịch đang trở thành cô lập. Có thể bạn đang trốn tránh thế giới, hoặc ngược lại, sợ ở một mình đến mức không bao giờ dừng lại để nghe mình.",
+      "overview": "Bạn có thể đang lạc trong suy nghĩ của chính mình, vòng đi vòng lại mà không tìm ra lối. Hãy thử liên lạc với một người tin cậy, đôi khi một cuộc trò chuyện giúp ta thấy rõ điều mình nghĩ.",
+      "work": "Có thể bạn đang làm việc quá biệt lập, thiếu sự hợp tác hoặc phản hồi. Hãy chia sẻ ý tưởng với một đồng nghiệp, tham gia một cuộc họp nhóm và để người khác góp thêm góc nhìn.",
+      "love": "Bạn có thể đang thu mình lại khiến người kia cảm thấy bị đẩy ra xa. Hãy nói rõ nếu bạn cần thời gian riêng, và chủ động liên lạc lại khi đã sẵn sàng thay vì im lặng kéo dài.",
+      "money": "Có thể bạn đang tránh nhìn vào tình hình tài chính vì lo lắng. Hãy dành một buổi ngồi xuống với các con số, và nếu thấy rối, đừng ngại hỏi ý kiến một người có hiểu biết.",
+      "health": "Sự cô lập kéo dài có thể ảnh hưởng tới tâm trạng và giấc ngủ. Hãy ra ngoài, gặp gỡ người khác một chút. Nếu cảm giác buồn hay trống rỗng kéo dài, hãy tìm đến người có chuyên môn.",
+      "spirit": "Ngọn đèn bên trong cần được chia sẻ mới sáng hơn. Hãy tìm một người để kể về những gì bạn đã nghĩ trong thời gian qua, và để sự kết nối giúp bạn bước ra."
+    }
+  },
+  {
+    "id": "m10",
+    "keywords": ["Chu kỳ xoay chuyển", "Bước ngoặt", "Thời cơ đến", "Chấp nhận thay đổi"],
+    "inAction": [
+      { "theme": "Nhận ra nhịp lên xuống của đời", "points": ["Nhìn lại những giai đoạn thăng trầm đã qua", "Nhận ra một khuôn mẫu đang lặp lại", "Chấp nhận rằng lúc khó rồi cũng qua", "Trân trọng lúc thuận mà không bám chặt"] },
+      { "theme": "Đón lấy bước ngoặt", "points": ["Mở lòng với một thay đổi bất ngờ", "Xem lại kế hoạch khi hoàn cảnh đổi khác", "Nắm lấy một lời mời không ngờ tới", "Để một cánh cửa cũ khép lại"] },
+      { "theme": "Nắm bắt thời cơ", "points": ["Hành động khi thấy cơ hội vừa mở ra", "Chuẩn bị sẵn để khi thời cơ đến không bị bất ngờ", "Liên lạc lại với một người quen cũ", "Nói \"có\" khi mọi thứ dường như thuận chiều"] },
+      { "theme": "Buông bớt sự kiểm soát", "points": ["Chấp nhận có những điều nằm ngoài tầm tay", "Tập trung vào phần mình có thể làm", "Giữ bình thản trước kết quả chưa như ý", "Tin rằng mỗi vòng quay đều mang theo bài học"] }
+    ],
+    "description": "Một bánh xe lớn lơ lửng giữa trời mây, khắc các chữ cái và biểu tượng giả kim. Một con rắn trườn xuống bên trái bánh xe, một nhân vật đầu chó Anubis trồi lên bên phải, và một con nhân sư cầm kiếm ngồi trên đỉnh. Bốn góc là bốn sinh vật có cánh: thiên thần, đại bàng, sư tử và bò, đang đọc sách.\n\nBánh Xe Số Phận nhắc rằng mọi thứ đều xoay vòng: thuận rồi nghịch, lên rồi xuống. Lá bài mời bạn nhận ra mình đang ở đâu trong vòng quay ấy, nắm bắt thời cơ khi nó đến và giữ bình thản khi nó qua.",
+    "pairs": {
+      "reinforce": [{ "id": "w08", "why": "mọi thứ chuyển động nhanh và thuận chiều" }, { "id": "m13", "why": "một chương khép lại để chương mới mở" }],
+      "oppose": [{ "id": "p04", "why": "níu giữ thay vì để vòng quay tiếp diễn" }, { "id": "m12", "why": "đứng yên chờ đợi thay vì chuyển mình" }]
+    },
+    "upright": {
+      "intro": "Bánh Xe Số Phận xuôi báo hiệu một bước ngoặt. Vòng quay đang chuyển, và bạn có thể thấy những thay đổi bắt đầu xuất hiện, thường theo hướng mở ra cơ hội mới.",
+      "overview": "Hoàn cảnh đang thay đổi, đôi khi nhanh hơn bạn kịp chuẩn bị. Đây là thời điểm để linh hoạt và để ý những cánh cửa vừa mở. Những gì từng bế tắc có thể bắt đầu chuyển động trở lại.",
+      "work": "Có thể có một thay đổi trong công việc: một dự án mới, một cơ hội thăng tiến hay một hướng đi khác. Hãy sẵn sàng nắm lấy khi thời cơ đến, và đừng quá bám vào cách làm cũ.",
+      "love": "Tình cảm có thể bước sang một giai đoạn mới. Một cuộc gặp gỡ tình cờ, một sự thay đổi trong mối quan hệ hiện tại, hay một người cũ quay lại. Hãy đón nhận với lòng cởi mở và tỉnh táo.",
+      "money": "Tình hình tài chính có thể chuyển biến. Hãy tận dụng giai đoạn thuận lợi để tích lũy, nhưng cũng nhớ rằng vòng quay sẽ đổi chiều. Một khoản dự phòng sẽ giúp bạn vững vàng hơn.",
+      "health": "Cơ thể cũng có chu kỳ riêng của nó. Hãy để ý những thay đổi theo mùa, theo giai đoạn cuộc đời, và điều chỉnh nhịp sống cho phù hợp thay vì giữ nguyên một thói quen cứng nhắc.",
+      "spirit": "Mọi thứ đều có lúc đến và lúc đi. Khi hiểu điều này, bạn có thể tận hưởng trọn vẹn những ngày đẹp và đi qua những ngày khó mà không mất đi sự bình an bên trong."
+    },
+    "reversed": {
+      "intro": "Bánh Xe Số Phận ngược cho thấy vòng quay đang chậm lại hoặc đi theo hướng chưa như ý. Có thể bạn đang cưỡng lại một thay đổi cần thiết, hoặc lặp lại một vòng cũ.",
+      "overview": "Bạn có thể thấy mọi thứ dường như không thuận, hoặc cùng một vấn đề cứ quay lại. Đây là lúc nhìn vào khuôn mẫu ấy và hỏi: mình có thể làm gì khác đi lần này để vòng quay đổi hướng?",
+      "work": "Một kế hoạch có thể bị trì hoãn, hoặc những thay đổi ngoài ý muốn đang xảy ra. Thay vì chống lại, hãy tập trung vào phần bạn có thể kiểm soát và chuẩn bị cho lúc hoàn cảnh thuận hơn.",
+      "love": "Có thể bạn đang lặp lại một khuôn mẫu cũ trong tình cảm, hoặc cố níu giữ điều đã thay đổi. Hãy nhìn lại các mối quan hệ trước đây để nhận ra điều gì đang tái diễn và vì sao.",
+      "money": "Có thể có những khoản chi bất ngờ hoặc thu nhập chững lại. Hãy thắt chặt chi tiêu, ưu tiên những khoản thiết yếu và tránh các quyết định tài chính lớn cho tới khi tình hình ổn định hơn.",
+      "health": "Những thói quen cũ không tốt có thể đang quay lại. Hãy nhận ra chúng mà không tự trách, rồi bắt đầu lại từ một thay đổi nhỏ. Đi khám nếu có triệu chứng nào cứ lặp đi lặp lại.",
+      "spirit": "Khi vận chưa thuận, ta dễ cảm thấy bất lực. Hãy nhớ rằng vòng quay vẫn đang chuyển, và mỗi lần lặp lại là một cơ hội để chọn khác đi, dù chỉ một chút."
+    }
+  }
+]

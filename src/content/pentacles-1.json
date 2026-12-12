@@ -1,0 +1,233 @@
+[
+  {
+    "id": "p01",
+    "keywords": ["Hạt giống thịnh vượng", "Cơ hội thực tế", "Sự vững vàng", "Niềm tin cậy"],
+    "inAction": [
+      { "theme": "Gieo một hạt giống vật chất", "points": ["Nhận một lời mời, một khoản tiền hay một công việc mới", "Bắt tay vào việc có kết quả cầm nắm được", "Đặt viên gạch đầu tiên cho một kế hoạch dài hơi", "Chăm sóc thân thể như chăm một mảnh vườn"] },
+      { "theme": "Nắm lấy cơ hội đang được trao", "points": ["Nói \"có\" với điều vừa xuất hiện trong tầm tay", "Biến ý tưởng thành một bước làm được ngay hôm nay", "Dùng đúng nguồn lực mình đang có", "Tin rằng mình xứng đáng nhận điều tốt"] },
+      { "theme": "Đứng vững trên thực tế", "points": ["Nhìn con số thật thay vì ước đoán", "Chọn cách làm đã được kiểm chứng", "Chấp nhận hoàn cảnh như nó đang là", "Xây nền trước khi xây tầng"] },
+      { "theme": "Dựa vào sự tin cậy", "points": ["Cảm thấy an toàn để bắt đầu", "Tìm người và nơi chốn nâng đỡ mình", "Giữ lời với chính mình", "Tạo cho người khác chỗ dựa"] }
+    ],
+    "description": "Một bàn tay vươn ra từ đám mây, nâng một đồng tiền vàng khắc ngôi sao năm cánh. Bên dưới là khu vườn nở hoa, và một cổng vòm bằng lá mở ra con đường dẫn về phía dãy núi xa. Mọi thứ ở đây đều sờ được, trồng được, đi tới được.\n\nÁt Tiền là khoảnh khắc một cơ hội thực tế được đặt vào tay bạn: chưa phải của cải, mới chỉ là hạt giống. Lá bài mời bạn thôi mơ về kết quả và bắt đầu chăm phần việc nhỏ nhất, vì khu vườn kia chỉ thành hình khi có người chịu gieo và tưới.",
+    "pairs": {
+      "reinforce": [{ "id": "m03", "why": "cùng nói về sự sung túc được nuôi dưỡng" }, { "id": "p10", "why": "hạt giống hôm nay, cơ nghiệp mai sau" }],
+      "oppose": [{ "id": "p05", "why": "thiếu thốn và cảm giác bị bỏ ngoài" }, { "id": "c07", "why": "mơ mộng thay vì bắt tay làm" }]
+    },
+    "upright": {
+      "intro": "Át Tiền xuôi báo một khởi đầu có nền đất dưới chân. Điều đang đến không ồn ào, nhưng nó thật: một cơ hội, một nguồn lực, một lời mời bạn có thể cầm lên và bắt đầu từ đó.",
+      "overview": "Bạn đang ở vị trí thuận lợi để bắt đầu việc gì đó lâu dài. Hãy để ý những điều nhỏ và cụ thể vừa xuất hiện; chúng dễ bị bỏ qua vì trông quá bình thường.",
+      "work": "Một công việc, dự án hoặc trách nhiệm mới có thể mở ra. Nếu đang cân nhắc thay đổi, lá bài nghiêng về phía thử, với điều kiện bạn xem kỹ các điều khoản thực tế trước khi nhận.",
+      "love": "Tình cảm có cơ hội bén rễ. Với người đang yêu, đây là lúc nói về những kế hoạch chung cụ thể. Với người độc thân, sự gắn bó thường đến từ những người vững vàng và giữ lời.",
+      "money": "Dòng tiền có dấu hiệu khởi sắc: một khoản thu, một cơ hội đầu tư hay một cách kiếm sống mới. Hãy coi đó là hạt giống để vun, đừng tiêu như thể mùa gặt đã tới.",
+      "health": "Sức lực đang ủng hộ bạn bắt đầu một thói quen tốt: ngủ đúng giờ, ăn tử tế, vận động đều. Thay đổi nhỏ mà bền sẽ đi xa hơn quyết tâm lớn mà ngắn.",
+      "spirit": "Sự bình an lúc này đến từ việc chạm vào đời sống thật: nấu một bữa cơm, trồng một chậu cây, làm xong một việc. Biết ơn điều đang có là cách giữ cho hạt giống sống."
+    },
+    "reversed": {
+      "intro": "Át Tiền ngược nói về một cơ hội thực tế đang trượt khỏi tay, hoặc một khởi đầu chưa đủ nền. Hạt giống vẫn còn đó; điều cần xem lại là đất, thời điểm và cách bạn giữ nó.",
+      "overview": "Có thể bạn đang trông vào một điều chưa chắc chắn, hoặc chần chừ quá lâu trước điều đã sẵn. Hãy chậm lại, kiểm tra các con số và hỏi mình còn thiếu gì để bắt đầu cho đúng.",
+      "work": "Lời mời hoặc dự án có thể không như quảng cáo, hoặc bị trì hoãn. Đừng nghỉ việc cũ khi chưa có gì trong tay. Đọc kỹ điều khoản và hỏi thẳng những điều còn mơ hồ.",
+      "love": "Mối quan hệ thiếu những cam kết cụ thể, hoặc một bên đặt nặng vật chất hơn sự hiện diện. Hãy nói rõ điều bạn cần để thấy an toàn, thay vì chờ đối phương tự đoán.",
+      "money": "Dễ có khoản chi ngoài dự tính, khoản đầu tư vội hoặc kỳ vọng quá mức vào một nguồn thu. Giữ một khoản dự phòng và hoãn các quyết định lớn cho tới khi có đủ thông tin.",
+      "health": "Cơ thể đang nhắc về những điều căn bản bị bỏ bê: giấc ngủ, bữa ăn, vận động. Bắt đầu lại từ một việc nhỏ, và đi khám nếu có dấu hiệu kéo dài khiến bạn lo.",
+      "spirit": "Nỗi sợ thiếu có thể đang che mất những gì bạn có. Thử kể ra ba điều đang nâng đỡ mình hôm nay; cảm giác đủ đầy thường quay lại từ những điều rất cụ thể."
+    }
+  },
+  {
+    "id": "p02",
+    "keywords": ["Tung hứng khéo léo", "Linh hoạt", "Cân bằng nhiều việc", "Thích nghi với nhịp đổi"],
+    "inAction": [
+      { "theme": "Giữ nhiều thứ cùng chuyển động", "points": ["Sắp lại thứ tự ưu tiên mỗi sáng", "Chia ngày thành những khối việc rõ ràng", "Xoay vòng giữa việc gấp và việc quan trọng", "Ghi chép để đầu óc không phải nhớ hết"] },
+      { "theme": "Uốn mình theo hoàn cảnh", "points": ["Đổi kế hoạch khi thông tin mới xuất hiện", "Thử một cách làm khác thay vì cố chấp", "Giữ tinh thần vui khi mọi thứ xáo trộn", "Chấp nhận rằng không ngày nào giống ngày nào"] },
+      { "theme": "Cân đong thu và chi", "points": ["Theo dõi dòng tiền vào ra hàng tuần", "Dời một khoản chi để lo khoản cấp thiết hơn", "Cân thời gian cho việc làm và nghỉ ngơi", "Nói không với một việc để giữ được việc khác"] },
+      { "theme": "Đón nhịp thay đổi nhẹ nhàng", "points": ["Coi biến động là sóng, không phải bão", "Giữ một vài thói quen làm điểm tựa", "Học cách vừa chạy vừa điều chỉnh", "Cười với những lần làm rơi một quả bóng"] }
+    ],
+    "description": "Một chàng trai đội chiếc mũ cao, vừa nhảy vừa tung hứng hai đồng tiền vàng. Một dải băng hình số tám nằm ngang nối hai đồng tiền, như vòng lặp không dứt. Phía sau, hai con tàu nhấp nhô trên những con sóng cao, nhưng chân anh vẫn nhịp nhàng.\n\nHai Tiền nói về nghệ thuật giữ thăng bằng khi cuộc sống có nhiều đầu việc cùng lúc. Lá bài mời bạn đừng đòi mọi thứ đứng yên mới yên tâm, mà hãy tìm nhịp của riêng mình giữa sóng, biết lúc nào nâng việc này lên và lúc nào đặt việc kia xuống.",
+    "pairs": {
+      "reinforce": [{ "id": "m14", "why": "cùng tìm sự pha trộn vừa phải" }, { "id": "w08", "why": "nhiều việc chuyển động cùng một lúc" }],
+      "oppose": [{ "id": "p04", "why": "giữ chặt thay vì để dòng chảy luân chuyển" }, { "id": "s04", "why": "dừng hẳn lại thay vì tiếp tục tung hứng" }]
+    },
+    "upright": {
+      "intro": "Hai Tiền xuôi cho thấy bạn đang giữ được nhiều thứ cùng lúc, và vẫn còn chỗ cho một chút nhẹ nhõm. Sự cân bằng ở đây không đứng yên mà là chuyển động liên tục, khéo léo và có nhịp.",
+      "overview": "Cuộc sống lúc này có thể bận rộn với nhiều đầu việc chen nhau. Bạn có khả năng xoay xở tốt nếu giữ đầu óc linh hoạt, biết ưu tiên và không đòi hỏi mọi thứ phải hoàn hảo cùng một lúc.",
+      "work": "Bạn dễ phải lo song song vài dự án hoặc vài vai trò. Hãy lập danh sách rõ ràng, chia thời gian theo khối và báo sớm khi thấy mình sắp quá tải, thay vì cố gồng đến phút cuối.",
+      "love": "Tình cảm cần được đặt vào lịch sống đang bận rộn. Một tin nhắn hỏi han, một buổi tối dành riêng cho nhau có thể giữ hơi ấm. Người độc thân dễ thấy niềm vui trong những cuộc gặp nhẹ nhàng, không vội.",
+      "money": "Tài chính nghiêng về trạng thái xoay vòng: khoản này vào thì khoản kia ra. Theo dõi sát dòng tiền, ưu tiên các khoản thiết yếu và giữ một khoản đệm nhỏ giúp bạn bớt chao đảo khi có biến động.",
+      "health": "Năng lượng của bạn dễ bị chia nhỏ cho quá nhiều việc. Giữ vài thói quen cố định như giờ ngủ, bữa sáng, một quãng đi bộ để cơ thể có điểm tựa giữa những ngày thay đổi liên tục.",
+      "spirit": "Bình an không nhất thiết đến từ việc mọi thứ yên ổn. Bạn có thể học cách thấy vui ngay trong chuyển động, như người nhảy múa trên con sóng, chấp nhận rằng thay đổi là một phần tự nhiên của đời sống."
+    },
+    "reversed": {
+      "intro": "Hai Tiền ngược cho thấy số việc bạn đang tung hứng có lẽ đã vượt quá sức tay. Quả bóng bắt đầu rơi, không phải vì bạn kém, mà vì có quá nhiều thứ cùng bay lên một lúc.",
+      "overview": "Bạn có thể đang cảm thấy rối, nhận lời quá nhiều hoặc chạy theo việc gấp mà quên việc quan trọng. Hãy dừng lại liệt kê mọi đầu việc, rồi chọn ra vài thứ có thể hoãn, giao lại hoặc bỏ hẳn.",
+      "work": "Lịch làm việc dễ chồng chéo, hạn chót dồn dập, chất lượng bắt đầu giảm. Hãy trao đổi thẳng với cấp trên hoặc đồng đội về khối lượng thực tế, và xin dời những việc chưa thật cấp bách.",
+      "love": "Người thương có thể cảm thấy bị xếp sau công việc và những lo toan khác. Đừng hứa nhiều hơn mức bạn giữ được. Một lời thú nhận chân thành rằng mình đang quá tải thường dễ được thông cảm hơn sự im lặng.",
+      "money": "Chi tiêu dễ rối, các khoản thanh toán chồng lên nhau hoặc bị quên hạn. Ngồi lại ghi ra mọi khoản nợ và hoá đơn, sắp theo thứ tự thời hạn, và tạm ngưng những khoản chi không cần thiết.",
+      "health": "Cơ thể có thể đang phát tín hiệu mệt vì nhịp sống quá dày: khó ngủ, căng vai gáy, ăn uống thất thường. Hãy cắt bớt một việc để lấy lại giờ nghỉ, và đi khám nếu tình trạng kéo dài.",
+      "spirit": "Khi cố giữ tất cả, bạn dễ đánh mất chính mình. Thử hỏi điều gì thật sự quan trọng với bạn lúc này, và cho phép mình buông một quả bóng mà không coi đó là thất bại."
+    }
+  },
+  {
+    "id": "p03",
+    "keywords": ["Hợp tác", "Tay nghề", "Được ghi nhận", "Kế hoạch chung"],
+    "inAction": [
+      { "theme": "Làm việc cùng người khác", "points": ["Lắng nghe góp ý từ người có chuyên môn khác", "Chia việc theo thế mạnh của từng người", "Họp ngắn để thống nhất mục tiêu chung", "Ghi nhận công sức của đồng đội"] },
+      { "theme": "Mài giũa kỹ năng của mình", "points": ["Làm một việc thật kỹ thay vì nhiều việc qua loa", "Xin phản hồi cụ thể về sản phẩm của mình", "Học thêm một kỹ thuật còn non", "Giữ chuẩn chất lượng cả khi không ai nhìn"] },
+      { "theme": "Để công việc lên tiếng", "points": ["Trình bày rõ những gì mình đã làm được", "Lưu lại sản phẩm làm hồ sơ năng lực", "Đón nhận lời khen mà không chối", "Đề xuất vai trò phù hợp với khả năng"] },
+      { "theme": "Bám theo bản vẽ chung", "points": ["Đọc kỹ yêu cầu trước khi bắt tay làm", "Thống nhất mốc thời gian với cả nhóm", "Hỏi lại khi thấy bản kế hoạch chưa rõ", "Kiểm tra tiến độ theo từng giai đoạn"] }
+    ],
+    "description": "Trong một nhà thờ đá có mái vòm, một người thợ đứng trên chiếc ghế gỗ, tay cầm dụng cụ khắc. Bên dưới, một tu sĩ và một người mặc áo choàng cầm tờ bản vẽ, cùng trao đổi với anh. Ba đồng tiền được chạm nổi trên vòm cửa phía trên.\n\nBa Tiền nói về công việc được làm nên nhờ tay nghề và sự phối hợp. Mỗi người góp một phần: người có ý tưởng, người có nguồn lực, người có đôi tay khéo. Lá bài mời bạn tin vào kỹ năng của mình, đồng thời mở lòng làm việc cùng người khác để tạo ra điều bền vững hơn.",
+    "pairs": {
+      "reinforce": [{ "id": "p08", "why": "cùng đề cao sự miệt mài rèn nghề" }, { "id": "m05", "why": "học hỏi bài bản từ người đi trước" }],
+      "oppose": [{ "id": "s05", "why": "hơn thua cái tôi làm vỡ tinh thần nhóm" }, { "id": "m09", "why": "lùi về một mình thay vì cùng làm" }]
+    },
+    "upright": {
+      "intro": "Ba Tiền xuôi ghi nhận tay nghề và tinh thần hợp tác. Công sức bạn bỏ ra đang bắt đầu được thấy, và những người cùng làm với bạn có thể giúp công việc tiến xa hơn sức một người.",
+      "overview": "Đây là giai đoạn thuận cho việc xây dựng điều gì đó cùng người khác. Khi mỗi người giữ đúng vai và tôn trọng chuyên môn của nhau, kết quả thường vững chắc hơn mong đợi.",
+      "work": "Bạn dễ được tin giao việc nhờ chất lượng đã chứng minh. Một dự án nhóm, một vai trò cố vấn hay lời mời cộng tác có thể xuất hiện. Hãy rõ ràng về phần việc và trao đổi thường xuyên.",
+      "love": "Tình cảm lớn lên qua những việc cùng làm: sửa nhà, lên kế hoạch chuyến đi, chăm một dự định chung. Người độc thân có thể gặp ai đó qua công việc, lớp học hoặc một nhóm cùng sở thích.",
+      "money": "Thu nhập có thể gắn với kỹ năng chuyên môn của bạn. Đầu tư vào việc học nghề, nâng tay nghề thường là khoản đáng giá. Khi hợp tác làm ăn, hãy thoả thuận rõ phần đóng góp và phần chia.",
+      "health": "Bạn có thể được lợi khi tìm người đồng hành: một huấn luyện viên, một nhóm tập hay một người bạn cùng đi bộ. Lắng nghe ý kiến của chuyên gia y tế khi cần thay vì tự mò mẫm một mình.",
+      "spirit": "Có niềm vui sâu lắng trong việc làm tốt một việc bằng chính đôi tay mình. Coi công việc hằng ngày như một cách tu dưỡng, nơi sự tận tâm và khiêm tốn cùng lớn lên."
+    },
+    "reversed": {
+      "intro": "Ba Tiền ngược cho thấy sự phối hợp đang trục trặc hoặc tay nghề chưa được dùng đúng chỗ. Có thể nhóm lệch vai, có thể công sức chưa được ghi nhận, hoặc việc đang được làm cho có.",
+      "overview": "Bạn có thể cảm thấy mình làm nhiều mà ít ai thấy, hoặc nhóm không cùng hướng. Hãy xem lại vai trò của từng người, nói rõ kỳ vọng và tự hỏi phần việc của mình đã thật sự chỉn chu chưa.",
+      "work": "Dễ có hiểu lầm về trách nhiệm, người làm người hưởng, hoặc sản phẩm bị làm vội. Đề xuất một buổi rà soát ngắn để phân việc lại, và giữ bằng chứng về phần đóng góp của bạn.",
+      "love": "Hai người có thể đang kéo theo hai bản kế hoạch khác nhau mà không nói ra. Một bên gánh nhiều hơn dễ sinh mệt mỏi. Hãy ngồi lại, chia lại việc nhà, việc chung một cách công bằng.",
+      "money": "Hợp tác tài chính có thể thiếu minh bạch hoặc thiếu thoả thuận rõ ràng. Tránh góp vốn chỉ bằng lời hứa. Nếu thu nhập chưa tương xứng với tay nghề, hãy tìm hiểu mặt bằng chung rồi đề xuất điều chỉnh.",
+      "health": "Bạn có thể đang tự xoay xở một mình hoặc làm qua loa những thói quen chăm sóc bản thân. Hãy tìm lại một người đồng hành đáng tin, và đi khám nếu có dấu hiệu kéo dài khiến bạn bận tâm.",
+      "spirit": "Khi không thấy mình được công nhận, ta dễ mất niềm vui trong việc làm. Thử nhớ lại vì sao bạn chọn nghề này, và tự ghi nhận những gì mình đã làm tốt trước khi chờ người khác nói ra."
+    }
+  },
+  {
+    "id": "p04",
+    "keywords": ["Giữ chặt", "Cảm giác an toàn", "Kiểm soát tài sản", "Ranh giới vững"],
+    "inAction": [
+      { "theme": "Giữ lấy những gì đã có", "points": ["Tiết kiệm đều đặn một phần thu nhập", "Cân nhắc kỹ trước mỗi khoản chi lớn", "Bảo quản đồ đạc để dùng được lâu", "Giữ lại những mối quan hệ đã được thử thách"] },
+      { "theme": "Xây cho mình chỗ an toàn", "points": ["Lập một quỹ dự phòng cho lúc khó", "Tạo nhịp sống ổn định, ít bất ngờ", "Chuẩn bị giấy tờ, hợp đồng rõ ràng", "Biết mình cần bao nhiêu thì đủ"] },
+      { "theme": "Quản lý tài sản chặt chẽ", "points": ["Ghi chép thu chi một cách cụ thể", "Rà lại các khoản phí đang trả hàng tháng", "Phân biệt nhu cầu thật với mong muốn nhất thời", "Theo dõi tài sản thay vì để mặc"] },
+      { "theme": "Đặt ranh giới cho rõ", "points": ["Từ chối cho vay khi chính mình đang chật vật", "Giữ thời gian riêng không bị lấn chiếm", "Nói rõ điều mình sẵn lòng và không sẵn lòng", "Bảo vệ năng lượng khỏi những đòi hỏi quá đà"] }
+    ],
+    "description": "Một người đàn ông đội vương miện ngồi trên chiếc ghế đá, hai tay ôm chặt một đồng tiền trước ngực. Một đồng khác đặt trên đầu, hai đồng nữa nằm dưới bàn chân anh. Phía sau là cả một thành phố, nhưng anh quay lưng lại với nó.\n\nBốn Tiền nói về nhu cầu an toàn và cách ta giữ những gì mình có. Giữ gìn là khôn ngoan, nhưng ôm quá chặt có thể khiến dòng chảy dừng lại. Lá bài mời bạn xem mình đang giữ vì cần thiết hay vì sợ thiếu, và đâu là ranh giới vừa đủ để vẫn sống được thoải mái.",
+    "pairs": {
+      "reinforce": [{ "id": "m04", "why": "cùng nói về cấu trúc và sự kiểm soát" }, { "id": "p14", "why": "biết giữ của và quản lý vững vàng" }],
+      "oppose": [{ "id": "p06", "why": "rộng rãi sẻ chia thay vì giữ khư khư" }, { "id": "m00", "why": "buông tay nhảy vào điều chưa biết" }]
+    },
+    "upright": {
+      "intro": "Bốn Tiền xuôi nói về nhu cầu giữ gìn và cảm giác an toàn. Bạn đang muốn bảo vệ những gì mình đã gây dựng, và điều đó hoàn toàn chính đáng, miễn là sự giữ gìn không biến thành nỗi lo không dứt.",
+      "overview": "Bạn nghiêng về sự ổn định, cẩn trọng và kiểm soát. Đây là lúc tốt để củng cố nền tảng, nhưng cũng nên để ý xem mình có đang khép lại trước những điều mới chỉ vì sợ mất.",
+      "work": "Bạn có xu hướng giữ vị trí hiện tại, giữ quy trình quen và tránh rủi ro. Điều này giúp công việc vững, nhưng đừng giữ kiến thức cho riêng mình; chia sẻ đúng lúc có thể làm vị trí của bạn chắc hơn.",
+      "love": "Bạn có thể cần cảm giác an toàn trước khi mở lòng. Hãy nói ra nhu cầu ấy thay vì kiểm soát người kia. Người độc thân dễ dè dặt; điều đó ổn, miễn là bạn không đóng hẳn cánh cửa.",
+      "money": "Tài chính nghiêng về sự tích luỹ và thận trọng. Lập quỹ dự phòng, theo dõi chi tiêu là điều tốt. Chỉ cần lưu ý đừng tiết kiệm đến mức bỏ quên những nhu cầu chính đáng của bản thân và gia đình.",
+      "health": "Cơ thể có thể đang giữ căng thẳng ở vai, hàm hoặc bụng. Thử các bài thở chậm, giãn cơ nhẹ, và để ý những lúc mình vô thức gồng lên. Thả lỏng cũng là một cách chăm sóc.",
+      "spirit": "Cảm giác an toàn thật sự không nằm hết trong tài sản. Hãy hỏi mình: nếu bớt đi một chút, điều gì vẫn còn nâng đỡ mình? Câu trả lời có thể giúp bạn nhẹ lòng hơn."
+    },
+    "reversed": {
+      "intro": "Bốn Tiền ngược cho thấy bàn tay đang nới lỏng. Có thể bạn bắt đầu buông bớt nỗi sợ thiếu và hào phóng hơn, hoặc ngược lại, đang tiêu xài vượt mức để lấp một khoảng trống nào đó.",
+      "overview": "Sự kiểm soát cũ đang thay đổi. Nếu bạn đang học cách cởi mở, đó là bước tốt. Nếu tiền và năng lượng đang trôi đi quá nhanh, hãy dừng lại hỏi điều gì đang thúc bạn chi tiêu như vậy.",
+      "work": "Bạn có thể sẵn lòng chia sẻ, giao việc và thử cách mới hơn trước. Nhưng cũng dễ có lúc lơi lỏng quy trình hoặc bỏ qua chi tiết quan trọng. Giữ lại vài nguyên tắc cốt lõi trong khi mở rộng.",
+      "love": "Bạn có thể bớt kiểm soát và để người kia có không gian hơn, điều đó giúp mối quan hệ dễ thở. Nếu bạn đang cho đi quá mức để giữ người, hãy nhớ rằng tình cảm bền không cần phải đổi bằng vật chất.",
+      "money": "Dễ có những khoản chi bốc đồng hoặc rộng tay vượt khả năng. Hãy đặt một hạn mức cho các khoản không thiết yếu, và chờ một ngày trước khi mua món đồ lớn để biết mình có thật cần nó không.",
+      "health": "Bạn có thể đang buông được những căng thẳng cũ, hoặc đang buông luôn cả những thói quen tốt. Giữ lại vài điều căn bản như ngủ đủ, ăn đều, và đi khám nếu cơ thể có dấu hiệu bất thường kéo dài.",
+      "spirit": "Khi bớt nắm chặt, bạn có thể thấy mình nhẹ hơn và rộng lòng hơn. Hãy để sự hào phóng đến từ cảm giác đủ, chứ không phải từ mong muốn được yêu quý hay chứng tỏ."
+    }
+  },
+  {
+    "id": "p05",
+    "keywords": ["Thiếu thốn", "Cảm giác bị bỏ ngoài", "Cần được giúp đỡ", "Cánh cửa sáng đèn"],
+    "inAction": [
+      { "theme": "Nhìn thẳng vào sự thiếu hụt", "points": ["Ghi ra cụ thể điều mình đang thiếu", "Phân biệt khó khăn thật với nỗi sợ phóng đại", "Cắt bớt những khoản không thật cần", "Chấp nhận rằng đây là giai đoạn, không phải mãi mãi"] },
+      { "theme": "Nhận ra mình không bị bỏ rơi", "points": ["Liên lạc lại với một người bạn cũ", "Để ý những nơi vẫn chào đón mình", "Nói với người thân rằng mình đang khó", "Tìm một cộng đồng có cùng hoàn cảnh"] },
+      { "theme": "Mạnh dạn xin sự trợ giúp", "points": ["Tìm hiểu các chương trình hỗ trợ hiện có", "Hỏi lời khuyên từ người có chuyên môn", "Nhận sự giúp đỡ mà không thấy xấu hổ", "Đi khám khi sức khoẻ có dấu hiệu bất ổn"] },
+      { "theme": "Hướng về nơi có ánh sáng", "points": ["Ngẩng đầu nhìn những lối thoát quanh mình", "Bước vào một cánh cửa đang mở", "Tìm một việc nhỏ giúp mình đứng lên lại", "Giữ một điều để hy vọng mỗi ngày"] }
+    ],
+    "description": "Hai người nghèo bước đi trong tuyết lạnh. Một người chống nạng, chân quấn băng, người kia quấn khăn mỏng, đi chân trần. Họ đi ngang qua một khung cửa sổ nhà thờ rực sáng với năm đồng tiền trên kính màu, nhưng không ai ngẩng lên nhìn.\n\nNăm Tiền nói về những lúc thiếu thốn, về vật chất, sức khoẻ hay cảm giác thuộc về. Lá bài không phủ nhận nỗi khó, nhưng nhắc rằng sự giúp đỡ có thể ở gần hơn bạn nghĩ. Nó mời bạn ngẩng đầu lên, nhận ra cánh cửa đang sáng đèn và cho phép mình bước vào.",
+    "pairs": {
+      "reinforce": [{ "id": "c05", "why": "cùng chỉ nhìn vào điều đã mất" }, { "id": "s09", "why": "nỗi lo phóng đại cảm giác thiếu" }],
+      "oppose": [{ "id": "p09", "why": "tự chủ và đủ đầy thay vì thiếu hụt" }, { "id": "p06", "why": "được sẻ chia và đón nhận giúp đỡ" }]
+    },
+    "upright": {
+      "intro": "Năm Tiền xuôi nói về một giai đoạn khó khăn: thiếu tiền, thiếu sức, hoặc cảm thấy bị đứng ngoài. Lá bài không đổ lỗi cho bạn, nó chỉ nhắc rằng bạn không cần chịu đựng điều này một mình.",
+      "overview": "Bạn có thể đang tập trung vào điều thiếu đến mức không thấy những nguồn hỗ trợ quanh mình. Hãy thử ngẩng lên, kể ra những người và nơi có thể giúp, dù chỉ một chút.",
+      "work": "Công việc có thể bấp bênh, thu nhập giảm hoặc bạn cảm thấy bị gạt ra ngoài. Hãy tìm hiểu các lựa chọn khác, cập nhật hồ sơ, và đừng ngại hỏi mạng lưới quen biết về những cơ hội đang mở.",
+      "love": "Bạn có thể cảm thấy cô đơn ngay cả khi có người bên cạnh, hoặc hai người cùng trải qua lúc khó. Chia sẻ thật lòng về nỗi lo có thể kéo hai người gần nhau hơn thay vì xa cách.",
+      "money": "Tài chính dễ căng, có khoản thiếu hụt hoặc chi phí bất ngờ. Ưu tiên các nhu cầu cơ bản, liệt kê nợ rõ ràng, và tìm hiểu các nguồn hỗ trợ hay tư vấn tài chính trước khi tình hình nặng thêm.",
+      "health": "Cơ thể có thể đang yếu hoặc mệt mỏi kéo dài. Đừng cố chịu đựng một mình. Nghỉ ngơi, giữ ấm, ăn uống đủ chất, và đi khám nếu triệu chứng không giảm sau vài ngày.",
+      "spirit": "Cảm giác bị bỏ rơi có thể khiến bạn khép lòng. Hãy nhớ rằng nhận sự giúp đỡ cũng là một hình thức can đảm. Ánh sáng thường đến từ một cánh cửa rất gần, chỉ cần bạn chịu nhìn."
+    },
+    "reversed": {
+      "intro": "Năm Tiền ngược cho thấy giai đoạn khó khăn đang dần qua. Bạn bắt đầu tìm thấy cánh cửa sáng đèn, nhận được sự giúp đỡ hoặc tự đứng dậy sau một mùa đông dài.",
+      "overview": "Mọi thứ có thể chưa ổn hẳn, nhưng hướng đi đang tốt lên. Đây là lúc đón nhận sự hỗ trợ, củng cố những gì vừa lấy lại được và bước tiếp với nhịp độ vừa sức mình.",
+      "work": "Một công việc mới, một nguồn thu hay một lời giới thiệu có thể mở ra sau thời gian chật vật. Hãy nhận cơ hội ấy với sự trân trọng, đồng thời xây dần sự ổn định thay vì vội lao quá sức.",
+      "love": "Sau những lúc xa cách hay tổn thương, hai người có thể tìm lại sự ấm áp. Người độc thân dễ thấy mình sẵn sàng mở lòng trở lại. Hãy bắt đầu từ những cử chỉ nhỏ và chân thành.",
+      "money": "Tình hình tài chính có dấu hiệu hồi phục. Dùng khoản dư đầu tiên để trả bớt nợ hoặc lập quỹ dự phòng nhỏ, thay vì bù đắp ngay cho những gì đã nhịn trong thời gian khó.",
+      "health": "Sức khoẻ có thể đang hồi phục dần. Đừng vội quay lại nhịp cũ quá nhanh. Giữ những thói quen đã giúp bạn khá lên, và tiếp tục theo dõi với bác sĩ nếu đang điều trị.",
+      "spirit": "Bạn có thể nhận ra mình đã được nâng đỡ nhiều hơn mình tưởng. Hãy giữ lòng biết ơn ấy, và khi đã đứng vững, có thể trở thành cánh cửa sáng đèn cho ai đó đang đi trong tuyết."
+    }
+  },
+  {
+    "id": "p06",
+    "keywords": ["Cho và nhận", "Sự rộng rãi", "Công bằng khi chia", "Dòng chảy luân chuyển"],
+    "inAction": [
+      { "theme": "Trao đi và đón nhận", "points": ["Giúp một người đang cần trong khả năng mình", "Nhận lời giúp đỡ mà không thấy mắc nợ", "Trả lại ân tình bằng cách phù hợp", "Chia sẻ kiến thức với người mới vào nghề"] },
+      { "theme": "Sống rộng lượng với người khác", "points": ["Mời một bữa cơm mà không tính toán", "Dành thời gian lắng nghe ai đó", "Khen ngợi thật lòng khi người khác làm tốt", "Ủng hộ một việc tử tế trong cộng đồng"] },
+      { "theme": "Giữ cán cân cho công bằng", "points": ["Chia phần theo đóng góp thực tế", "Đặt giới hạn cho những gì mình có thể cho", "Để ý ai đang cho nhiều, ai đang nhận nhiều", "Tôn trọng phẩm giá của người nhận"] },
+      { "theme": "Để của cải lưu thông", "points": ["Tặng lại món đồ mình không còn dùng", "Trả nợ đúng hạn để giữ chữ tín", "Dùng tiền cho điều mình thật sự coi trọng", "Tin rằng điều tốt cho đi sẽ có đường trở lại"] }
+    ],
+    "description": "Một thương nhân mặc áo choàng đỏ, tay trái cầm chiếc cân thăng bằng, tay phải thả những đồng xu cho hai người ăn xin quỳ dưới chân. Sáu đồng tiền lơ lửng phía trên đầu ông, phía sau là một thành phố yên bình.\n\nSáu Tiền nói về dòng chảy của cho và nhận, và chiếc cân nhắc rằng sự rộng rãi cần đi cùng công bằng. Có lúc bạn là người cho, có lúc là người nhận. Lá bài mời bạn nhìn xem mình đang đứng ở phía nào, và giữ cho sự sẻ chia diễn ra với lòng tôn trọng ở cả hai phía.",
+    "pairs": {
+      "reinforce": [{ "id": "m11", "why": "cùng mang chiếc cân của sự công bằng" }, { "id": "p13", "why": "chăm lo thiết thực cho người xung quanh" }],
+      "oppose": [{ "id": "p04", "why": "giữ khư khư thay vì để của cải lưu thông" }, { "id": "p05", "why": "thiếu thốn mà chưa nhận được giúp đỡ" }]
+    },
+    "upright": {
+      "intro": "Sáu Tiền xuôi nói về sự rộng rãi và dòng chảy công bằng giữa cho và nhận. Đây có thể là lúc bạn được giúp đỡ, hoặc lúc bạn có đủ để giúp người khác một cách thật lòng.",
+      "overview": "Năng lượng của sự sẻ chia đang hiện diện. Hãy để ý cán cân trong các mối quan hệ: ai đang cho, ai đang nhận, và liệu sự trao đổi đó có còn tôn trọng phẩm giá của cả hai bên.",
+      "work": "Bạn có thể nhận được sự hỗ trợ từ cấp trên, một khoản thưởng hay một người cố vấn tận tình. Nếu đang ở vị trí dẫn dắt, đây là lúc chia sẻ cơ hội và ghi nhận công sức người khác một cách công bằng.",
+      "love": "Tình cảm nghiêng về sự quan tâm qua lại, mỗi người đều cảm thấy được chăm sóc. Hãy để ý xem cả hai có cùng cho và cùng nhận không. Người độc thân có thể gặp ai đó qua một việc tử tế.",
+      "money": "Dòng tiền có xu hướng luân chuyển: có thể bạn được trả một khoản, nhận hỗ trợ hoặc có dư để giúp người khác. Cho đi trong khả năng, ghi rõ các khoản vay mượn để giữ quan hệ trong sáng.",
+      "health": "Sức khoẻ được nuôi dưỡng khi bạn biết cân bằng giữa chăm người và chăm mình. Đón nhận sự giúp đỡ khi mệt, và chia sẻ thói quen tốt với người thân để cùng nhau giữ gìn.",
+      "spirit": "Sự rộng lượng thật sự đến từ cảm giác đủ đầy bên trong. Mỗi lần cho đi mà không mong đáp lại, bạn có thể thấy lòng mình mở rộng thêm một chút, và nhận ra mình cũng đang được nâng đỡ."
+    },
+    "reversed": {
+      "intro": "Sáu Tiền ngược cho thấy cán cân cho và nhận đang lệch. Sự giúp đỡ có thể kèm điều kiện, nợ nần dễ chồng lên, hoặc một bên đang dùng sự rộng rãi để giữ quyền kiểm soát.",
+      "overview": "Hãy xem lại những mối quan hệ mà bạn cảm thấy mắc nợ hoặc bị lợi dụng. Sự sẻ chia lành mạnh không làm ai thấy nhỏ bé. Đặt lại ranh giới rõ ràng là bước đầu để cân bằng trở lại.",
+      "work": "Bạn có thể cảm thấy công sức không được trả xứng đáng, hoặc sự hỗ trợ nhận được đi kèm áp lực ngầm. Hãy nói rõ về quyền lợi và trách nhiệm, đừng nhận ơn nếu biết nó trói tay mình.",
+      "love": "Một người có thể đang cho quá nhiều còn người kia chỉ nhận, hoặc tình cảm bị đổi chác bằng quà và tiền. Hãy trò chuyện thẳng thắn về điều mỗi người cần để cảm thấy được tôn trọng.",
+      "money": "Nợ nần, cho vay không đòi được hoặc khoản giúp đỡ kèm điều kiện dễ gây căng thẳng. Ghi lại các khoản vay mượn, chỉ cho vay số tiền bạn chấp nhận mất, và từ chối khi cần.",
+      "health": "Bạn có thể đang kiệt sức vì chăm lo cho người khác mà quên mình. Hãy dành lại thời gian nghỉ ngơi, nhờ người khác chia bớt gánh nặng, và đi khám nếu cảm giác mệt kéo dài.",
+      "spirit": "Khi cho đi để được công nhận hay để giữ người, lòng ta dễ thấy trống. Thử hỏi mình đang cho vì yêu thương hay vì sợ hãi, rồi chọn cho đi một cách tự do hơn."
+    }
+  },
+  {
+    "id": "p07",
+    "keywords": ["Kiên nhẫn", "Chờ mùa gặt", "Đánh giá lại công sức", "Đầu tư dài hạn"],
+    "inAction": [
+      { "theme": "Kiên nhẫn với nhịp tự nhiên", "points": ["Cho kế hoạch thêm thời gian trước khi phán xét", "Tiếp tục chăm sóc dù chưa thấy kết quả", "Chấp nhận rằng có những việc không thể ép nhanh", "Ăn mừng những tiến bộ nhỏ dọc đường"] },
+      { "theme": "Chuẩn bị cho mùa thu hoạch", "points": ["Xác định thế nào là kết quả đáng mong", "Giữ sức cho giai đoạn gặt hái phía trước", "Sắp xếp nguồn lực cho bước tiếp theo", "Ghi lại dấu hiệu cho thấy cây đang lớn"] },
+      { "theme": "Nhìn lại công sức đã bỏ ra", "points": ["Tự hỏi điều gì đang hiệu quả", "Ghi ra những việc tốn sức mà ít kết quả", "Cân nhắc nên tiếp tục, điều chỉnh hay dừng", "Hỏi ý kiến người có kinh nghiệm hơn"] },
+      { "theme": "Vun cho điều lâu bền", "points": ["Chọn mục tiêu có giá trị trong nhiều năm", "Đặt thói quen nhỏ mà duy trì được", "Đừng bỏ ngang chỉ vì một mùa kém", "Tin vào sự tích luỹ chậm mà chắc"] }
+    ],
+    "description": "Một người nông dân tựa cằm lên cán cuốc, đứng lặng nhìn bụi cây xanh tốt. Bảy đồng tiền nằm giữa những tán lá như trái chín chờ hái, một đồng nằm dưới chân anh. Gương mặt anh vừa mệt mỏi vừa đăm chiêu.\n\nBảy Tiền là khoảnh khắc dừng tay giữa mùa vụ để nhìn lại. Công sức đã đổ xuống, kết quả bắt đầu hiện ra nhưng chưa đến lúc gặt. Lá bài mời bạn kiên nhẫn, đồng thời trung thực đánh giá xem nên tiếp tục vun xới, thay đổi cách chăm, hay dồn sức sang một mảnh vườn khác.",
+    "pairs": {
+      "reinforce": [{ "id": "p12", "why": "cùng tiến chậm mà chắc từng bước" }, { "id": "m12", "why": "tạm dừng để chờ đúng thời điểm" }],
+      "oppose": [{ "id": "w08", "why": "tốc độ dồn dập thay vì chờ đợi" }, { "id": "c08", "why": "rời bỏ thay vì ở lại vun xới" }]
+    },
+    "upright": {
+      "intro": "Bảy Tiền xuôi nói về sự kiên nhẫn sau một quãng làm việc chăm chỉ. Những gì bạn gieo đang lớn dần, dù chưa đến lúc thu hoạch. Đây là lúc nhìn lại và chuẩn bị cho chặng tiếp theo.",
+      "overview": "Bạn có thể đang ở giữa một hành trình dài, nơi kết quả chưa rõ hẳn. Hãy dừng lại đánh giá những gì đã làm, giữ lại điều đang hiệu quả và mạnh dạn bỏ bớt điều chỉ tốn sức.",
+      "work": "Dự án hoặc sự nghiệp có thể đang ở giai đoạn giữa, chưa thấy thành quả lớn. Hãy đo tiến độ bằng các mốc cụ thể, xin phản hồi định kỳ và tin vào những nỗ lực đều đặn bạn đã bỏ ra.",
+      "love": "Tình cảm cần thời gian để chín. Thay vì đòi hỏi câu trả lời ngay, hãy tiếp tục vun đắp bằng sự quan tâm đều đặn. Người độc thân có thể dành lúc này để hiểu rõ mình thật sự tìm kiếm điều gì.",
+      "money": "Những khoản tích luỹ hay kế hoạch tài chính dài hạn có thể đang lớn chậm. Hãy rà lại xem chúng có còn phù hợp mục tiêu không, và tránh những quyết định vội chỉ vì sốt ruột.",
+      "health": "Thay đổi thói quen sức khoẻ thường cần vài tuần hoặc vài tháng mới thấy rõ. Ghi lại những tiến bộ nhỏ như giấc ngủ sâu hơn, bớt mệt, để giữ động lực, và nghỉ ngơi khi cơ thể cần.",
+      "spirit": "Có một bài học về lòng tin trong việc chờ đợi điều mình đã gieo. Bạn có thể tìm thấy sự bình an khi chấp nhận nhịp chậm của tự nhiên, và trân trọng chính quá trình vun xới chứ không chỉ mùa gặt."
+    },
+    "reversed": {
+      "intro": "Bảy Tiền ngược cho thấy sự sốt ruột hoặc cảm giác công sức chưa được đền đáp. Có thể khoản đầu tư chưa sinh lợi, hoặc bạn đang muốn bỏ ngang trước khi cây kịp ra trái.",
+      "overview": "Bạn dễ thấy nản khi kết quả chưa như mong. Hãy phân biệt giữa một việc cần thêm thời gian và một việc thật sự không còn đáng theo. Câu trả lời trung thực sẽ giúp bạn quyết định nhẹ nhàng hơn.",
+      "work": "Bạn có thể thấy mình làm nhiều mà chẳng tới đâu, hoặc muốn nghỉ giữa chừng. Trước khi quyết định, hãy liệt kê những gì đã đạt được và những gì còn thiếu, rồi điều chỉnh cách làm thay vì bỏ hẳn.",
+      "love": "Có thể bạn đang mệt vì đầu tư cảm xúc mà chưa thấy đáp lại. Hãy nói rõ kỳ vọng của mình, và tự hỏi mối quan hệ này cần thêm thời gian hay đang lặp lại cùng một vòng không lối ra.",
+      "money": "Một khoản đầu tư hoặc kế hoạch tiết kiệm có thể đang chậm hoặc chưa hiệu quả. Đừng hành động vì sốt ruột. Hãy xem lại mục tiêu, tìm thêm thông tin, và cân nhắc kỹ trước khi rút ra hay dồn thêm.",
+      "health": "Bạn có thể nản vì nỗ lực chăm sóc bản thân chưa thấy kết quả rõ. Thử điều chỉnh mục tiêu cho vừa sức, giữ những thói quen đơn giản, và đi khám nếu có dấu hiệu kéo dài khiến bạn lo.",
+      "spirit": "Sự sốt ruột thường đến từ việc đo giá trị bản thân bằng kết quả. Hãy nhớ rằng những gì bạn học được trong lúc vun xới cũng là một mùa gặt, dù không ai nhìn thấy."
+    }
+  }
+]

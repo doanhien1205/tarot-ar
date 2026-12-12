@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-12
+
+### Added
+
+- A library of all 78 cards inside the app: four core keywords, "in action"
+  lists, a description of the card's imagery, related cards, and upright and
+  reversed interpretations across seven areas (introduction, overview, work,
+  love, money, health, spirit). The text is original to this project.
+- "Read the full meaning" from any card you have drawn.
+- The offline reading now quotes the section that matches your question.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added
@@ -41,5 +52,6 @@ First public release.
 - Adaptive performance: picks the faster of GPU and CPU for hand tracking and
   steps render quality down on slow devices.
 
+[1.2.0]: https://github.com/doanhien1205/tarot-ar/compare/v1.0.0...v1.2.0
 [1.1.0]: https://github.com/doanhien1205/tarot-ar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/doanhien1205/tarot-ar/releases/tag/v1.0.0
