@@ -1,7 +1,7 @@
 {
   "name": "huyen-anh-tarot-ar",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "AR tarot in the browser: shuffle, draw and reveal with hand gestures, readings by Claude.",
   "license": "MIT",
   "homepage": "https://doanhien1205.github.io/tarot-ar/",
@@ -23,7 +23,7 @@
   "scripts": {
     "prepare-assets": "node scripts/prepare-assets.mjs",
     "dev": "npm run prepare-assets && vite",
-    "build": "npm run prepare-assets && tsc --noEmit && vite build",
+    "build": "npm run prepare-assets && node scripts/validate-content.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "ios": "npm run build && cap sync ios && cap open ios",
     "ios:run": "npm run build && cap sync ios && cap run ios"

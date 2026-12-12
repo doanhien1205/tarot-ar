@@ -1,0 +1,233 @@
+[
+  {
+    "id": "s08",
+    "keywords": ["Tự trói trong suy nghĩ", "Bế tắc tưởng tượng", "Nỗi sợ bước đi", "Quyền được chọn"],
+    "inAction": [
+      { "theme": "Nhận ra sợi dây do mình buộc", "points": ["Để ý những câu \"mình không thể\" lặp lại trong đầu", "Viết ra điều đang giữ chân mình và xem nó có thật không", "Phân biệt sự thật với kịch bản mình tự dựng", "Thấy rằng nút buộc lỏng hơn mình tưởng"] },
+      { "theme": "Gọi tên bế tắc cho đúng", "points": ["Tách vấn đề lớn thành từng phần nhỏ", "Hỏi một người ngoài cuộc xem họ thấy gì", "Liệt kê ít nhất ba lối đi, kể cả lối vụng về", "Ngừng chờ một giải pháp hoàn hảo mới động đậy"] },
+      { "theme": "Đi qua nỗi sợ từng bước", "points": ["Bước một bước nhỏ dù chưa nhìn rõ đường", "Chấp nhận cảm giác lo mà vẫn làm", "Đặt chân lên chỗ đất mình chắc chắn nhất", "Tự nhắc rằng đứng yên cũng là một lựa chọn"] },
+      { "theme": "Đòi lại quyền được chọn", "points": ["Nói rõ điều mình muốn thay vì điều mình sợ", "Gỡ bỏ một cam kết đã không còn hợp", "Xin giúp đỡ mà không thấy xấu hổ", "Tin rằng mình vẫn có tiếng nói trong đời mình"] }
+    ],
+    "description": "Một người phụ nữ bị bịt mắt, hai tay bị quấn hờ bằng dải vải, đứng giữa tám thanh kiếm cắm xuống nền đất lầy. Các thanh kiếm vây quanh nhưng không khép kín, phía trước vẫn có khoảng trống. Xa phía sau, một lâu đài đứng trên vách đá, như thể nơi chốn an toàn chỉ cách vài bước chân.\n\nTám Kiếm nói về cảm giác bị kẹt mà phần lớn sợi dây lại nằm trong suy nghĩ. Lá bài mời bạn chậm lại, kiểm tra những niềm tin đang khiến mình đứng im, rồi thử nhích một bước. Khi băng mắt được nới ra, lối đi thường hiện rõ hơn bạn tưởng.",
+    "pairs": {
+      "reinforce": [{ "id": "m15", "why": "ràng buộc tưởng chặt nhưng thật ra có thể gỡ" }, { "id": "s02", "why": "băng mắt che đi lựa chọn đang có" }],
+      "oppose": [{ "id": "m07", "why": "làm chủ hướng đi thay vì đứng im" }, { "id": "m00", "why": "tự do bước vào điều chưa biết" }]
+    },
+    "upright": {
+      "intro": "Tám Kiếm xuôi cho thấy bạn đang cảm thấy bị vây hãm, không lối thoát. Nhưng nhìn kỹ, phần lớn vòng vây được dựng từ suy nghĩ, nỗi sợ và những câu chuyện bạn tự kể với mình.",
+      "overview": "Hoàn cảnh có thể khó thật, nhưng cách bạn nhìn nó đang làm mọi thứ nặng thêm. Hãy thử hỏi: điều gì đang thực sự chặn mình, và điều gì chỉ là giả định chưa được kiểm chứng?",
+      "work": "Bạn dễ thấy mình mắc kẹt trong một công việc hay một vai trò, tin rằng không còn chọn lựa nào khác. Thử liệt kê những kỹ năng mình có và một hai lối ra nhỏ, dù chưa hoàn hảo.",
+      "love": "Trong tình cảm, bạn có thể đang im lặng vì sợ làm vỡ điều gì đó, hoặc ở lại vì nghĩ mình không xứng đáng hơn. Nói ra một điều thật lòng thường là bước gỡ dây đầu tiên.",
+      "money": "Nỗi lo tiền bạc dễ khiến bạn tê liệt, không dám nhìn vào con số. Hãy ngồi xuống ghi lại thu chi thật, vì một bức tranh rõ ràng thường bớt đáng sợ hơn những gì mình tưởng tượng.",
+      "health": "Căng thẳng kéo dài có thể biểu hiện qua vai gáy cứng, hơi thở ngắn, giấc ngủ chập chờn. Thử vài phút thở chậm mỗi ngày, vận động nhẹ, và đi khám nếu cơ thể báo động lâu ngày.",
+      "spirit": "Bài học ở đây là nhận ra tâm trí có thể vừa là nhà tù vừa là chìa khoá. Quan sát suy nghĩ như quan sát mây trôi giúp bạn bớt tin vào mọi điều nó nói."
+    },
+    "reversed": {
+      "intro": "Tám Kiếm ngược là lúc dây trói bắt đầu lỏng ra. Bạn bắt đầu nhìn thấy lối thoát, hoặc nhận ra mình đã tự giới hạn mình lâu hơn cần thiết. Quyền chọn đang quay về tay bạn.",
+      "overview": "Sự sáng suốt đang trở lại, dù có thể còn chập chờn. Điều cần làm là biến cái nhìn mới thành một hành động cụ thể, trước khi thói quen cũ kéo bạn về chỗ đứng im.",
+      "work": "Bạn có thể quyết định đổi cách làm, nói chuyện thẳng với cấp trên hoặc tìm hướng đi khác. Hãy chọn một bước rõ ràng trong tuần này, như gửi một lá đơn hay hẹn một cuộc trao đổi.",
+      "love": "Bạn thôi chịu đựng trong im lặng và bắt đầu đặt ra điều mình cần. Nếu nỗi sợ cũ vẫn trỗi dậy, hãy nói với người kia rằng bạn đang tập, thay vì giả vờ mọi thứ đã ổn.",
+      "money": "Bạn sẵn sàng đối mặt với chuyện tiền bạc thay vì né tránh. Lập một kế hoạch đơn giản cho khoản nợ hay khoản chi đang đè nặng, và tìm người có chuyên môn nếu cần.",
+      "health": "Cơ thể có thể thấy nhẹ hơn khi tâm trí bớt căng. Giữ đà đó bằng những thói quen nhỏ: ngủ đủ, ra ngoài trời, nói chuyện với người tin cậy khi nỗi lo quay lại.",
+      "spirit": "Đôi khi lá ngược cũng cảnh báo bạn đang hoảng loạn tìm lối ra mà chưa hiểu mình sợ gì. Hãy dừng lại thở, gọi tên nỗi sợ, rồi mới bước tiếp với cái đầu tỉnh hơn."
+    }
+  },
+  {
+    "id": "s09",
+    "keywords": ["Lo âu", "Mất ngủ", "Nỗi sợ phóng đại", "Dằn vặt bản thân"],
+    "inAction": [
+      { "theme": "Nhìn thẳng vào nỗi lo", "points": ["Viết nỗi lo ra giấy thay vì để nó quay vòng", "Hỏi điều tệ nhất có thật sự sắp xảy ra không", "Chia nỗi lo thành phần làm được và phần không", "Chọn một việc nhỏ có thể làm ngay sáng mai"] },
+      { "theme": "Chăm lại giấc ngủ", "points": ["Tắt màn hình sớm hơn nửa tiếng trước giờ ngủ", "Đặt sổ cạnh giường để ghi điều đang nghĩ", "Dậy uống nước, đi lại vài phút khi trằn trọc", "Giữ giờ thức dậy đều đặn mỗi ngày"] },
+      { "theme": "Thu nhỏ nỗi sợ về kích thước thật", "points": ["Đợi trời sáng rồi mới quyết định chuyện lớn", "Kể nỗi sợ với một người đáng tin", "Tìm bằng chứng ngược với điều mình đang sợ", "Nhớ rằng đêm luôn làm mọi thứ to hơn"] },
+      { "theme": "Thôi tự trừng phạt mình", "points": ["Nói với mình như nói với một người bạn", "Nhận lỗi một lần rồi tìm cách sửa", "Phân biệt trách nhiệm với tự hành hạ", "Tìm trợ giúp chuyên môn nếu lo âu kéo dài"] }
+    ],
+    "description": "Một người ngồi bật dậy trên giường giữa đêm, hai tay ôm lấy mặt. Sau lưng là bức tường tối với chín thanh kiếm xếp ngang, như những ý nghĩ chồng chất. Tấm chăn thêu hoa hồng và các ký hiệu chiêm tinh, thành giường chạm cảnh một người bị đánh gục.\n\nChín Kiếm nói về những đêm trằn trọc khi nỗi lo phình to hơn thực tế. Các thanh kiếm treo trên tường chứ không đâm vào người: phần lớn nỗi đau nằm trong tâm trí. Lá bài mời bạn đối xử dịu dàng với mình, chia sẻ gánh nặng với người khác và đợi ánh sáng ban ngày trước khi kết luận.",
+    "pairs": {
+      "reinforce": [{ "id": "m18", "why": "nỗi sợ vô hình lớn lên trong bóng tối" }, { "id": "s08", "why": "tâm trí tự dựng nên vòng vây" }],
+      "oppose": [{ "id": "s04", "why": "nghỉ ngơi thật sự thay vì trằn trọc" }, { "id": "m17", "why": "hy vọng trong trẻo xua tan đêm dài" }]
+    },
+    "upright": {
+      "intro": "Chín Kiếm xuôi chỉ ra một khoảng thời gian tâm trí không chịu nghỉ. Lo âu, tội lỗi hay nỗi sợ có thể đang lấn át, nhất là về đêm, khi mọi điều đều trông nặng nề hơn.",
+      "overview": "Những gì bạn sợ có thể có một phần thật, nhưng hình dung của bạn đang phóng đại nó. Điều cần nhất lúc này là kéo nỗi lo ra ánh sáng: viết ra, nói ra, rồi nhìn lại khi đã bình tĩnh.",
+      "work": "Bạn dễ thức khuya nghĩ về một sai sót, một hạn chót hay một cuộc họp sắp tới. Hãy ghi những việc cần làm vào danh sách trước khi ngủ để đầu óc không phải gánh hộ.",
+      "love": "Ghen tuông, nghi ngờ hoặc nỗi sợ bị bỏ rơi có thể làm bạn mất ngủ. Trước khi kết luận điều gì, hãy hỏi thẳng một cách nhẹ nhàng, vì đoán mò một mình thường làm vết thương sâu thêm.",
+      "money": "Nỗi lo tiền bạc dễ đeo bám bạn vào ban đêm. Dành một buổi sáng để xem lại con số thật và lên một kế hoạch nhỏ; sự rõ ràng thường làm dịu lo âu hơn mọi lời trấn an.",
+      "health": "Giấc ngủ và thần kinh đang chịu sức ép. Giảm cà phê buổi chiều, giữ giờ ngủ đều, thử thư giãn trước khi lên giường. Nếu mất ngủ hay lo âu kéo dài, hãy tìm gặp bác sĩ hoặc chuyên gia tâm lý.",
+      "spirit": "Bạn có thể đang tự phán xét mình quá khắt khe vì một chuyện cũ. Lòng trắc ẩn với chính mình không phải là bào chữa, mà là điều kiện để bạn đủ sức sửa sai và đi tiếp."
+    },
+    "reversed": {
+      "intro": "Chín Kiếm ngược báo hiệu bình minh đang tới sau một đêm dài. Nỗi lo vẫn còn nhưng bắt đầu giảm sức nặng, nhất là khi bạn chịu nói nó ra hoặc nhìn nó trong ánh sáng.",
+      "overview": "Bạn đang dần nhận ra nhiều điều mình sợ đã không xảy ra như tưởng tượng. Tuy vậy, nếu bạn cố nén lo âu vào trong, nó có thể âm ỉ lâu hơn. Hãy tiếp tục chia sẻ thay vì giấu.",
+      "work": "Áp lực công việc có thể nhẹ đi, hoặc bạn tìm ra cách xử lý điều từng làm mình mất ngủ. Nói chuyện với đồng nghiệp hay cấp trên về khó khăn thường mở ra giải pháp bạn chưa nghĩ tới.",
+      "love": "Một cuộc trò chuyện thẳng thắn có thể gỡ bỏ những nghi ngờ đè nặng lâu nay. Nếu bạn vẫn giữ nỗi đau một mình, thử tìm một thời điểm yên tĩnh để mở lòng với người kia.",
+      "money": "Bạn bắt đầu nhìn rõ hơn tình hình tài chính và thấy nó có thể xoay xở được. Giữ đà bằng một ngân sách đơn giản và hỏi ý kiến người hiểu chuyện thay vì tự lo một mình.",
+      "health": "Giấc ngủ có thể dần cải thiện. Nếu chưa, đừng xem nhẹ: duy trì thói quen ngủ lành mạnh và tìm đến chuyên gia khi lo âu hay mất ngủ đã kéo dài nhiều tuần.",
+      "spirit": "Bạn đang học cách tha thứ cho mình và thôi nhai lại những lỗi lầm cũ. Mỗi lần bắt gặp mình tự dằn vặt, hãy thử đặt tay lên ngực, hít thở và nói một câu tử tế với chính mình."
+    }
+  },
+  {
+    "id": "s10",
+    "keywords": ["Chạm đáy", "Kết thúc đau đớn", "Buông điều đã hết", "Bình minh sau cùng"],
+    "inAction": [
+      { "theme": "Chấp nhận mình đã chạm đáy", "points": ["Thừa nhận chuyện đã thật sự kết thúc", "Ngừng cố cứu điều không còn cứu được", "Cho phép mình mệt và buồn một thời gian", "Thấy rằng từ đây chỉ có thể đi lên"] },
+      { "theme": "Khép lại một chương đau", "points": ["Viết một lá thư chia tay không cần gửi", "Dọn dẹp những vật gợi nhắc chuyện cũ", "Đặt dấu chấm cho một vòng lặp đã quá lâu", "Ghi lại bài học trước khi sang trang"] },
+      { "theme": "Buông vai nạn nhân", "points": ["Nhìn xem mình còn tự đâm thêm nhát nào không", "Thôi kể đi kể lại câu chuyện tổn thương", "Phân biệt nỗi đau thật với kịch tính thêm vào", "Nhận phần trách nhiệm có thể nhận"] },
+      { "theme": "Đón tia sáng đầu tiên", "points": ["Tìm một việc nhỏ khiến mình thấy dễ thở", "Nhận sự giúp đỡ của người thân, bạn bè", "Ngủ một giấc đủ và ăn một bữa tử tế", "Để ý dấu hiệu hồi phục dù còn mờ"] }
+    ],
+    "description": "Một người đàn ông nằm sấp trên mặt đất, mười thanh kiếm cắm dọc lưng, tấm áo choàng đỏ phủ ngang người. Bầu trời phía trên đen kịt, nhưng nơi chân trời là một dải vàng của bình minh, mặt nước phẳng lặng và dãy núi xa. Bàn tay của người nằm vẫn khép thành dấu ban phước.\n\nMười Kiếm là điểm tận cùng của một chu kỳ đau: không thể tệ hơn được nữa. Nhưng chính vì vậy nó cũng là ranh giới. Lá bài mời bạn thôi chống cự với điều đã kết thúc, để nỗi đau được trọn vẹn rồi qua đi, và quay mặt về phía ánh sáng đang lên.",
+    "pairs": {
+      "reinforce": [{ "id": "m13", "why": "kết thúc mở đường cho tái sinh" }, { "id": "m16", "why": "sụp đổ dọn chỗ cho nền móng thật" }],
+      "oppose": [{ "id": "c10", "why": "bình an trọn vẹn và được che chở" }, { "id": "w06", "why": "chiến thắng và được công nhận" }]
+    },
+    "upright": {
+      "intro": "Mười Kiếm xuôi đánh dấu sự kết thúc của một tình huống đã làm bạn kiệt sức. Đau thật, nhưng điều tệ nhất đã đến, và từ điểm đáy này con đường chỉ có thể dẫn lên.",
+      "overview": "Bạn có thể cảm thấy bị phản bội, thất bại hoặc cạn kiệt. Đây không phải lúc gồng thêm, mà là lúc chấp nhận một chương đã khép, để sức lực còn lại dành cho việc hồi phục.",
+      "work": "Một dự án, vị trí hay hướng đi có thể đã đến hồi kết không mong muốn. Thay vì cố níu, hãy ghi lại những gì học được, nghỉ một nhịp, rồi bình tĩnh nhìn những lựa chọn tiếp theo.",
+      "love": "Một mối quan hệ có thể đã đi đến tận cùng, hoặc một tổn thương cũ lên đến đỉnh điểm. Cho phép mình đau và buồn, nhưng đừng để nỗi đau ấy định nghĩa toàn bộ giá trị của bạn.",
+      "money": "Có thể bạn vừa trải qua một tổn thất hoặc nhận ra một khoản đã mất hẳn. Hãy dừng lại để không mất thêm, sắp xếp lại những gì còn, và tìm lời khuyên từ người có chuyên môn.",
+      "health": "Cơ thể và tinh thần có thể đang ở mức cạn kiệt. Ưu tiên nghỉ ngơi, ăn uống đều, nhờ người thân hỗ trợ. Nếu mệt mỏi hay buồn bã kéo dài, hãy đi khám để được giúp đỡ kịp thời.",
+      "spirit": "Có một sự giải thoát lạ lùng khi mọi thứ đã sụp xong: bạn không còn phải sợ nó sụp nữa. Từ đống đổ nát, hãy giữ lại điều quan trọng nhất và để phần còn lại ra đi."
+    },
+    "reversed": {
+      "intro": "Mười Kiếm ngược nói về giai đoạn gượng dậy sau cú ngã lớn. Vết thương vẫn còn, nhưng bạn đang rút từng thanh kiếm ra và bắt đầu đứng lên, chậm mà thật.",
+      "overview": "Bạn đã đi qua điểm tệ nhất, dù đôi khi vẫn quay lại nhìn nó. Hãy cẩn thận với việc níu giữ nỗi đau như một phần bản thân. Mỗi ngày làm một điều nhỏ cho sự hồi phục là đủ.",
+      "work": "Bạn bắt đầu xây lại sau một thất bại hay một lần mất việc. Đừng vội lao vào điều lớn; một công việc tạm ổn định, một kỹ năng mới học thêm có thể là nền tốt cho chặng sau.",
+      "love": "Sau chia tay hoặc tổn thương, trái tim bạn đang dần lành. Nếu thấy mình cứ quay về với người hay chuyện cũ, hãy hỏi điều đó đang chữa lành hay chỉ làm vết thương mở lại.",
+      "money": "Tình hình tài chính có thể bắt đầu ổn định sau giai đoạn khó. Ưu tiên trả bớt nợ, dựng lại một khoản dự phòng nhỏ, và tránh những quyết định liều lĩnh để gỡ lại nhanh.",
+      "health": "Sức lực đang dần trở lại. Đi chậm, tôn trọng nhịp hồi phục của cơ thể, đừng ép mình quay lại cường độ cũ quá sớm. Theo dõi những dấu hiệu bất thường và đi khám khi cần.",
+      "spirit": "Bạn có thể nhìn lại quãng tối vừa qua với một chút bình thản. Hãy ghi lại điều mình đã học được về sức chịu đựng của bản thân; đó là hành trang quý cho những lần sau."
+    }
+  },
+  {
+    "id": "s11",
+    "keywords": ["Tò mò", "Quan sát sắc bén", "Ý tưởng mới", "Lời nói có cân nhắc"],
+    "inAction": [
+      { "theme": "Đặt câu hỏi không ngừng", "points": ["Hỏi \"tại sao\" thêm một lần trước khi chấp nhận", "Đọc về một chủ đề hoàn toàn mới", "Tìm hiểu cách người khác làm cùng một việc", "Ghi lại những câu hỏi chưa có lời giải"] },
+      { "theme": "Quan sát trước khi hành động", "points": ["Lắng nghe nhiều hơn nói trong cuộc họp", "Để ý chi tiết mà người khác bỏ qua", "Kiểm tra thông tin từ hơn một nguồn", "Đọc không khí trước khi lên tiếng"] },
+      { "theme": "Thử nghiệm ý tưởng mới", "points": ["Phác thảo ý tưởng ra giấy ngay khi nó đến", "Thử nhanh một phiên bản nhỏ để xem phản hồi", "Tranh luận vui vẻ để mài sắc suy nghĩ", "Học một kỹ năng giao tiếp hay viết lách"] },
+      { "theme": "Dùng lời nói có trách nhiệm", "points": ["Nghĩ xem lời mình nói sẽ chạm tới ai", "Thôi chuyển tiếp tin đồn chưa kiểm chứng", "Hỏi để hiểu chứ không để bắt lỗi", "Giữ lời hứa nhỏ nhất mình đã nói ra"] }
+    ],
+    "description": "Một người trẻ đứng trên đỉnh đồi lộng gió, hai tay giữ thanh kiếm dựng cao. Mái tóc và áo bay về một phía, mây cuộn trên trời, vài cánh chim chao lượn. Người ấy hơi ngoái đầu lại, ánh mắt cảnh giác như đang dò xét mọi động tĩnh quanh mình.\n\nTiểu Đồng Kiếm là năng lượng của trí óc vừa thức dậy: ham hiểu, ham hỏi, nhạy với thông tin. Lá bài mời bạn giữ sự tò mò ấy, quan sát kỹ trước khi kết luận, và học cách dùng ngôn từ sắc bén như một công cụ để hiểu chứ không phải để làm đau.",
+    "pairs": {
+      "reinforce": [{ "id": "s01", "why": "ý tưởng mới mẻ và tư duy sáng rõ" }, { "id": "p11", "why": "cùng tinh thần ham học của người trẻ" }],
+      "oppose": [{ "id": "c04", "why": "thờ ơ, chẳng buồn tìm hiểu" }, { "id": "m02", "why": "tĩnh lặng lắng nghe thay vì truy hỏi" }]
+    },
+    "upright": {
+      "intro": "Tiểu Đồng Kiếm xuôi mang đến một luồng gió mới cho trí óc. Bạn đang tò mò, nhanh nhạy và sẵn lòng học hỏi, có thể sắp nhận một tin tức hay một ý tưởng đáng để theo đuổi.",
+      "overview": "Đây là lúc tốt để học, nghiên cứu và đặt câu hỏi. Đầu óc bạn sắc bén, nhưng sự sắc bén ấy cần đi cùng kiên nhẫn: quan sát đủ lâu trước khi đưa ra nhận định.",
+      "work": "Bạn có thể được giao một việc cần tìm hiểu, phân tích hoặc giao tiếp nhiều. Hãy đặt câu hỏi thẳng thắn, ghi chép kỹ, và đừng ngại trình bày ý tưởng mới dù mình còn non kinh nghiệm.",
+      "love": "Trong tình cảm, bạn muốn hiểu người kia bằng những cuộc trò chuyện dài và chân thật. Sự tò mò là đáng quý, nhưng hãy hỏi để gần nhau hơn chứ không phải để kiểm tra hay tra hỏi.",
+      "money": "Đây là thời điểm hợp để tìm hiểu về quản lý tài chính, đọc kỹ hợp đồng và so sánh các lựa chọn. Hãy học trước khi quyết định, và cảnh giác với lời mời nghe có vẻ quá hời.",
+      "health": "Bạn có thể hứng thú tìm hiểu về cơ thể và thói quen sống. Hãy chọn nguồn thông tin đáng tin, thử thay đổi từng chút một và quan sát cơ thể phản ứng ra sao.",
+      "spirit": "Tâm trí bạn đang khát khao những góc nhìn mới. Đọc, viết nhật ký hay trò chuyện với người khác quan điểm là cách nuôi dưỡng nó, miễn là bạn chừa chỗ cho sự im lặng."
+    },
+    "reversed": {
+      "intro": "Tiểu Đồng Kiếm ngược cho thấy trí óc nhanh nhưng đang chạy lệch hướng. Bạn có thể nói trước nghĩ sau, tò mò thành soi mói, hoặc có nhiều ý tưởng mà chưa làm được gì.",
+      "overview": "Năng lượng của lá bài vẫn là tò mò và sắc sảo, nhưng thiếu sự chín chắn đi kèm. Trước khi phát ngôn hay hành động, thử đếm đến mười và tự hỏi điều này có cần thiết không.",
+      "work": "Bạn dễ bàn nhiều làm ít, hoặc vướng vào chuyện thị phi nơi công sở. Chọn một ý tưởng để làm tới nơi tới chốn, và giữ khoảng cách với những câu chuyện sau lưng người khác.",
+      "love": "Một lời nói vội hay thói quen kiểm tra điện thoại người kia có thể gây rạn nứt. Nếu đang bất an, hãy nói thẳng cảm giác của mình thay vì âm thầm tìm bằng chứng.",
+      "money": "Cẩn thận với thông tin chưa kiểm chứng và quyết định dựa trên lời đồn. Đọc kỹ từng điều khoản, hỏi lại những chỗ chưa rõ, và đừng chi tiền chỉ vì một tin nghe có vẻ nóng.",
+      "health": "Đầu óc quá tải thông tin có thể làm bạn mệt và khó ngủ. Thử giới hạn thời gian đọc tin tức, ngắt kết nối với màn hình một lúc mỗi ngày, và đi dạo cho đầu óc thoáng hơn.",
+      "spirit": "Bạn có thể đang dùng sự hiểu biết như một tấm khiên để khỏi phải cảm nhận. Hãy thử lắng nghe mà không cần đáp trả ngay; đôi khi không biết cũng là một cách học."
+    }
+  },
+  {
+    "id": "s12",
+    "keywords": ["Hành động nhanh", "Thẳng thắn", "Lao tới mục tiêu", "Quyết tâm không lùi"],
+    "inAction": [
+      { "theme": "Hành động khi thời cơ đến", "points": ["Quyết định trong ngày thay vì để dồn đến tuần sau", "Gửi đi email hay đề xuất đã soạn sẵn", "Bắt tay vào việc khó nhất trước tiên", "Tận dụng lúc đầu óc đang minh mẫn"] },
+      { "theme": "Nói thẳng điều cần nói", "points": ["Nêu rõ quan điểm trong cuộc họp", "Góp ý trực tiếp nhưng không xúc phạm", "Thôi vòng vo khi người khác cần câu trả lời", "Bảo vệ người yếu thế bằng lý lẽ rõ ràng"] },
+      { "theme": "Dồn sức vào một mục tiêu", "points": ["Gạch bớt những việc làm mình phân tán", "Đặt một hạn chót cụ thể và giữ đúng", "Đi thẳng tới điều mình muốn", "Đo tiến độ bằng việc đã xong"] },
+      { "theme": "Giữ quyết tâm nhưng nhìn đường", "points": ["Dừng lại kiểm tra hướng đi sau mỗi chặng", "Lắng nghe ý kiến trái chiều trước khi lao tiếp", "Chuẩn bị phương án dự phòng", "Nghĩ tới người bị cuốn theo tốc độ của mình"] }
+    ],
+    "description": "Một kỵ sĩ mặc giáp phi ngựa trắng lao như gió, thanh kiếm giơ cao về phía trước. Con ngựa phóng hết sức, bờm và đuôi tung bay. Cây cối hai bên bị gió quật nghiêng, mây trên trời bị xé thành từng mảng, chim bay tán loạn.\n\nKỵ Sĩ Kiếm là năng lượng của một quyết định đã chín và cần được thực hiện ngay. Lá bài mời bạn dũng cảm nói thẳng, hành động dứt khoát, nhưng cũng nhắc rằng tốc độ cần đi cùng tầm nhìn: lao đi nhanh là tốt, khi bạn vẫn biết mình đang đi đâu.",
+    "pairs": {
+      "reinforce": [{ "id": "w08", "why": "tốc độ và mọi thứ vào guồng" }, { "id": "m07", "why": "quyết tâm lao về phía mục tiêu" }],
+      "oppose": [{ "id": "s04", "why": "dừng lại nghỉ ngơi và tĩnh tâm" }, { "id": "p12", "why": "tiến chậm mà chắc từng bước" }]
+    },
+    "upright": {
+      "intro": "Kỵ Sĩ Kiếm xuôi mang tới sức đẩy mạnh mẽ của trí óc và ý chí. Bạn biết mình muốn gì, và sẵn sàng lao tới bất chấp trở ngại. Mọi việc có thể diễn ra rất nhanh.",
+      "overview": "Đây là lúc hành động, không phải lúc chần chừ. Sự thẳng thắn và quyết đoán của bạn có thể mở được những cánh cửa lâu nay đóng chặt, miễn là bạn không quên nhìn người bên cạnh.",
+      "work": "Một dự án cần người dám đứng ra đẩy nhanh, và bạn có thể là người đó. Hãy trình bày ý tưởng rõ ràng, chốt quyết định nhanh, nhưng dành chút thời gian kiểm tra những chi tiết quan trọng.",
+      "love": "Bạn có thể bày tỏ tình cảm một cách thẳng thắn, hoặc gặp một người đến nhanh và cuốn hút. Sự rõ ràng là điều tốt, nhưng hãy để người kia có thời gian theo kịp nhịp của bạn.",
+      "money": "Có thể có những quyết định tài chính cần làm nhanh. Hãy hành động dứt khoát với những gì đã cân nhắc kỹ, và tránh để cảm giác gấp gáp đẩy mình vào những khoản chi bốc đồng.",
+      "health": "Năng lượng dồi dào giúp bạn bắt đầu một thói quen vận động mới. Khởi động kỹ, tăng cường độ từ từ, và đừng bỏ qua nghỉ ngơi chỉ vì đang thấy khoẻ.",
+      "spirit": "Tâm trí bạn đang sáng và có định hướng. Hãy dùng sức mạnh ấy để bảo vệ sự thật và những gì mình tin, đồng thời giữ một khoảng lặng nhỏ mỗi ngày để không bị chính tốc độ cuốn đi."
+    },
+    "reversed": {
+      "intro": "Kỵ Sĩ Kiếm ngược cho thấy tốc độ đã vượt khỏi tầm kiểm soát. Bạn có thể hành động hấp tấp, nói năng gay gắt, hoặc lao đi mà chưa rõ mình đang nhắm tới đâu.",
+      "overview": "Năng lượng mạnh mẽ vẫn còn, nhưng đang tản mát hoặc va vào người khác. Hãy ghìm cương một chút: xác định lại mục tiêu, lên kế hoạch ngắn gọn, rồi mới thúc ngựa đi tiếp.",
+      "work": "Một quyết định vội có thể gây rắc rối, hoặc cách nói quá thẳng làm đồng nghiệp tổn thương. Trước khi gửi đi một tin nhắn hay email quan trọng, hãy đợi vài tiếng rồi đọc lại.",
+      "love": "Trong tình cảm, sự nóng nảy hoặc thói quen áp đặt có thể đẩy người kia ra xa. Hãy lắng nghe nhiều hơn, và thừa nhận khi mình đã nói điều chưa đúng lúc.",
+      "money": "Chi tiêu hay cam kết tài chính vội vàng dễ khiến bạn hối tiếc. Đặt cho mình quy tắc chờ ít nhất một ngày trước những khoản lớn, và tham khảo ý kiến người bình tĩnh hơn.",
+      "health": "Vội vàng dễ dẫn đến chấn thương hoặc kiệt sức. Chậm lại khi vận động, chú ý tư thế, ngủ đủ giấc. Nếu đau nhức kéo dài, đừng cố chịu mà hãy đi khám.",
+      "spirit": "Bạn có thể đang dùng sự bận rộn và tốc độ để né tránh cảm xúc. Hãy tự hỏi mình đang chạy tới điều gì, hay đang chạy khỏi điều gì, rồi cho mình ngồi yên một lúc."
+    }
+  },
+  {
+    "id": "s13",
+    "keywords": ["Minh mẫn", "Ranh giới rõ ràng", "Trung thực", "Độc lập từ trải nghiệm"],
+    "inAction": [
+      { "theme": "Nhìn sự việc bằng đầu óc tỉnh táo", "points": ["Tách cảm xúc khỏi dữ kiện khi phân tích", "Đặt câu hỏi thẳng vào trọng tâm vấn đề", "Ra quyết định dựa trên điều mình biết chắc", "Không để lời khen hay chê làm lệch phán đoán"] },
+      { "theme": "Vạch ranh giới rõ ràng", "points": ["Nói \"không\" mà không cần giải thích dài dòng", "Nêu rõ điều mình chấp nhận và không chấp nhận", "Rời khỏi cuộc trò chuyện thiếu tôn trọng", "Bảo vệ thời gian và sức lực của mình"] },
+      { "theme": "Nói thật một cách tử tế", "points": ["Góp ý thẳng nhưng chọn lời cẩn thận", "Thừa nhận điều mình chưa biết", "Không tô vẽ sự thật để làm vừa lòng ai", "Giữ lời hứa đã nói ra"] },
+      { "theme": "Biến nỗi đau thành hiểu biết", "points": ["Nhìn lại một tổn thương cũ để rút ra bài học", "Dùng trải nghiệm của mình để giúp người khác", "Tự đứng vững mà không cần ai xác nhận", "Giữ trái tim mở dù đã từng bị tổn thương"] }
+    ],
+    "description": "Một nữ hoàng ngồi nghiêng trên ngai đá, tay phải dựng thanh kiếm thẳng đứng, tay trái đưa ra phía trước như mời hoặc như chặn lại. Vương miện và thành ngai chạm hình những cánh bướm, có cả đầu một thiên thần nhỏ. Mây vần vũ phía dưới, trên cao chỉ có một cánh chim lẻ.\n\nNữ Hoàng Kiếm là trí tuệ đã đi qua mất mát và trở nên trong suốt. Bà nhìn thẳng, nói thật và không để mình bị dắt mũi. Lá bài mời bạn giữ đầu óc tỉnh táo, đặt ranh giới rõ ràng, và nói sự thật bằng cả sự sắc bén lẫn lòng tử tế.",
+    "pairs": {
+      "reinforce": [{ "id": "m11", "why": "sự thật và phán đoán công bằng" }, { "id": "s14", "why": "tư duy mạch lạc và công tâm" }],
+      "oppose": [{ "id": "c13", "why": "ôm cảm xúc thay vì nhìn bằng lý trí" }, { "id": "c07", "why": "mơ hồ giữa những ảo ảnh hấp dẫn" }]
+    },
+    "upright": {
+      "intro": "Nữ Hoàng Kiếm xuôi đại diện cho sự minh mẫn và trung thực đã được tôi luyện qua trải nghiệm. Bạn nhìn rõ vấn đề, biết mình cần gì, và đủ vững để nói ra điều đó.",
+      "overview": "Đây là lúc dùng lý trí để dẫn đường. Hãy nhìn sự việc như nó đang là, không thêm không bớt, và đặt ranh giới với những gì làm bạn hao tổn. Sự rõ ràng là món quà bạn trao cho cả mình lẫn người khác.",
+      "work": "Bạn có thể được tin tưởng vì cách làm việc rành mạch và công bằng. Hãy góp ý thẳng thắn, viết rõ yêu cầu, và đừng ngại từ chối những việc nằm ngoài trách nhiệm hay khả năng của mình.",
+      "love": "Bạn cần một mối quan hệ dựa trên sự thật và tôn trọng. Hãy nói rõ điều mình mong đợi, lắng nghe mà không vội phán xét, và đừng hạ thấp tiêu chuẩn chỉ vì sợ cô đơn.",
+      "money": "Đây là thời điểm hợp để rà soát chi tiêu một cách khách quan, cắt bớt khoản không cần thiết và đọc kỹ giấy tờ. Quyết định dựa trên con số rõ ràng sẽ giúp bạn vững vàng hơn.",
+      "health": "Hãy lắng nghe cơ thể một cách trung thực, không phớt lờ cũng không lo quá mức. Đặt ranh giới cho thời gian làm việc, giữ giấc ngủ, và đi khám khi có dấu hiệu kéo dài.",
+      "spirit": "Bạn đang học cách biến những mất mát cũ thành sự thấu suốt. Viết nhật ký hoặc ngồi tĩnh lặng giúp bạn phân biệt điều mình thật sự nghĩ với điều người khác áp lên mình."
+    },
+    "reversed": {
+      "intro": "Nữ Hoàng Kiếm ngược cho thấy sự sắc bén có thể đang biến thành lạnh lùng hoặc cay nghiệt. Nỗi đau cũ chưa lành có thể đang ảnh hưởng đến cách bạn nhìn và đối xử với người khác.",
+      "overview": "Bạn vẫn sáng suốt, nhưng có lẽ đang dùng lý trí như một bức tường để khỏi bị tổn thương. Hãy để ý khi lời nói của mình trở nên chua chát, và tự hỏi điều gì đang thật sự làm mình đau.",
+      "work": "Bạn dễ phê bình người khác quá gay gắt hoặc tự cô lập mình trong nhóm. Thử bắt đầu góp ý bằng một điều người kia đã làm tốt, rồi mới chỉ ra điều cần sửa.",
+      "love": "Những vết thương từ mối quan hệ cũ có thể khiến bạn nghi ngờ hoặc đóng cửa trái tim. Hãy thử nói với người kia về nỗi sợ ấy, thay vì để nó biến thành những lời lạnh lùng.",
+      "money": "Bạn có thể quá cứng nhắc hoặc quá nghi ngờ trong chuyện tiền bạc, khiến các mối quan hệ căng thẳng. Giữ nguyên tắc là tốt, nhưng hãy rõ ràng mà vẫn mềm mỏng khi bàn bạc.",
+      "health": "Căng thẳng dồn nén có thể biểu hiện qua đau đầu, mỏi cổ hay khó ngủ. Hãy tìm cách giải toả cảm xúc như vận động, viết lách, hoặc trò chuyện với người bạn tin tưởng.",
+      "spirit": "Đây là lời mời chữa lành những gì đã làm bạn khép lại. Sự minh mẫn thật sự không đến từ việc gạt bỏ cảm xúc, mà từ việc nhìn thẳng vào nó với lòng trắc ẩn."
+    }
+  },
+  {
+    "id": "s14",
+    "keywords": ["Trí tuệ", "Công tâm", "Tư duy mạch lạc", "Quyền hạn có trách nhiệm"],
+    "inAction": [
+      { "theme": "Dùng trí tuệ để dẫn đường", "points": ["Thu thập đủ dữ kiện trước khi kết luận", "Tham khảo người có chuyên môn khi cần", "Nghĩ về hệ quả dài hạn của quyết định", "Học hỏi từ những sai lầm đã qua"] },
+      { "theme": "Phán xét một cách công tâm", "points": ["Nghe cả hai phía trước khi đưa ra ý kiến", "Đặt lợi ích cá nhân sang một bên", "Áp dụng cùng một tiêu chuẩn cho mọi người", "Thừa nhận khi mình sai"] },
+      { "theme": "Tư duy và trình bày mạch lạc", "points": ["Sắp xếp ý tưởng theo trình tự rõ ràng", "Viết ra lập luận để kiểm tra lỗ hổng", "Nói ngắn gọn, đi thẳng vào vấn đề", "Giải thích lý do đằng sau mỗi quyết định"] },
+      { "theme": "Giữ quyền hạn đi cùng trách nhiệm", "points": ["Dùng vị trí của mình để bảo vệ lẽ phải", "Đặt ra quy tắc rõ và giữ đúng", "Lắng nghe người chịu ảnh hưởng từ quyết định", "Nhận trách nhiệm về kết quả cuối cùng"] }
+    ],
+    "description": "Một vị vua ngồi thẳng trên ngai, mặt nhìn trực diện người xem, tay phải cầm thanh kiếm dựng đứng hơi nghiêng. Ông mặc áo choàng xanh, thành ngai chạm hình bướm và trăng lưỡi liềm. Phía sau là bầu trời nhiều mây, hàng cây thấp và vài cánh chim bay cao.\n\nVua Kiếm là trí tuệ đã trưởng thành, biết đặt lý lẽ và sự công bằng lên trên cảm xúc nhất thời. Lá bài mời bạn suy nghĩ rõ ràng, quyết định dựa trên sự thật, và dùng tiếng nói của mình một cách có trách nhiệm, nhất là khi người khác đang trông vào bạn.",
+    "pairs": {
+      "reinforce": [{ "id": "m11", "why": "công bằng và trách nhiệm trong phán xét" }, { "id": "m04", "why": "cấu trúc và quyền chủ động vững vàng" }],
+      "oppose": [{ "id": "c14", "why": "dẫn dắt bằng cảm xúc thay vì lý lẽ" }, { "id": "w12", "why": "bốc đồng đi trước suy xét" }]
+    },
+    "upright": {
+      "intro": "Vua Kiếm xuôi đại diện cho trí tuệ trưởng thành và khả năng phán đoán công bằng. Bạn đang ở vị trí có thể nhìn xa, nghĩ rõ và đưa ra những quyết định mà người khác tin cậy.",
+      "overview": "Đây là lúc dùng lý trí để giải quyết vấn đề. Hãy thu thập thông tin đầy đủ, cân nhắc các góc nhìn và quyết định dựa trên nguyên tắc, kể cả khi lựa chọn đó không làm ai cũng hài lòng.",
+      "work": "Bạn có thể được giao vai trò cố vấn, quản lý hoặc người đưa ra quyết định cuối cùng. Hãy trình bày rõ ràng, giải thích lý do, và giữ chuẩn mực công bằng với mọi người trong nhóm.",
+      "love": "Trong tình cảm, bạn coi trọng sự trung thực và những cuộc trò chuyện thẳng thắn. Hãy nhớ rằng người kia không chỉ cần lý lẽ đúng, mà còn cần được lắng nghe và thấu hiểu.",
+      "money": "Thời điểm thuận lợi để lập kế hoạch tài chính dài hạn một cách bài bản. Đọc kỹ hợp đồng, tham khảo người có chuyên môn, và quyết định dựa trên con số chứ không dựa trên cảm hứng.",
+      "health": "Hãy tiếp cận sức khoẻ một cách có hệ thống: theo dõi giấc ngủ, ăn uống, vận động và đi khám định kỳ. Lắng nghe lời khuyên chuyên môn và kiên trì với thói quen đã chọn.",
+      "spirit": "Sự bình an của bạn đến từ việc sống đúng với nguyên tắc mình tin. Hãy dành thời gian suy ngẫm về những giá trị cốt lõi, để trí tuệ luôn đi cùng sự khiêm tốn."
+    },
+    "reversed": {
+      "intro": "Vua Kiếm ngược cho thấy trí tuệ và quyền lực có thể đang bị dùng sai cách. Bạn hoặc người xung quanh có thể trở nên áp đặt, lạnh lùng hoặc lấy lý lẽ để che đậy sự kiểm soát.",
+      "overview": "Lý trí vẫn mạnh nhưng đang lấn át lòng người. Hãy tự hỏi mình đang dùng sự hiểu biết để phục vụ lẽ phải hay để thắng thế. Một chút mềm mỏng có thể làm lời nói của bạn có sức nặng hơn.",
+      "work": "Bạn có thể gặp một người cấp trên độc đoán, hoặc chính mình đang quá cứng nhắc với người khác. Hãy lắng nghe ý kiến trái chiều và giải thích rõ thay vì chỉ ra lệnh.",
+      "love": "Bạn dễ phân tích quá nhiều mà quên cảm nhận, hoặc dùng lý lẽ để thắng trong mọi cuộc cãi vã. Thử nói ra cảm xúc của mình bằng những câu đơn giản và để người kia được nói hết.",
+      "money": "Cẩn thận với những quyết định tài chính dựa trên sự tự tin quá mức hoặc lời khuyên từ người có lợi ích riêng. Hãy kiểm tra lại thông tin và giữ mọi giao dịch minh bạch.",
+      "health": "Đầu óc làm việc quá mức có thể khiến bạn căng thẳng và mất ngủ. Hãy cho mình những khoảng nghỉ thật sự, vận động nhẹ nhàng, và đi khám nếu triệu chứng kéo dài.",
+      "spirit": "Đây là lúc nhận ra rằng hiểu biết không đồng nghĩa với sự khôn ngoan. Hãy thử đặt lý trí xuống một chút, mở lòng với người khác và chấp nhận rằng mình không phải lúc nào cũng đúng."
+    }
+  }
+]

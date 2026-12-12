@@ -11,6 +11,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { SUIT_THEME, type Drawn, type Spread, type Suit } from "./cards";
+import { SECTIONS, topicOf, type CardContent } from "./library";
 
 export type Provider = "anthropic" | "bedrock" | "gemini";
 
@@ -335,7 +336,13 @@ async function streamGemini(history: Turn[], onText: (full: string) => void, sig
 
 // ---- offline reading -----------------------------------------------------
 
-export function offlineReading(question: string, drawn: Drawn[]): string {
+/**
+ * @param library  the long-form card meanings, when they could be loaded; the
+ *                 reading then quotes the section that matches the question.
+ */
+export function offlineReading(question: string, drawn: Drawn[], library?: Map<string, CardContent> | null): string {
+  const topic = topicOf(question);
+  const topicName = SECTIONS.find(([k]) => k === topic)![1].toLowerCase();
   const out: string[] = [];
   out.push(
     question.trim()
@@ -349,6 +356,8 @@ export function offlineReading(question: string, drawn: Drawn[]): string {
       ? `Ở vị trí nói về ${d.position.hint}, ${c.vi} xuất hiện ngược: năng lượng của lá đang bị nghẽn hoặc quay vào trong.`
       : `Ở vị trí nói về ${d.position.hint}, ${c.vi} xuất hiện xuôi.`;
     out.push(`${frame} Lá này nói về **${d.reversed ? c.rev : c.up}**.`);
+    const side = library?.get(c.id)?.[d.reversed ? "reversed" : "upright"];
+    if (side) out.push(topic === "overview" ? side.overview : `${side.overview} Về ${topicName}: ${side[topic].charAt(0).toLowerCase()}${side[topic].slice(1)}`);
   }
 
   if (drawn.length > 1) {

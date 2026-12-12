@@ -12,7 +12,8 @@ import { Camera } from "./camera";
 import { CARDS, SPREADS, type Drawn, type Spread } from "./cards";
 import { Fx } from "./fx";
 import { HandTracker, type HandState } from "./hands";
-import { cloudConfigured, initHub, openHub, openPublish } from "./hub";
+import { cloudConfigured, initHub, openCard, openHub, openPublish } from "./hub";
+import { loadLibrary } from "./library";
 import { journal, newId, type SavedReading } from "./journal";
 import { renderTranscript } from "./md";
 import { saveReading as saveToCloud } from "./cloud";
@@ -268,6 +269,11 @@ function showFocus(slot: number) {
   cap.querySelector(".en")!.textContent = `${d.position.label} · ${d.card.en}`;
   cap.querySelector("h3")!.textContent = d.card.vi + (d.reversed ? " · ngược" : "");
   cap.querySelector("p")!.textContent = d.reversed ? d.card.rev : d.card.up;
+  const more = document.createElement("button");
+  more.className = "link-btn";
+  more.textContent = "Đọc ý nghĩa đầy đủ";
+  more.onclick = () => openCard(d.card.id, d.reversed);
+  cap.append(more);
   cap.style.top = `${table.focusBox().bottom + 16}px`;
   cap.hidden = false;
 }
@@ -303,7 +309,9 @@ async function runOffline(reason?: string) {
   notice.hidden = false;
   abort = new AbortController();
   const mine = run;
-  await typeOut(offlineReading(question, table.drawn), abort.signal);
+  const library = await loadLibrary().catch(() => null);
+  if (mine !== run) return;
+  await typeOut(offlineReading(question, table.drawn, library), abort.signal);
   if (mine === run) persist("offline");
 }
 
@@ -421,6 +429,7 @@ $("btn-video").onclick = async () => {
 };
 $("btn-publish").onclick = () => current && current.reading && openPublish(current);
 $("btn-hub").onclick = () => openHub();
+$("btn-learn").onclick = () => openHub("library");
 initHub({ toast });
 $("record-row").hidden = !Recorder.supported;
 $<HTMLInputElement>("opt-record").checked = prefs.record;

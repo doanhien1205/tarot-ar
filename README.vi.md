@@ -41,6 +41,12 @@ Mở ⚙︎ Cài đặt, chọn "Ai luận giải" rồi dán key của bạn. K
 
 Không có key thì app viết bản luận giải ngoại tuyến. Muốn khách vào trang không cần key thì deploy proxy trong `worker/` (xem ghi chú đầu file `worker/index.js`). Đừng bao giờ đưa key vào repo hay vào bản build công khai.
 
+## Thư viện 78 lá bài
+
+Bấm "Học ý nghĩa 78 lá bài" ở màn hình đầu, hoặc mở sổ bài → tab "78 lá bài". Mỗi lá có 4 từ khoá cốt lõi, mục "Trong hành động", mô tả hình ảnh trên lá, các lá liên quan, và diễn giải xuôi/ngược theo 7 mục: Dẫn nhập, Tổng quan, Công việc, Tình yêu, Tài chính, Sức khỏe, Tinh thần. Khi phóng to một lá vừa rút, bấm "Đọc ý nghĩa đầy đủ" để mở đúng lá đó.
+
+Nội dung nằm trong `src/content/*.json`, được viết riêng cho dự án này và đi kèm app nên đọc được cả khi không có mạng. Sửa nội dung xong chạy `node scripts/validate-content.mjs` để kiểm tra cấu trúc và độ dài.
+
 ## Quay video, nhật ký và cộng đồng
 
 - **Quay video:** tick "Quay video lần trải bài này" ở màn hình đầu. Video được dựng ngay trên máy (camera, lá bài, nhãn, câu hỏi) và chỉ nằm trên máy bạn; bấm "Lưu video" để lưu hoặc chia sẻ qua bảng chia sẻ của hệ thống.

@@ -5,9 +5,10 @@
 import { CARDS, cardImage, SPREADS } from "./cards";
 import * as cloud from "./cloud";
 import { journal, type SavedReading } from "./journal";
+import { loadLibrary, SECTIONS, type CardContent } from "./library";
 import { excerpt, renderTranscript } from "./md";
 
-type Tab = "journal" | "community";
+type Tab = "journal" | "community" | "library";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const SESSION_FLAG = "huyen-anh.signed-in";
@@ -147,9 +148,156 @@ function entry(r: SavedReading, extras: { author?: cloud.Post["author"]; actions
   return item;
 }
 
+// ---- the 78-card library ------------------------------------------------------
+
+const GROUPS: [string, string, (id: string) => boolean][] = [
+  ["all", "Tất cả", () => true],
+  ["m", "Ẩn Chính", (id) => id[0] === "m"],
+  ["c", "Cốc", (id) => id[0] === "c"],
+  ["s", "Kiếm", (id) => id[0] === "s"],
+  ["w", "Gậy", (id) => id[0] === "w"],
+  ["p", "Tiền", (id) => id[0] === "p"],
+];
+let group = "all";
+let openCardId: string | null = null;
+let openReversed = false;
+
+function cardThumb(id: string, onClick: () => void, caption = true) {
+  const card = cardById.get(id)!;
+  const b = el("button", "lib-card");
+  const img = el("img");
+  img.src = cardImage(card);
+  img.alt = "";
+  img.loading = "lazy";
+  b.append(img);
+  if (caption) b.append(el("span", "", card.vi));
+  b.title = `${card.vi} · ${card.en}`;
+  b.onclick = onClick;
+  return b;
+}
+
+function renderGrid(list: HTMLElement) {
+  list.replaceChildren();
+  const chips = el("div", "chips");
+  for (const [key, label] of GROUPS) {
+    const c = el("button", "chip", label);
+    c.setAttribute("aria-pressed", String(key === group));
+    c.onclick = () => {
+      group = key;
+      renderGrid(list);
+    };
+    chips.append(c);
+  }
+  const grid = el("div", "lib-grid");
+  const match = GROUPS.find(([k]) => k === group)![2];
+  for (const card of CARDS) if (match(card.id)) grid.append(cardThumb(card.id, () => showCard(card.id, false)));
+  list.append(chips, grid);
+  list.scrollTop = 0;
+}
+
+function renderCard(list: HTMLElement, content: CardContent | undefined) {
+  const card = cardById.get(openCardId!)!;
+  list.replaceChildren();
+  const back = el("button", "link-btn", "← 78 lá bài");
+  back.onclick = () => {
+    openCardId = null;
+    renderGrid(list);
+  };
+
+  const head = el("div", "lib-head");
+  const img = el("img", openReversed ? "reversed" : "");
+  img.src = cardImage(card);
+  img.alt = card.vi;
+  const info = el("div", "lib-info");
+  info.append(el("div", "entry-meta", card.en), el("h3", "", card.vi));
+  const kw = el("div", "chips");
+  for (const k of content?.keywords ?? []) kw.append(el("span", "chip static", k));
+  const toggle = el("div", "seg");
+  for (const [rev, label] of [[false, "Xuôi"], [true, "Ngược"]] as const) {
+    const b = el("button", "", label);
+    b.setAttribute("aria-pressed", String(rev === openReversed));
+    b.onclick = () => {
+      openReversed = rev;
+      renderCard(list, content);
+    };
+    toggle.append(b);
+  }
+  info.append(kw, toggle);
+  head.append(img, info);
+  list.append(back, head);
+
+  if (!content) {
+    list.append(el("p", "hub-empty", "Chưa tải được nội dung của lá này. Kiểm tra mạng rồi mở lại nhé."), el("p", "entry-body", `Từ khoá ${openReversed ? "ngược" : "xuôi"}: ${openReversed ? card.rev : card.up}.`));
+    return;
+  }
+  const side = content[openReversed ? "reversed" : "upright"];
+  const reading = el("section", "lib-section");
+  reading.append(el("h4", "", `Diễn giải ${openReversed ? "ngược" : "xuôi"}`));
+  for (const [key, label] of SECTIONS) {
+    const p = el("p");
+    p.append(el("b", "", `${label}: `), side[key]);
+    reading.append(p);
+  }
+
+  const action = el("section", "lib-section");
+  action.append(el("h4", "", "Trong hành động"));
+  const cols = el("div", "lib-actions");
+  for (const g of content.inAction) {
+    const box = el("div");
+    box.append(el("b", "", g.theme));
+    const ul = el("ul");
+    for (const pt of g.points) ul.append(el("li", "", pt));
+    box.append(ul);
+    cols.append(box);
+  }
+  action.append(cols);
+
+  const desc = el("section", "lib-section");
+  desc.append(el("h4", "", "Mô tả chi tiết"));
+  for (const para of content.description.split(/\n\n/)) desc.append(el("p", "", para));
+
+  const pairs = el("section", "lib-section");
+  pairs.append(el("h4", "", "Các lá liên quan"));
+  for (const [kind, label] of [["reinforce", "Cùng hướng"], ["oppose", "Đối nghịch"]] as const) {
+    const row = el("div", "lib-pairs");
+    row.append(el("b", "", label));
+    for (const p of content.pairs[kind]) {
+      const other = cardById.get(p.id);
+      if (!other) continue;
+      const item = el("div", "lib-pair");
+      const text = el("span");
+      text.append(el("b", "", other.vi), `: ${p.why}`);
+      item.append(cardThumb(p.id, () => showCard(p.id, false), false), text);
+      row.append(item);
+    }
+    pairs.append(row);
+  }
+  list.append(reading, action, desc, pairs);
+  list.scrollTop = 0;
+}
+
+async function showCard(id: string, reversed: boolean) {
+  openCardId = id;
+  openReversed = reversed;
+  const mine = ++token;
+  const list = $("hub-list");
+  const lib = await loadLibrary().catch(() => null);
+  if (mine === token) renderCard(list, lib?.get(id));
+}
+
+/** Open the library straight at one card, e.g. from a card the user just drew. */
+export function openCard(id: string, reversed: boolean) {
+  openHub("library");
+  void showCard(id, reversed);
+}
+
 async function renderList() {
   const mine = ++token;
   const list = $("hub-list");
+  if (tab === "library") {
+    if (openCardId) return void showCard(openCardId, openReversed);
+    return renderGrid(list);
+  }
   list.replaceChildren(el("p", "hub-empty", "Đang mở sổ…"));
   const account = cloud.currentAccount();
 
@@ -227,7 +375,8 @@ export function openHub(t: Tab = "journal") {
   renderAccount();
   const hub = $<HTMLDialogElement>("hub");
   if (!hub.open) hub.showModal();
-  setTab(cloud.cloudConfigured ? t : "journal");
+  if (t === "library" && tab !== "library") openCardId = null;
+  setTab(t === "community" && !cloud.cloudConfigured ? "journal" : t);
 }
 
 // ---- publish ---------------------------------------------------------------
@@ -275,7 +424,7 @@ async function confirmPublish() {
 export function initHub(opts: { toast: (msg: string, ms?: number) => void }) {
   toast = opts.toast;
   document.querySelectorAll<HTMLElement>("#hub .tabs button").forEach((b) => (b.onclick = () => setTab(b.dataset.tab as Tab)));
-  ($("hub-tabs") as HTMLElement).hidden = !cloud.cloudConfigured;
+  document.querySelector<HTMLElement>('#hub .tabs [data-tab="community"]')!.hidden = !cloud.cloudConfigured;
   $("hub-close").onclick = () => $<HTMLDialogElement>("hub").close();
   $("publish-cancel").onclick = () => $<HTMLDialogElement>("publish").close();
   $("publish-go").onclick = () => void confirmPublish();

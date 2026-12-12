@@ -79,6 +79,7 @@ Your hand is drawn as a golden constellation, and it carries a light: the foil o
 - **True 3D table** — Three.js scene with PBR gold, soft shadows, drifting dust and a light that follows your hand.
 - **AI readings, your choice of model** — Claude, any Amazon Bedrock chat model (GLM, Mistral, …) or Gemini; streamed, grounded in the cards you drew, with follow-up questions.
 - **Works without anything** — no camera, no key, no hands: touch, mouse and keyboard (`←` `→` `Enter`) cover every step, with an offline reading as fallback.
+- **A 78-card library** — every card with keywords, "in action" lists, a description, related cards, and upright and reversed readings for work, love, money, health and spirit. Original Vietnamese text, bundled with the app.
 - **Record and share** — optionally film the whole ritual to a video on your device, then save it or send it through the system share sheet.
 - **Journal** — every reading is kept in the browser, with no account and no network.
 - **Community** — sign in with Google to keep your journal across devices and post a reading to a public feed.
@@ -167,6 +168,7 @@ flowchart LR
 | [`src/hands.ts`](src/hands.ts) | Hand tracking → cursor, pinch, palm, speed |
 | [`src/reading.ts`](src/reading.ts) | Streaming from Claude, Bedrock or Gemini, and the offline reading |
 | [`src/cards.ts`](src/cards.ts) | Card names, keywords and spreads |
+| [`src/library.ts`](src/library.ts) · [`src/content/`](src/content/) | The 78-card library and its text (checked by `scripts/validate-content.mjs`) |
 | [`src/recorder.ts`](src/recorder.ts) | Composites camera, WebGL and labels into a video |
 | [`src/journal.ts`](src/journal.ts) · [`src/cloud.ts`](src/cloud.ts) | Local journal; Firebase accounts, cloud journal and feed |
 | [`src/hub.ts`](src/hub.ts) | Journal and community panel, publish dialog |
