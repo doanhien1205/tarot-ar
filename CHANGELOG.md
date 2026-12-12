@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-12
+
+### Added
+
+- Bedrock: paste a key and the app finds the models that key can really run
+  (a one-token request per model), then offers them in a list grouped by
+  vendor with the best one preselected. Results are cached for a day.
+- After a reading, a bar shows where it was saved and offers Google sign-in
+  right there; once signed in it confirms the cloud save and offers to post
+  to the community.
+
+### Fixed
+
+- Google sign-in did nothing on mobile browsers: the popup was opened after
+  the SDK had loaded, so it was blocked. The SDK is now preloaded and the
+  popup opens directly from the click. The redirect fallback, which cannot
+  work across domains, is gone; a blocked popup now says so.
+- Messages shown while a dialog was open were hidden behind it.
+
 ## [1.2.0] - 2026-12-12
 
 ### Added
@@ -52,6 +71,7 @@ First public release.
 - Adaptive performance: picks the faster of GPU and CPU for hand tracking and
   steps render quality down on slow devices.
 
+[1.3.0]: https://github.com/doanhien1205/tarot-ar/compare/v1.0.0...v1.3.0
 [1.2.0]: https://github.com/doanhien1205/tarot-ar/compare/v1.0.0...v1.2.0
 [1.1.0]: https://github.com/doanhien1205/tarot-ar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/doanhien1205/tarot-ar/releases/tag/v1.0.0

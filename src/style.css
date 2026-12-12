@@ -515,3 +515,13 @@ select:focus { outline: none; border-color: var(--gold); }
   .hub-list { padding: 12px 14px 20px; }
   .lib-info h3 { font-size: 28px; }
 }
+
+/* The toast is a popover so it sits in the top layer, above any open dialog. */
+#toast[popover] { inset: auto; bottom: calc(84px + var(--safe-b)); left: 50%; margin: 0; color: var(--cream); max-width: min(520px, calc(100vw - 32px)); }
+.save-bar { margin: 0 26px 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(227, 194, 122, 0.08); font-size: 13px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.save-bar .tick { color: var(--gold-hi); }
+.save-bar .grow { flex: 1 1 180px; }
+.save-bar .google-btn, .save-bar .ghost-btn { flex: none; }
+.google-btn:disabled { opacity: 0.6; }
+#sheet.collapsed .save-bar { display: none; }
+@media (max-width: 899px) { .save-bar { margin: 0 20px 10px; } }
