@@ -69,12 +69,55 @@ export function readerSource(): "claude" | "gemini" | "other" {
 
 const mantle = () => `https://bedrock-mantle.${ai.bedrockRegion.get()}.api.aws/v1`;
 
-/** The chat models this Bedrock key can see, for the model picker in Settings. */
-export async function listBedrockModels(key: string, region: string): Promise<string[]> {
-  const res = await fetch(`https://bedrock-mantle.${region}.api.aws/v1/models`, { headers: { Authorization: `Bearer ${key}` } });
-  if (!res.ok) throw new Error(String(res.status));
-  const data = (await res.json()) as { data?: { id: string }[] };
-  return (data.data ?? []).map((m) => m.id).sort();
+export const bedrockVendorOf = (model: string) => VENDORS[model.split(".")[0]] ?? model.split(".")[0];
+
+// Listed but not meant for writing a reading: audio, code, vision-only and moderation models.
+const UNSUITED = /voxtral|safeguard|coder|devstral|vision|-vl-|embed/;
+// Shown first when available, best first.
+const PREFERRED = [
+  "anthropic.claude-opus-5-5", "anthropic.claude-opus-5", "anthropic.claude-sonnet-5", "anthropic.claude-opus-4-8",
+  "zai.glm-5", "mistral.mistral-large-3-675b-instruct", "deepseek.v3.2", "qwen.qwen3-235b-a22b-2507", "moonshotai.kimi-k2.5",
+];
+const rank = (m: string) => {
+  const i = PREFERRED.indexOf(m);
+  return i < 0 ? (m.startsWith("anthropic.") ? PREFERRED.length : PREFERRED.length + 1) : i;
+};
+
+/**
+ * Find the models this Bedrock key can really run. The catalogue lists every
+ * model in the region, including ones the account has no access to, so each
+ * candidate gets a one-token request; only those that answer are returned,
+ * best first. Costs a fraction of a cent and takes a few seconds.
+ */
+export async function findBedrockModels(key: string, region: string, onProgress?: (done: number, total: number) => void): Promise<string[]> {
+  const base = `https://bedrock-mantle.${region}.api.aws`;
+  const auth = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
+  const res = await fetch(`${base}/v1/models`, { headers: auth });
+  if (!res.ok) throw Object.assign(new Error("list"), { status: res.status });
+  const listed = ((await res.json()) as { data?: { id: string }[] }).data ?? [];
+  const candidates = listed.map((m) => m.id).filter((id) => !UNSUITED.test(id));
+
+  const usable: string[] = [];
+  let done = 0;
+  const queue = [...candidates];
+  const worker = async () => {
+    for (let id = queue.shift(); id; id = queue.shift()) {
+      const claude = id.startsWith("anthropic.");
+      try {
+        const r = await fetch(claude ? `${base}/anthropic/v1/messages` : `${base}/v1/chat/completions`, {
+          method: "POST",
+          headers: claude ? { ...auth, "anthropic-version": "2023-06-01" } : auth,
+          body: JSON.stringify({ model: id, max_tokens: 1, messages: [{ role: "user", content: "hi" }] }),
+        });
+        if (r.ok) usable.push(id);
+      } catch {
+        // unreachable: treat as not usable
+      }
+      onProgress?.(++done, candidates.length);
+    }
+  };
+  await Promise.all(Array.from({ length: 8 }, worker));
+  return usable.sort((x, y) => rank(x) - rank(y) || x.localeCompare(y));
 }
 
 const SYSTEM = `Bạn là người đọc bài Tarot của "Huyền Ảnh" — một ứng dụng web nơi người dùng đưa tay vào khung hình camera, tự xào và rút những lá bài Rider–Waite–Smith lơ lửng trong chính căn phòng của họ. Khi bạn bắt đầu viết, họ vừa lật xong các lá và đang nhìn chúng; phần luận giải của bạn hiện ra từng chữ ngay bên cạnh.

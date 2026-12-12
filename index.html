@@ -84,13 +84,13 @@
       </header>
       <div id="reading" class="reading" tabindex="0"></div>
       <div id="notice" class="notice" hidden></div>
+      <div id="save-bar" class="save-bar" hidden></div>
       <form id="followup" class="followup" hidden>
         <input id="followup-input" type="text" maxlength="300" placeholder="Hỏi thêm về trải bài này…" autocomplete="off" />
         <button class="send" aria-label="Gửi"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
       </form>
       <footer class="sheet-foot">
         <button id="btn-video" class="ghost-btn accent" hidden>Lưu video</button>
-        <button id="btn-publish" class="ghost-btn accent" hidden>Đăng</button>
         <button id="btn-copy" class="ghost-btn">Sao chép</button>
         <button id="btn-again" class="ghost-btn">Trải bài mới</button>
       </footer>
@@ -120,10 +120,10 @@
           </label>
           <div class="field-row">
             <label class="field"><span>Vùng AWS</span><input id="bedrock-region" type="text" placeholder="us-east-1" autocomplete="off" spellcheck="false" /></label>
-            <label class="field"><span>Model</span><input id="bedrock-model" type="text" list="bedrock-models" placeholder="anthropic.claude-opus-5-5" autocomplete="off" spellcheck="false" /></label>
+            <label class="field"><span>Model</span><select id="bedrock-model"></select></label>
           </div>
-          <datalist id="bedrock-models"></datalist>
-          <small id="bedrock-hint" class="fine left">Dán key rồi bấm vào ô Model để xem các model tài khoản của bạn có. Claude cần được bật riêng trong AWS; GLM (zai.glm-5) hay Mistral thường dùng được ngay.</small>
+          <small id="bedrock-hint" class="fine left">Dán key vào, app sẽ tự dò các model tài khoản của bạn chạy được rồi bạn chọn trong danh sách.</small>
+          <button id="bedrock-rescan" class="link-btn" type="button" hidden>Dò lại danh sách model</button>
         </div>
         <div class="provider" data-provider="gemini" hidden>
           <label class="field">
@@ -169,7 +169,7 @@
       </div>
     </dialog>
 
-    <div id="toast" role="alert" hidden></div>
+    <div id="toast" role="alert" popover="manual"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

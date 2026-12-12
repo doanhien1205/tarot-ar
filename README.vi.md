@@ -36,7 +36,7 @@ npm run build      # kiểm tra kiểu + build ra dist/
 Mở ⚙︎ Cài đặt, chọn "Ai luận giải" rồi dán key của bạn. Key chỉ nằm trong `localStorage` của trình duyệt đó và chỉ gửi thẳng tới nhà cung cấp bạn chọn.
 
 - **Claude · Anthropic API:** Anthropic API key, model `claude-opus-5-5`.
-- **AWS Bedrock:** Bedrock API key. Dùng được mọi model chat mà tài khoản có: Claude (cần bật riêng trong AWS), GLM (`zai.glm-5`), Mistral… Bấm vào ô Model để xem danh sách theo key của bạn.
+- **AWS Bedrock:** Bedrock API key. Dùng được mọi model chat mà tài khoản có: Claude (cần bật riêng trong AWS), GLM (`zai.glm-5`), Mistral… Dán key vào là app tự dò những model key đó chạy được, rồi bạn chọn trong danh sách.
 - **Google Gemini:** Gemini API key; app tự chọn bản Flash mới nhất, hoặc bạn tự điền tên model.
 
 Không có key thì app viết bản luận giải ngoại tuyến. Muốn khách vào trang không cần key thì deploy proxy trong `worker/` (xem ghi chú đầu file `worker/index.js`). Đừng bao giờ đưa key vào repo hay vào bản build công khai.

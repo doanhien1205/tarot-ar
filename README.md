@@ -111,7 +111,7 @@ Open ⚙︎ in the app, pick who reads the cards, and paste a key. It stays in t
 | Provider | Key | Model |
 | :-- | :-- | :-- |
 | **Claude · Anthropic API** | Anthropic API key | `claude-opus-5-5`, with server-side refusal fallback |
-| **AWS Bedrock** | Bedrock API key | Any chat model your account has: Claude (`anthropic.claude-opus-5-5`), GLM (`zai.glm-5`), Mistral and others. The picker lists what your key can see. |
+| **AWS Bedrock** | Bedrock API key | Any chat model your account has: Claude (`anthropic.claude-opus-5-5`), GLM (`zai.glm-5`), Mistral and others. Paste the key and the app finds the models it can really run, then you pick from a list. |
 | **Google Gemini** | Gemini API key | The newest Flash model, chosen automatically, or one you name |
 
 No key at all? The app writes an offline reading from the cards' own meanings.

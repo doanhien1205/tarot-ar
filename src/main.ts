@@ -12,12 +12,12 @@ import { Camera } from "./camera";
 import { CARDS, SPREADS, type Drawn, type Spread } from "./cards";
 import { Fx } from "./fx";
 import { HandTracker, type HandState } from "./hands";
-import { cloudConfigured, initHub, openCard, openHub, openPublish } from "./hub";
+import { cloudConfigured, currentAccount, ensureWatching, googleButton, initHub, onAccountChange, openCard, openHub, openPublish, signInAvailable } from "./hub";
 import { loadLibrary } from "./library";
 import { journal, newId, type SavedReading } from "./journal";
 import { renderTranscript } from "./md";
 import { saveReading as saveToCloud } from "./cloud";
-import { ai, aiAvailable, describeDraw, listBedrockModels, offlineReading, readerLabel, readerSource, ReadingError, streamTurn, usingProxy, type Turn } from "./reading";
+import { ai, aiAvailable, bedrockVendorOf, describeDraw, findBedrockModels, offlineReading, readerLabel, readerSource, ReadingError, streamTurn, usingProxy, type Turn } from "./reading";
 import { Recorder, shareVideo } from "./recorder";
 import { Entropy, mulberry32, shuffled } from "./rng";
 import { setSoundEnabled, sfx, unlockSound } from "./sound";
@@ -81,9 +81,11 @@ let toastTimer = 0;
 function toast(msg: string, ms = 4200) {
   const t = $("toast");
   t.textContent = msg;
-  t.hidden = false;
+  // Re-open the popover each time so it lands on top of whatever dialog is showing.
+  if (t.matches(":popover-open")) t.hidePopover();
+  t.showPopover();
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => (t.hidden = true), ms);
+  toastTimer = window.setTimeout(() => t.matches(":popover-open") && t.hidePopover(), ms);
 }
 
 function setStatus(text: string, live = false) {
@@ -321,9 +323,47 @@ function persist(source: SavedReading["source"]) {
   current.reading = transcript.trim();
   current.source = source;
   journal.upsert(current);
-  void saveToCloud(current).catch(() => {});
-  $("btn-publish").hidden = !cloudConfigured;
+  void syncCurrent();
 }
+
+// ---- where the reading was saved, and the way into an account ---------------
+
+let cloudState: "none" | "saving" | "saved" | "failed" = "none";
+
+async function syncCurrent() {
+  if (!current?.reading || !currentAccount()) {
+    cloudState = "none";
+    return renderSaveBar();
+  }
+  cloudState = "saving";
+  renderSaveBar();
+  cloudState = await saveToCloud(current).then(() => "saved" as const, () => "failed" as const);
+  renderSaveBar();
+}
+
+function renderSaveBar() {
+  const bar = $("save-bar");
+  bar.hidden = !current?.reading;
+  if (bar.hidden) return;
+  const span = (cls: string, text: string) => Object.assign(document.createElement("span"), { className: cls, textContent: text });
+  const button = (text: string, onClick: () => void, cls = "ghost-btn small") => Object.assign(document.createElement("button"), { type: "button", className: cls, textContent: text, onclick: onClick });
+  const journalLink = button("Mở nhật ký", () => openHub("journal"), "link-btn");
+  const account = currentAccount();
+  bar.replaceChildren();
+  if (!cloudConfigured || !account) {
+    bar.append(span("tick", "✓"), span("grow", cloudConfigured && signInAvailable
+      ? "Đã lưu trên máy này. Đăng nhập để giữ theo tài khoản và chia sẻ lên cộng đồng."
+      : "Đã lưu vào nhật ký trên máy này."));
+    bar.append(cloudConfigured && signInAvailable ? googleButton("Đăng nhập") : journalLink);
+  } else if (cloudState === "failed") {
+    bar.append(span("grow", "Đã lưu trên máy này, nhưng chưa lưu được lên tài khoản."), button("Thử lại", () => void syncCurrent()));
+  } else if (cloudState === "saving") {
+    bar.append(span("grow", "Đang lưu vào tài khoản…"));
+  } else {
+    bar.append(span("tick", "✓"), span("grow", `Đã lưu vào tài khoản của ${account.name}.`), button("Đăng lên cộng đồng", () => current && openPublish(current), "ghost-btn small accent"));
+  }
+}
+onAccountChange(() => void syncCurrent());
 
 async function runAI(userText: string) {
   busy = true;
@@ -372,7 +412,8 @@ async function startReading() {
     id: newId(), createdAt: Date.now(), question: question.trim(), spreadId: spread.id,
     cards: table.drawn.map((d) => ({ id: d.card.id, reversed: d.reversed })), reading: "", source: "offline",
   };
-  $("btn-publish").hidden = true;
+  $("save-bar").hidden = true;
+  ensureWatching(); // fetch the sign-in SDK now, so the button is ready when the reading ends
   // Let the video run on a moment so it ends on the finished spread, then wrap it up.
   if (recorder.recording) {
     const mine = run;
@@ -427,7 +468,6 @@ $("btn-video").onclick = async () => {
   const outcome = await shareVideo(videoBlob, `Trải bài Tarot của mình trên Huyền Ảnh: ${cards}`);
   if (outcome === "downloaded") toast("Đã lưu video về máy.", 2200);
 };
-$("btn-publish").onclick = () => current && current.reading && openPublish(current);
 $("btn-hub").onclick = () => openHub();
 $("btn-learn").onclick = () => openHub("library");
 initHub({ toast });
@@ -439,7 +479,7 @@ function restart() {
   recorder.discard();
   $("rec").hidden = true;
   $("btn-video").hidden = true;
-  $("btn-publish").hidden = true;
+  $("save-bar").hidden = true;
   videoBlob = null;
   current = null;
   settling = false;
@@ -465,24 +505,97 @@ function showProvider() {
   document.querySelectorAll<HTMLElement>("#settings .provider").forEach((el) => (el.hidden = el.dataset.provider !== chosen));
 }
 $("ai-provider").onchange = showProvider;
-// Offer the models this Bedrock key can actually see.
-let modelsFor = "";
-$("bedrock-model").onfocus = async () => {
+// ---- Bedrock model picker: paste a key, get the models that key can really run ----
+
+const MODEL_CACHE = "huyen-anh.bedrock-models";
+const bedrockSelect = $<HTMLSelectElement>("bedrock-model");
+// A fingerprint of key + region for the cache; the key itself is not stored a second time.
+const sigOf = (key: string, region: string) => {
+  let h = 5381;
+  for (const ch of key + "|" + region) h = ((h << 5) + h + ch.charCodeAt(0)) | 0;
+  return String(h);
+};
+
+function fillModels(models: string[], selected: string) {
+  bedrockSelect.replaceChildren();
+  const groups = new Map<string, HTMLOptGroupElement>();
+  for (const id of models) {
+    const vendor = bedrockVendorOf(id);
+    let g = groups.get(vendor);
+    if (!g) {
+      g = Object.assign(document.createElement("optgroup"), { label: vendor });
+      groups.set(vendor, g);
+      bedrockSelect.append(g);
+    }
+    g.append(Object.assign(document.createElement("option"), { value: id, textContent: id.slice(id.indexOf(".") + 1) }));
+  }
+  // Keep the saved choice if it still works; otherwise fall to the best available one.
+  bedrockSelect.value = models.includes(selected) ? selected : (models[0] ?? "");
+}
+
+let scanning = 0;
+async function scanBedrock(force = false) {
   const key = $<HTMLInputElement>("bedrock-key").value.trim();
   const region = $<HTMLInputElement>("bedrock-region").value.trim() || "us-east-1";
-  if (!key || modelsFor === key + region) return;
-  try {
-    const models = await listBedrockModels(key, region);
-    modelsFor = key + region;
-    $("bedrock-models").replaceChildren(...models.map((id) => Object.assign(document.createElement("option"), { value: id })));
-    $("bedrock-hint").textContent = `Tìm thấy ${models.length} model ở vùng ${region}. Claude cần được bật riêng trong AWS; GLM (zai.glm-5) hay Mistral thường dùng được ngay.`;
-  } catch {
-    $("bedrock-hint").textContent = "Không tải được danh sách model. Kiểm tra key và vùng AWS.";
+  const hint = $("bedrock-hint");
+  const rescan = $("bedrock-rescan");
+  const wanted = bedrockSelect.value || ai.bedrockModel.get();
+  if (!key) {
+    fillModels([ai.bedrockModel.get()], ai.bedrockModel.get());
+    hint.textContent = "Dán key vào, app sẽ tự dò các model tài khoản của bạn chạy được rồi bạn chọn trong danh sách.";
+    rescan.hidden = true;
+    return;
   }
+  const sig = sigOf(key, region);
+  const done = (models: string[]) => {
+    fillModels(models, wanted);
+    rescan.hidden = false;
+    hint.textContent = models.length
+      ? `${models.length} model chạy được với key này ở vùng ${region}. Chọn một cái rồi bấm Lưu.`
+      : `Key này chưa chạy được model nào ở vùng ${region}. Kiểm tra quyền truy cập model trong AWS hoặc thử vùng khác.`;
+  };
+  if (!force) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(MODEL_CACHE) ?? "null") as { sig: string; at: number; models: string[] } | null;
+      if (cached?.sig === sig && Date.now() - cached.at < 24 * 3600 * 1000) return done(cached.models);
+    } catch {
+      // unreadable cache: scan again
+    }
+  }
+  const mine = ++scanning;
+  rescan.hidden = true;
+  hint.textContent = "Đang dò các model chạy được…";
+  try {
+    const models = await findBedrockModels(key, region, (n, total) => {
+      if (mine === scanning) hint.textContent = `Đang dò các model chạy được… ${n}/${total}`;
+    });
+    if (mine !== scanning) return;
+    localStorage.setItem(MODEL_CACHE, JSON.stringify({ sig, at: Date.now(), models }));
+    done(models);
+  } catch (err) {
+    if (mine !== scanning) return;
+    const status = (err as { status?: number }).status;
+    hint.textContent = status === 401 || status === 403
+      ? "Key không hợp lệ hoặc không có quyền ở vùng này."
+      : "Không dò được danh sách model. Kiểm tra key, vùng AWS và kết nối mạng.";
+    rescan.hidden = false;
+  }
+}
+let scanTimer = 0;
+const scanSoon = () => {
+  clearTimeout(scanTimer);
+  scanTimer = window.setTimeout(() => void scanBedrock(), 500);
 };
+$("bedrock-key").oninput = scanSoon;
+$("bedrock-region").oninput = scanSoon;
+$("bedrock-rescan").onclick = () => void scanBedrock(true);
+$("ai-provider").addEventListener("change", () => $<HTMLSelectElement>("ai-provider").value === "bedrock" && void scanBedrock());
+
 function openSettings() {
+  fillModels([ai.bedrockModel.get()], ai.bedrockModel.get()); // so the saved model shows before any scan
   for (const [id, field] of settingFields) $<HTMLInputElement>(id).value = field.get();
   showProvider();
+  if (ai.provider.get() === "bedrock") void scanBedrock();
   $<HTMLInputElement>("opt-reversed").checked = prefs.reversed;
   $<HTMLInputElement>("opt-sound").checked = prefs.sound;
   if (usingProxy()) $("key-help").textContent = "Ứng dụng này đã có sẵn kết nối tới Claude. Bạn có thể nhập key riêng nếu muốn dùng tài khoản của mình.";

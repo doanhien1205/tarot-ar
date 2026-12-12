@@ -50,7 +50,7 @@ function load(): Promise<Sdk> {
       a.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
       f.connectFirestoreEmulator(db, "127.0.0.1", 8080);
     }
-    return { app, auth, db, a, f };
+    return (ready = { app, auth, db, a, f });
   })();
   return sdk;
 }
@@ -70,25 +70,50 @@ export async function watchAccount(cb: (a: Account | null) => void) {
   });
 }
 
-/** Sign in with Google. Resolves with the account, or null if the user backed out. */
-export async function signIn(): Promise<Account | null> {
-  const { auth, a } = await load();
-  const provider = new a.GoogleAuthProvider();
-  try {
-    await a.signInWithPopup(auth, provider);
-  } catch (err) {
-    const code = (err as { code?: string }).code ?? "";
-    // Some mobile browsers refuse popups outright; fall back to a full-page redirect.
-    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
-      await a.signInWithRedirect(auth, provider);
-    } else if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
-      // The popup can report "closed" a moment before a successful result lands; give it a beat.
-      await new Promise((r) => setTimeout(r, 1500));
-    } else throw err;
+let ready: Sdk | null = null;
+/** Start loading the SDK ahead of time, so a later sign-in click can open its popup at once. */
+export function preload(): Promise<boolean> {
+  return load().then((sdk) => !!(ready = sdk), () => false);
+}
+export const signInReady = () => !!ready;
+
+export class SignInError extends Error {
+  constructor(readonly kind: "not-ready" | "popup-blocked" | "unauthorized-domain" | "network" | "other") {
+    super(kind);
   }
-  // Set this here as well: listeners registered after the popup resolve a tick later.
-  account = toAccount(auth.currentUser);
-  return account;
+}
+
+/**
+ * Sign in with Google. Resolves with the account, or null if the user closed
+ * the popup. The popup must open synchronously inside the click handler or
+ * mobile browsers block it, so this never awaits before opening it: call
+ * preload() first (the button stays disabled until signInReady()).
+ *
+ * There is deliberately no redirect fallback: on a host other than the
+ * Firebase auth domain (GitHub Pages here), browsers that partition
+ * third-party storage silently drop the redirect result.
+ */
+export function signIn(): Promise<Account | null> {
+  if (!ready) {
+    void preload();
+    return Promise.reject(new SignInError("not-ready"));
+  }
+  const { auth, a } = ready;
+  return a.signInWithPopup(auth, new a.GoogleAuthProvider()).then(
+    () => (account = toAccount(auth.currentUser)),
+    async (err) => {
+      const code = (err as { code?: string }).code ?? "";
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        // The popup can report "closed" a moment before a successful result lands; give it a beat.
+        await new Promise((r) => setTimeout(r, 1500));
+        return (account = toAccount(auth.currentUser));
+      }
+      if (code === "auth/popup-blocked") throw new SignInError("popup-blocked");
+      if (code === "auth/unauthorized-domain") throw new SignInError("unauthorized-domain");
+      if (code === "auth/network-request-failed") throw new SignInError("network");
+      throw new SignInError("other");
+    },
+  );
 }
 
 export async function signOut(): Promise<void> {

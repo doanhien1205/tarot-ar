@@ -31,7 +31,12 @@ const when = (ms: number) =>
 
 // ---- account ---------------------------------------------------------------
 
-function ensureWatching() {
+const accountListeners: ((a: cloud.Account | null) => void)[] = [];
+/** Be told when someone signs in or out (also fires once the session is first known). */
+export const onAccountChange = (cb: (a: cloud.Account | null) => void) => void accountListeners.push(cb);
+
+/** Start the Firebase session watcher (and with it the SDK download). Safe to call repeatedly. */
+export function ensureWatching() {
   if (watching || !cloud.cloudConfigured) return;
   watching = true;
   cloud
@@ -39,9 +44,11 @@ function ensureWatching() {
       if (account) localStorage.setItem(SESSION_FLAG, "1");
       else localStorage.removeItem(SESSION_FLAG);
       renderAccount();
+      for (const cb of accountListeners) cb(account);
       if (account) void syncLocalToCloud();
       if ($<HTMLDialogElement>("hub").open) void renderList();
     })
+    .then(renderAccount) // the sign-in button becomes usable once the SDK is in
     .catch(() => {
       watching = false;
     });
@@ -53,8 +60,27 @@ async function syncLocalToCloud() {
     const mine = new Set((await cloud.listMyReadings()).map((r) => r.id));
     for (const r of journal.list()) if (!mine.has(r.id)) await cloud.saveReading(r);
   } catch {
-    // Offline or rules not deployed yet: the local journal is still intact.
+    // Offline or the database isn't set up yet: the local journal is still intact.
   }
+}
+
+const GOOGLE_G = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.900a5 5 0 0 1-2.200 3.300v2.700h3.600c2.100-1.900 3.300-4.800 3.300-8z"/><path fill="#34A853" stroke="none" d="M12 23c3 0 5.500-1 7.300-2.700l-3.600-2.700c-1 .7-2.300 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.400V7H2.100a11 11 0 0 0 0 10z"/><path fill="#EA4335" stroke="none" d="M12 5.300c1.600 0 3.100.6 4.200 1.700l3.200-3.200A11 11 0 0 0 2.100 7l3.700 2.800C6.700 7.200 9.100 5.300 12 5.300z"/></svg>`;
+
+/** A "Sign in with Google" button. It is disabled until the SDK is loaded, so its click can open the popup synchronously. */
+export function googleButton(label = "Đăng nhập với Google"): HTMLButtonElement {
+  const btn = el("button", "google-btn");
+  btn.type = "button";
+  btn.innerHTML = `${GOOGLE_G}<span></span>`;
+  btn.querySelector("span")!.textContent = cloud.signInReady() ? label : "Đang chuẩn bị…";
+  btn.disabled = !cloud.signInReady();
+  if (!cloud.signInReady()) {
+    void cloud.preload().then((ok) => {
+      btn.disabled = !ok;
+      btn.querySelector("span")!.textContent = ok ? label : "Không tải được phần đăng nhập";
+    });
+  }
+  btn.onclick = () => void signIn();
+  return btn;
 }
 
 function renderAccount() {
@@ -75,24 +101,34 @@ function renderAccount() {
     out.onclick = () => void cloud.signOut().catch(() => toast("Không đăng xuất được."));
     box.append(out);
   } else if (cloud.signInAvailable) {
-    const btn = el("button", "google-btn");
-    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M22.6 12.2c0-.8-.1-1.500-.2-2.200H12v4.200h5.900a5 5 0 0 1-2.200 3.300v2.700h3.600c2.100-1.900 3.300-4.800 3.300-8z"/><path fill="#34A853" stroke="none" d="M12 23c3 0 5.500-1 7.300-2.700l-3.600-2.700c-1 .7-2.300 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.400V7H2.100a11 11 0 0 0 0 10z"/><path fill="#EA4335" stroke="none" d="M12 5.300c1.600 0 3.100.6 4.200 1.700l3.200-3.200A11 11 0 0 0 2.100 7l3.700 2.800C6.700 7.200 9.100 5.300 12 5.300z"/></svg><span>Đăng nhập với Google</span>`;
-    btn.onclick = () => void signIn();
-    box.append(btn);
+    box.append(googleButton());
   } else {
     box.append(el("span", "account-note", "Đăng nhập có trên bản web"));
   }
 }
 
-async function signIn(): Promise<boolean> {
+const SIGN_IN_PROBLEMS: Record<cloud.SignInError["kind"], string> = {
+  "not-ready": "Phần đăng nhập đang tải. Chờ một giây rồi bấm lại nhé.",
+  "popup-blocked": "Trình duyệt đã chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên (pop-up) cho trang này rồi bấm lại.",
+  "unauthorized-domain": "Tên miền này chưa được cho phép đăng nhập trong Firebase (Authentication → Settings → Authorized domains).",
+  network: "Không kết nối được tới Google. Kiểm tra mạng rồi thử lại.",
+  other: "Không đăng nhập được. Thử lại sau nhé.",
+};
+
+/** Run the Google sign-in. Must be called straight from a click handler. */
+export async function signIn(): Promise<boolean> {
   try {
-    const account = await cloud.signIn();
+    const pending = cloud.signIn(); // opens the popup before anything is awaited
     ensureWatching();
+    const account = await pending;
     renderAccount();
-    if (!account) toast("Chưa đăng nhập xong. Bấm lại để thử lần nữa nhé.");
+    if (account) {
+      toast(`Xin chào, ${account.name} ✦`, 2600);
+      for (const cb of accountListeners) cb(account);
+    }
     return !!account;
-  } catch {
-    toast("Không đăng nhập được. Thử lại sau nhé.");
+  } catch (err) {
+    toast(err instanceof cloud.SignInError ? SIGN_IN_PROBLEMS[err.kind] : SIGN_IN_PROBLEMS.other, 7000);
     return false;
   }
 }
@@ -386,6 +422,7 @@ let pending: SavedReading | null = null;
 export function openPublish(r: SavedReading) {
   if (!cloud.cloudConfigured) return;
   ensureWatching();
+  if (!cloud.currentAccount()) return void toast("Hãy đăng nhập trước khi đăng bài.");
   pending = r;
   const dlg = $<HTMLDialogElement>("publish");
   const preview = $("publish-preview");
@@ -403,12 +440,12 @@ async function confirmPublish() {
   const btn = $<HTMLButtonElement>("publish-go");
   btn.disabled = true;
   try {
-    if (!cloud.currentAccount() && !(await signIn())) return;
+    if (!cloud.currentAccount()) return void toast("Hãy đăng nhập trước khi đăng bài.");
     await cloud.saveReading(r).catch(() => {});
     await cloud.publish(r, $<HTMLInputElement>("publish-question").checked);
     $<HTMLDialogElement>("publish").close();
-    toast("Đã đăng lên cộng đồng ✦", 2600);
     openHub("community");
+    toast("Đã đăng lên cộng đồng ✦", 2600); // after the hub opens, so it sits on top of it
   } catch (err) {
     if (err instanceof cloud.AlreadyPosted) {
       $<HTMLDialogElement>("publish").close();
@@ -433,4 +470,5 @@ export function initHub(opts: { toast: (msg: string, ms?: number) => void }) {
 }
 
 export { cloudConfigured } from "./cloud";
-export const signedIn = () => !!cloud.currentAccount();
+export const currentAccount = () => cloud.currentAccount();
+export const signInAvailable = cloud.signInAvailable;
