@@ -470,3 +470,8 @@ dialog::backdrop { background: rgba(5, 4, 16, 0.7); backdrop-filter: blur(4px); 
 .link-btn.danger { color: #ff9aa5; margin-left: auto; }
 .publish-preview { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(8, 6, 24, 0.45); }
 .fine.left { text-align: left; }
+
+select { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: rgba(8, 6, 24, 0.55); color: inherit; font: inherit; font-size: 16px; }
+select:focus { outline: none; border-color: var(--gold); }
+.provider { display: flex; flex-direction: column; gap: 12px; }
+.field-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }

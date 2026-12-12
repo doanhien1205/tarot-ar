@@ -31,14 +31,15 @@ Camera chỉ hoạt động trên `localhost` hoặc HTTPS. Để thử trên đ
 npm run build      # kiểm tra kiểu + build ra dist/
 ```
 
-## Luận giải bằng Claude
+## Luận giải bằng AI
 
-Hai cách, chọn một:
+Mở ⚙︎ Cài đặt, chọn "Ai luận giải" rồi dán key của bạn. Key chỉ nằm trong `localStorage` của trình duyệt đó và chỉ gửi thẳng tới nhà cung cấp bạn chọn.
 
-1. **Key của người dùng** — mở ⚙︎ Cài đặt, dán Anthropic API key. Key chỉ nằm trong `localStorage` của trình duyệt đó và được gửi thẳng tới API của Anthropic.
-2. **Proxy giữ key** — deploy `worker/` (Cloudflare Worker) rồi build với `VITE_AI_PROXY_URL=https://<worker>.workers.dev`. Khách vào trang không cần key. Xem ghi chú đầu file `worker/index.js`; nhớ sửa `ALLOWED_ORIGINS` trong `worker/wrangler.toml` và đặt giới hạn tần suất, vì ai gọi được proxy là tiêu tiền của bạn.
+- **Claude · Anthropic API:** Anthropic API key, model `claude-opus-5-5`.
+- **AWS Bedrock:** Bedrock API key. Dùng được mọi model chat mà tài khoản có: Claude (cần bật riêng trong AWS), GLM (`zai.glm-5`), Mistral… Bấm vào ô Model để xem danh sách theo key của bạn.
+- **Google Gemini:** Gemini API key; app tự chọn bản Flash mới nhất, hoặc bạn tự điền tên model.
 
-Model: `claude-opus-5-5`, có bật fallback phía server khi model từ chối. Prompt nằm ở `src/reading.ts`.
+Không có key thì app viết bản luận giải ngoại tuyến. Muốn khách vào trang không cần key thì deploy proxy trong `worker/` (xem ghi chú đầu file `worker/index.js`). Đừng bao giờ đưa key vào repo hay vào bản build công khai.
 
 ## Quay video, nhật ký và cộng đồng
 

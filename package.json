@@ -29,6 +29,7 @@
     "ios:run": "npm run build && cap sync ios && cap run ios"
   },
   "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^1.3.0",
     "@anthropic-ai/sdk": "^1.8.0",
     "@capacitor/core": "^8.6.2",
     "@capacitor/ios": "^8.6.2",

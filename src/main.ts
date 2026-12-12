@@ -16,7 +16,7 @@ import { cloudConfigured, initHub, openHub, openPublish } from "./hub";
 import { journal, newId, type SavedReading } from "./journal";
 import { renderTranscript } from "./md";
 import { saveReading as saveToCloud } from "./cloud";
-import { aiAvailable, aiKey, describeDraw, offlineReading, ReadingError, streamTurn, usingProxy, type Turn } from "./reading";
+import { ai, aiAvailable, describeDraw, listBedrockModels, offlineReading, readerLabel, readerSource, ReadingError, streamTurn, usingProxy, type Turn } from "./reading";
 import { Recorder, shareVideo } from "./recorder";
 import { Entropy, mulberry32, shuffled } from "./rng";
 import { setSoundEnabled, sfx, unlockSound } from "./sound";
@@ -298,7 +298,7 @@ async function runOffline(reason?: string) {
   const notice = $("notice");
   notice.innerHTML = `<span></span> <button type="button">Mở cài đặt</button>`;
   notice.querySelector("span")!.textContent =
-    reason ?? "Đây là bản luận giải ngoại tuyến từ ý nghĩa gốc của các lá. Thêm API key để Claude đọc riêng cho câu hỏi của bạn.";
+    reason ?? "Đây là bản luận giải ngoại tuyến từ ý nghĩa gốc của các lá. Thêm API key (Claude, Bedrock hoặc Gemini) để AI đọc riêng cho câu hỏi của bạn.";
   notice.querySelector("button")!.onclick = openSettings;
   notice.hidden = false;
   abort = new AbortController();
@@ -319,7 +319,7 @@ function persist(source: SavedReading["source"]) {
 
 async function runAI(userText: string) {
   busy = true;
-  $("source").textContent = "Claude";
+  $("source").textContent = readerLabel();
   $("notice").hidden = true;
   $("followup").hidden = false;
   $("followup").querySelector<HTMLButtonElement>(".send")!.disabled = true;
@@ -333,7 +333,7 @@ async function runAI(userText: string) {
       renderReading();
     }, abort.signal);
     transcript += "\n\n";
-    persist("claude");
+    persist(readerSource());
   } catch (err) {
     history.pop(); // the user turn that got no answer
     transcript = base;
@@ -446,8 +446,34 @@ $("btn-restart").onclick = restart;
 // ---- settings --------------------------------------------------------------
 
 const settings = $<HTMLDialogElement>("settings");
+const settingFields: [string, { get: () => string; set: (v: string) => void }][] = [
+  ["ai-provider", ai.provider], ["api-key", ai.anthropicKey],
+  ["bedrock-key", ai.bedrockKey], ["bedrock-region", ai.bedrockRegion], ["bedrock-model", ai.bedrockModel],
+  ["gemini-key", ai.geminiKey], ["gemini-model", ai.geminiModel],
+];
+function showProvider() {
+  const chosen = $<HTMLSelectElement>("ai-provider").value;
+  document.querySelectorAll<HTMLElement>("#settings .provider").forEach((el) => (el.hidden = el.dataset.provider !== chosen));
+}
+$("ai-provider").onchange = showProvider;
+// Offer the models this Bedrock key can actually see.
+let modelsFor = "";
+$("bedrock-model").onfocus = async () => {
+  const key = $<HTMLInputElement>("bedrock-key").value.trim();
+  const region = $<HTMLInputElement>("bedrock-region").value.trim() || "us-east-1";
+  if (!key || modelsFor === key + region) return;
+  try {
+    const models = await listBedrockModels(key, region);
+    modelsFor = key + region;
+    $("bedrock-models").replaceChildren(...models.map((id) => Object.assign(document.createElement("option"), { value: id })));
+    $("bedrock-hint").textContent = `Tìm thấy ${models.length} model ở vùng ${region}. Claude cần được bật riêng trong AWS; GLM (zai.glm-5) hay Mistral thường dùng được ngay.`;
+  } catch {
+    $("bedrock-hint").textContent = "Không tải được danh sách model. Kiểm tra key và vùng AWS.";
+  }
+};
 function openSettings() {
-  $<HTMLInputElement>("api-key").value = aiKey.get();
+  for (const [id, field] of settingFields) $<HTMLInputElement>(id).value = field.get();
+  showProvider();
   $<HTMLInputElement>("opt-reversed").checked = prefs.reversed;
   $<HTMLInputElement>("opt-sound").checked = prefs.sound;
   if (usingProxy()) $("key-help").textContent = "Ứng dụng này đã có sẵn kết nối tới Claude. Bạn có thể nhập key riêng nếu muốn dùng tài khoản của mình.";
@@ -457,7 +483,7 @@ $("btn-settings").onclick = openSettings;
 settings.addEventListener("close", () => {
   if (settings.returnValue !== "save") return;
   const hadAI = aiAvailable();
-  aiKey.set($<HTMLInputElement>("api-key").value.trim());
+  for (const [id, field] of settingFields) field.set($<HTMLInputElement>(id).value.trim());
   prefs.reversed = $<HTMLInputElement>("opt-reversed").checked;
   prefs.sound = $<HTMLInputElement>("opt-sound").checked;
   setSoundEnabled(prefs.sound);

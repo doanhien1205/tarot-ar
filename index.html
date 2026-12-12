@@ -98,11 +98,40 @@
     <dialog id="settings">
       <form method="dialog" class="settings">
         <h2>Cài đặt</h2>
-        <label class="field" id="key-field">
-          <span>Anthropic API key</span>
-          <input id="api-key" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
-          <small id="key-help">Để Claude luận giải. Key chỉ lưu trong trình duyệt này và chỉ gửi thẳng tới API của Anthropic. Không có key, bạn vẫn nhận được bản luận giải ngoại tuyến.</small>
+        <label class="field">
+          <span>Ai luận giải</span>
+          <select id="ai-provider">
+            <option value="anthropic">Claude · Anthropic API</option>
+            <option value="bedrock">Claude · AWS Bedrock</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
         </label>
+        <div class="provider" data-provider="anthropic">
+          <label class="field">
+            <span>Anthropic API key</span>
+            <input id="api-key" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
+          </label>
+        </div>
+        <div class="provider" data-provider="bedrock" hidden>
+          <label class="field">
+            <span>Bedrock API key</span>
+            <input id="bedrock-key" type="password" placeholder="ABSK…" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="field-row">
+            <label class="field"><span>Vùng AWS</span><input id="bedrock-region" type="text" placeholder="us-east-1" autocomplete="off" spellcheck="false" /></label>
+            <label class="field"><span>Model</span><input id="bedrock-model" type="text" list="bedrock-models" placeholder="anthropic.claude-opus-5-5" autocomplete="off" spellcheck="false" /></label>
+          </div>
+          <datalist id="bedrock-models"></datalist>
+          <small id="bedrock-hint" class="fine left">Dán key rồi bấm vào ô Model để xem các model tài khoản của bạn có. Claude cần được bật riêng trong AWS; GLM (zai.glm-5) hay Mistral thường dùng được ngay.</small>
+        </div>
+        <div class="provider" data-provider="gemini" hidden>
+          <label class="field">
+            <span>Gemini API key</span>
+            <input id="gemini-key" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field"><span>Model (để trống để app tự chọn)</span><input id="gemini-model" type="text" placeholder="tự chọn bản Flash mới nhất" autocomplete="off" spellcheck="false" /></label>
+        </div>
+        <small id="key-help" class="fine left">Key chỉ lưu trong trình duyệt này và chỉ gửi thẳng tới nhà cung cấp bạn chọn. Không có key, bạn vẫn nhận được bản luận giải ngoại tuyến.</small>
         <label class="check"><input id="opt-reversed" type="checkbox" /> <span>Có lá ngược</span></label>
         <label class="check"><input id="opt-sound" type="checkbox" /> <span>Âm thanh</span></label>
         <div class="dialog-actions">

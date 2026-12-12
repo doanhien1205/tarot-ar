@@ -1,25 +1,80 @@
-// The reading itself. Claude streams an interpretation when a key (or a proxy)
-// is configured; otherwise a local reading is composed from the card keywords
-// so the app is never a dead end.
+// The reading itself. A model streams an interpretation when a provider is
+// configured; otherwise a local reading is composed from the card keywords so
+// the app is never a dead end.
+//
+// Providers, chosen in Settings (each visitor brings their own key, which stays
+// in their browser's localStorage and is sent only to that provider):
+//   anthropic  Claude through the Anthropic API
+//   bedrock    Amazon Bedrock with a Bedrock API key: Claude, or any chat
+//              model the account has (GLM, Mistral, …)
+//   gemini     Google Gemini, with a Gemini API key
 
 import Anthropic from "@anthropic-ai/sdk";
 import { SUIT_THEME, type Drawn, type Spread, type Suit } from "./cards";
 
+export type Provider = "anthropic" | "bedrock" | "gemini";
+
 const MODEL = "claude-opus-5-5";
-const KEY_STORAGE = "huyen-anh.api-key";
-// Optional: a server-side proxy that holds the key (see worker/). When set at
-// build time, visitors don't need their own key.
+const BEDROCK_MODEL = "anthropic.claude-opus-5-5";
+// Optional: a server-side proxy that holds an Anthropic key (see worker/). When
+// set at build time, visitors don't need their own key.
 const PROXY_URL: string | undefined = import.meta.env.VITE_AI_PROXY_URL || undefined;
 
 export type Turn = Anthropic.Beta.BetaMessageParam;
 
-export const aiKey = {
-  get: () => localStorage.getItem(KEY_STORAGE) ?? "",
-  set: (k: string) => (k ? localStorage.setItem(KEY_STORAGE, k) : localStorage.removeItem(KEY_STORAGE)),
+const stored = (name: string, fallback = "") => ({
+  get: () => localStorage.getItem(`huyen-anh.${name}`) ?? fallback,
+  set: (v: string) => (v && v !== fallback ? localStorage.setItem(`huyen-anh.${name}`, v) : localStorage.removeItem(`huyen-anh.${name}`)),
+});
+
+export const ai = {
+  provider: stored("provider", "anthropic") as { get: () => Provider; set: (v: string) => void },
+  anthropicKey: stored("api-key"),
+  bedrockKey: stored("bedrock-key"),
+  bedrockRegion: stored("bedrock-region", "us-east-1"),
+  bedrockModel: stored("bedrock-model", BEDROCK_MODEL),
+  geminiKey: stored("gemini-key"),
+  geminiModel: stored("gemini-model"), // empty = pick the newest Flash model automatically
 };
 
-export const aiAvailable = () => !!PROXY_URL || !!aiKey.get();
-export const usingProxy = () => !!PROXY_URL && !aiKey.get();
+const provider = (): Provider => {
+  const p = ai.provider.get();
+  return p === "bedrock" || p === "gemini" ? p : "anthropic";
+};
+
+export const usingProxy = () => provider() === "anthropic" && !!PROXY_URL && !ai.anthropicKey.get();
+export const proxyConfigured = !!PROXY_URL;
+export function aiAvailable(): boolean {
+  switch (provider()) {
+    case "bedrock": return !!ai.bedrockKey.get();
+    case "gemini": return !!ai.geminiKey.get();
+    default: return !!PROXY_URL || !!ai.anthropicKey.get();
+  }
+}
+// Bedrock model ids are "<vendor>.<model>"; Claude models take a different API from the rest.
+const bedrockIsClaude = () => ai.bedrockModel.get().startsWith("anthropic.");
+const VENDORS: Record<string, string> = {
+  anthropic: "Claude", zai: "GLM", mistral: "Mistral", openai: "GPT", deepseek: "DeepSeek", qwen: "Qwen",
+  moonshotai: "Kimi", google: "Gemma", xai: "Grok", minimax: "MiniMax", nvidia: "Nemotron", writer: "Palmyra",
+};
+const bedrockVendor = () => VENDORS[ai.bedrockModel.get().split(".")[0]] ?? "AI";
+
+/** What to call the reader in the interface, and how to record it. */
+export const readerLabel = () => ({ anthropic: "Claude", bedrock: `${bedrockVendor()} · Bedrock`, gemini: "Gemini" })[provider()];
+export function readerSource(): "claude" | "gemini" | "other" {
+  if (provider() === "gemini") return "gemini";
+  return provider() === "bedrock" && !bedrockIsClaude() ? "other" : "claude";
+}
+
+const mantle = () => `https://bedrock-mantle.${ai.bedrockRegion.get()}.api.aws/v1`;
+
+/** The chat models this Bedrock key can see, for the model picker in Settings. */
+export async function listBedrockModels(key: string, region: string): Promise<string[]> {
+  const res = await fetch(`https://bedrock-mantle.${region}.api.aws/v1/models`, { headers: { Authorization: `Bearer ${key}` } });
+  if (!res.ok) throw new Error(String(res.status));
+  const data = (await res.json()) as { data?: { id: string }[] };
+  return (data.data ?? []).map((m) => m.id).sort();
+}
 
 const SYSTEM = `Bạn là người đọc bài Tarot của "Huyền Ảnh" — một ứng dụng web nơi người dùng đưa tay vào khung hình camera, tự xào và rút những lá bài Rider–Waite–Smith lơ lửng trong chính căn phòng của họ. Khi bạn bắt đầu viết, họ vừa lật xong các lá và đang nhìn chúng; phần luận giải của bạn hiện ra từng chữ ngay bên cạnh.
 
@@ -53,35 +108,64 @@ export class ReadingError extends Error {
   }
 }
 
-/** Stream one assistant turn. Appends the reply to `history` on success. */
-export async function streamTurn(history: Turn[], onText: (full: string) => void, signal: AbortSignal): Promise<string> {
-  const client = new Anthropic({
-    apiKey: aiKey.get() || "via-proxy",
-    baseURL: usingProxy() ? PROXY_URL : undefined,
-    // Deliberate: this is a static app. The key is the visitor's own, kept in
-    // their browser's localStorage and sent only to the Anthropic API.
-    dangerouslyAllowBrowser: true,
-  });
+const textOf = (content: Turn["content"]): string =>
+  typeof content === "string" ? content : (content ?? []).map((b) => ("text" in b && b.type === "text" ? b.text : "")).join("");
+
+/** Stream one assistant turn from the chosen provider. Appends the reply to `history` on success. */
+export function streamTurn(history: Turn[], onText: (full: string) => void, signal: AbortSignal): Promise<string> {
+  if (provider() === "gemini") return streamGemini(history, onText, signal);
+  if (provider() === "bedrock" && !bedrockIsClaude()) return streamBedrockChat(history, onText, signal);
+  return streamClaude(history, onText, signal);
+}
+
+async function streamClaude(history: Turn[], onText: (full: string) => void, signal: AbortSignal): Promise<string> {
+  const viaBedrock = provider() === "bedrock";
+  const name = viaBedrock ? "Bedrock" : "Claude";
   let text = "";
   try {
-    const stream = client.beta.messages.stream(
-      {
-        model: MODEL,
-        max_tokens: 16000,
-        system: SYSTEM,
-        messages: history,
-        output_config: { effort: "medium" },
-        // If the model declines, let the API retry on a fallback model in the same call.
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-      },
-      { signal },
-    );
-    stream.on("text", (delta) => {
+    let final: { stop_reason: string | null; content: unknown };
+    const onDelta = (delta: string) => {
       text += delta;
       onText(text);
-    });
-    const final = await stream.finalMessage();
+    };
+    if (viaBedrock) {
+      // Loaded on demand: only people who choose Bedrock download its client.
+      const { AnthropicBedrockMantle } = await import("@anthropic-ai/bedrock-sdk");
+      const client = new AnthropicBedrockMantle({
+        awsRegion: ai.bedrockRegion.get(),
+        apiKey: ai.bedrockKey.get(),
+        dangerouslyAllowBrowser: true, // the visitor's own key, as above
+      });
+      const stream = client.messages.stream(
+        { model: ai.bedrockModel.get(), max_tokens: 16000, system: SYSTEM, messages: history as Anthropic.MessageParam[] },
+        { signal },
+      );
+      stream.on("text", onDelta);
+      final = await stream.finalMessage();
+    } else {
+      const client = new Anthropic({
+        apiKey: ai.anthropicKey.get() || "via-proxy",
+        baseURL: usingProxy() ? PROXY_URL : undefined,
+        // Deliberate: this is a static app. The key is the visitor's own, kept in
+        // their browser's localStorage and sent only to the Anthropic API.
+        dangerouslyAllowBrowser: true,
+      });
+      const stream = client.beta.messages.stream(
+        {
+          model: MODEL,
+          max_tokens: 16000,
+          system: SYSTEM,
+          messages: history,
+          output_config: { effort: "medium" },
+          // If the model declines, let the API retry on a fallback model in the same call.
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+        },
+        { signal },
+      );
+      stream.on("text", onDelta);
+      final = await stream.finalMessage();
+    }
     if (final.stop_reason === "refusal") {
       throw new ReadingError("Claude đã từ chối luận giải yêu cầu này.", "refusal");
     }
@@ -90,20 +174,162 @@ export async function streamTurn(history: Turn[], onText: (full: string) => void
     return text;
   } catch (err) {
     if (err instanceof ReadingError) throw err;
-    if (err instanceof Anthropic.APIUserAbortError) throw err;
-    if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
+    // The Bedrock client bundles its own copy of these classes, so go by shape rather than instanceof.
+    const e = err as { name?: string; status?: number; message?: string };
+    if (e.name === "APIUserAbortError" || signal.aborted) throw err;
+    if (viaBedrock && e.status === 403 && /not available for this account/i.test(e.message ?? "")) {
+      throw new ReadingError(`Tài khoản AWS của bạn chưa được cấp quyền dùng model ${ai.bedrockModel.get()}. Bật nó trong Bedrock → Model access, hoặc chọn model khác trong Cài đặt (ví dụ zai.glm-5 hay mistral.mistral-large-3-675b-instruct).`, "auth");
+    }
+    if (viaBedrock && e.status === 404) {
+      throw new ReadingError(`Model ${ai.bedrockModel.get()} không có ở vùng ${ai.bedrockRegion.get()}. Đổi model hoặc vùng trong Cài đặt.`, "other");
+    }
+    if (e.status === 401 || e.status === 403) {
       throw new ReadingError("API key không hợp lệ hoặc không có quyền. Kiểm tra lại trong phần Cài đặt.", "auth");
     }
-    if (err instanceof Anthropic.RateLimitError) {
-      throw new ReadingError("Đang có quá nhiều yêu cầu. Chờ một chút rồi thử lại nhé.", "rate");
+    if (e.status === 429) throw new ReadingError("Đang có quá nhiều yêu cầu. Chờ một chút rồi thử lại nhé.", "rate");
+    if (e.name === "APIConnectionError" || e.name === "APIConnectionTimeoutError") {
+      throw new ReadingError(`Không kết nối được tới ${name}. Kiểm tra mạng rồi thử lại.`, "network");
     }
-    if (err instanceof Anthropic.APIConnectionError) {
-      throw new ReadingError("Không kết nối được tới Claude. Kiểm tra mạng rồi thử lại.", "network");
-    }
-    if (err instanceof Anthropic.APIError) {
-      throw new ReadingError(`Claude trả về lỗi (${err.status ?? "?"}). Thử lại sau nhé.`, "other");
-    }
+    if (typeof e.status === "number") throw new ReadingError(`${name} trả về lỗi (${e.status}). Thử lại sau nhé.`, "other");
     throw new ReadingError("Có lỗi không mong muốn khi luận giải.", "other");
+  }
+}
+
+// ---- Bedrock, non-Claude models (OpenAI-compatible chat endpoint) -------------
+
+/** Read a server-sent-event stream, calling `onData` with each JSON payload. */
+async function readSse(body: ReadableStream<Uint8Array>, onData: (chunk: any) => void) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    for (const line of lines) {
+      const data = line.startsWith("data:") ? line.slice(5).trim() : "";
+      if (data && data !== "[DONE]") onData(JSON.parse(data));
+    }
+  }
+}
+
+async function streamBedrockChat(history: Turn[], onText: (full: string) => void, signal: AbortSignal): Promise<string> {
+  const model = ai.bedrockModel.get();
+  let text = "";
+  try {
+    const res = await fetch(`${mantle()}/chat/completions`, {
+      method: "POST",
+      signal,
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ai.bedrockKey.get()}` },
+      body: JSON.stringify({
+        model,
+        stream: true,
+        max_tokens: 4096,
+        messages: [{ role: "system", content: SYSTEM }, ...history.map((t) => ({ role: t.role, content: textOf(t.content) }))],
+      }),
+    });
+    if (!res.ok || !res.body) {
+      const detail = await res.text().catch(() => "");
+      throw Object.assign(new Error(detail), { status: res.status });
+    }
+    let filtered = false;
+    await readSse(res.body, (chunk: { choices?: { delta?: { content?: string }; finish_reason?: string | null }[] }) => {
+      const choice = chunk.choices?.[0];
+      if (choice?.finish_reason === "content_filter") filtered = true;
+      if (choice?.delta?.content) {
+        text += choice.delta.content;
+        onText(text);
+      }
+    });
+    if (!text) throw new ReadingError(filtered ? "Model đã từ chối luận giải yêu cầu này." : "Model không trả về nội dung nào.", filtered ? "refusal" : "other");
+    history.push({ role: "assistant", content: text });
+    return text;
+  } catch (err) {
+    if (err instanceof ReadingError) throw err;
+    const e = err as { name?: string; status?: number; message?: string };
+    if (e.name === "AbortError" || signal.aborted) throw err;
+    if (e.status === 403 && /not available for this account/i.test(e.message ?? "")) {
+      throw new ReadingError(`Tài khoản AWS của bạn chưa được cấp quyền dùng model ${model}. Chọn model khác trong Cài đặt.`, "auth");
+    }
+    if (e.status === 404) throw new ReadingError(`Model ${model} không có ở vùng ${ai.bedrockRegion.get()}. Đổi model hoặc vùng trong Cài đặt.`, "other");
+    if (e.status === 401 || e.status === 403) throw new ReadingError("Bedrock API key không hợp lệ hoặc không có quyền. Kiểm tra lại trong phần Cài đặt.", "auth");
+    if (e.status === 429) throw new ReadingError("Đang có quá nhiều yêu cầu. Chờ một chút rồi thử lại nhé.", "rate");
+    if (typeof e.status === "number") throw new ReadingError(`Bedrock trả về lỗi (${e.status}). Thử lại sau nhé.`, "other");
+    throw new ReadingError("Không kết nối được tới Bedrock. Kiểm tra mạng rồi thử lại.", "network");
+  }
+}
+
+// ---- Gemini ----------------------------------------------------------------
+
+const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
+let geminiModelCache: { key: string; model: string } | null = null;
+
+/** The newest stable Flash model this key can use, unless the user named one. */
+async function geminiModel(key: string, signal: AbortSignal): Promise<string> {
+  const chosen = ai.geminiModel.get().trim();
+  if (chosen) return chosen.replace(/^models\//, "");
+  if (geminiModelCache?.key === key) return geminiModelCache.model;
+  const res = await fetch(`${GEMINI}/models?pageSize=200`, { headers: { "x-goog-api-key": key }, signal });
+  if (!res.ok) throw Object.assign(new Error("gemini-models"), { status: res.status });
+  const data = (await res.json()) as { models?: { name: string; supportedGenerationMethods?: string[] }[] };
+  const names = (data.models ?? [])
+    .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+    .map((m) => m.name.replace(/^models\//, ""));
+  const version = (n: string) => parseFloat(/gemini-(\d+(?:\.\d+)?)/.exec(n)?.[1] ?? "0");
+  const flash = names.filter((n) => /^gemini-\d+(\.\d+)?-flash$/.test(n)).sort((a, b) => version(b) - version(a));
+  const model = flash[0] ?? names.find((n) => n.startsWith("gemini-") && n.includes("flash")) ?? names.find((n) => n.startsWith("gemini-"));
+  if (!model) throw Object.assign(new Error("gemini-no-model"), { status: 404 });
+  geminiModelCache = { key, model };
+  return model;
+}
+
+async function streamGemini(history: Turn[], onText: (full: string) => void, signal: AbortSignal): Promise<string> {
+  const key = ai.geminiKey.get();
+  let text = "";
+  try {
+    const model = await geminiModel(key, signal);
+    const res = await fetch(`${GEMINI}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+      method: "POST",
+      signal,
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents: history.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: textOf(t.content) }] })),
+      }),
+    });
+    if (!res.ok || !res.body) throw Object.assign(new Error("gemini-http"), { status: res.status });
+
+    let blocked = false;
+    await readSse(res.body, (chunk: {
+      candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];
+      promptFeedback?: { blockReason?: string };
+    }) => {
+      if (chunk.promptFeedback?.blockReason) blocked = true;
+      const cand = chunk.candidates?.[0];
+      if (cand?.finishReason && /SAFETY|PROHIBITED|BLOCKLIST/.test(cand.finishReason)) blocked = true;
+      for (const part of cand?.content?.parts ?? []) {
+        if (part.text && !part.thought) {
+          text += part.text;
+          onText(text);
+        }
+      }
+    });
+    if (!text) throw new ReadingError(blocked ? "Gemini đã từ chối luận giải yêu cầu này." : "Gemini không trả về nội dung nào.", blocked ? "refusal" : "other");
+    history.push({ role: "assistant", content: text });
+    return text;
+  } catch (err) {
+    if (err instanceof ReadingError) throw err;
+    const e = err as { name?: string; status?: number };
+    if (e.name === "AbortError" || signal.aborted) throw err;
+    if (e.status === 400 || e.status === 401 || e.status === 403) {
+      throw new ReadingError("Gemini API key không hợp lệ hoặc không có quyền. Kiểm tra lại trong phần Cài đặt.", "auth");
+    }
+    if (e.status === 404) throw new ReadingError("Không tìm thấy model Gemini đã chọn. Để trống ô model trong Cài đặt để app tự chọn.", "other");
+    if (e.status === 429) throw new ReadingError("Gemini đang giới hạn tần suất hoặc hết hạn mức. Chờ một chút rồi thử lại nhé.", "rate");
+    if (typeof e.status === "number") throw new ReadingError(`Gemini trả về lỗi (${e.status}). Thử lại sau nhé.`, "other");
+    throw new ReadingError("Không kết nối được tới Gemini. Kiểm tra mạng rồi thử lại.", "network");
   }
 }
 

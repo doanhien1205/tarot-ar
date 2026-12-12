@@ -128,7 +128,7 @@ function entry(r: SavedReading, extras: { author?: cloud.Post["author"]; actions
     item.append(by);
   }
   const spread = SPREADS.find((s) => s.id === r.spreadId);
-  const meta = el("div", "entry-meta", [extras.author ? "" : when(r.createdAt), spread?.name, r.source === "claude" ? "Claude" : "Ngoại tuyến"].filter(Boolean).join(" · "));
+  const meta = el("div", "entry-meta", [extras.author ? "" : when(r.createdAt), spread?.name, ({ claude: "Claude", gemini: "Gemini", other: "AI", offline: "Ngoại tuyến" })[r.source]].filter(Boolean).join(" · "));
   item.append(cardsRow(r.cards), meta);
   if (r.question) item.append(el("p", "entry-q", `“${r.question}”`));
 

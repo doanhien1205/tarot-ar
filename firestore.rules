@@ -12,7 +12,7 @@ service cloud.firestore {
       return d.question is string && d.question.size() <= 300
         && d.reading is string && d.reading.size() > 0 && d.reading.size() <= 12000
         && d.spreadId in ['one', 'three', 'five']
-        && d.source in ['claude', 'offline']
+        && d.source in ['claude', 'gemini', 'other', 'offline']
         && d.cards is list && d.cards.size() >= 1 && d.cards.size() <= 5;
     }
 

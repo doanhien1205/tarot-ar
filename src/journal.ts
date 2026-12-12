@@ -9,7 +9,7 @@ export interface SavedReading {
   spreadId: string;
   cards: { id: string; reversed: boolean }[];
   reading: string; // the transcript, in the app's small Markdown subset
-  source: "claude" | "offline";
+  source: "claude" | "gemini" | "other" | "offline";
 }
 
 const KEY = "huyen-anh.journal";

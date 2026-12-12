@@ -77,7 +77,7 @@ Your hand is drawn as a golden constellation, and it carries a light: the foil o
 
 - **Hands-free ritual** — on-device hand tracking with MediaPipe; no video ever leaves your device.
 - **True 3D table** — Three.js scene with PBR gold, soft shadows, drifting dust and a light that follows your hand.
-- **Readings by Claude** — streamed, grounded in the cards you drew and their positions, with follow-up questions.
+- **AI readings, your choice of model** — Claude, any Amazon Bedrock chat model (GLM, Mistral, …) or Gemini; streamed, grounded in the cards you drew, with follow-up questions.
 - **Works without anything** — no camera, no key, no hands: touch, mouse and keyboard (`←` `→` `Enter`) cover every step, with an offline reading as fallback.
 - **Record and share** — optionally film the whole ritual to a video on your device, then save it or send it through the system share sheet.
 - **Journal** — every reading is kept in the browser, with no account and no network.
@@ -103,14 +103,21 @@ npm run dev          # http://localhost:5173
 
 The camera only works on `localhost` or over HTTPS. `npm run build` type-checks and writes the static site to `dist/`.
 
-### Readings by Claude
+### AI readings: bring your own key
 
-Pick one:
+Open ⚙︎ in the app, pick who reads the cards, and paste a key. It stays in that browser's `localStorage` and is sent only to the provider you chose.
 
-1. **Bring your own key** — open ⚙︎ in the app and paste an Anthropic API key. It stays in that browser's `localStorage` and is sent only to the Anthropic API.
-2. **Host a proxy** — deploy the Cloudflare Worker in [`worker/`](worker/) and build with `VITE_AI_PROXY_URL=https://<your-worker>.workers.dev`, so visitors need no key. Tighten `ALLOWED_ORIGINS` and add rate limiting first: anyone who can call the proxy spends your credits.
+| Provider | Key | Model |
+| :-- | :-- | :-- |
+| **Claude · Anthropic API** | Anthropic API key | `claude-opus-5-5`, with server-side refusal fallback |
+| **AWS Bedrock** | Bedrock API key | Any chat model your account has: Claude (`anthropic.claude-opus-5-5`), GLM (`zai.glm-5`), Mistral and others. The picker lists what your key can see. |
+| **Google Gemini** | Gemini API key | The newest Flash model, chosen automatically, or one you name |
 
-The model is `claude-opus-5-5` with server-side refusal fallback. The prompt lives in [`src/reading.ts`](src/reading.ts).
+No key at all? The app writes an offline reading from the cards' own meanings.
+
+To let visitors use Claude without a key, deploy the Cloudflare Worker in [`worker/`](worker/) and build with `VITE_AI_PROXY_URL=https://<your-worker>.workers.dev`. Tighten `ALLOWED_ORIGINS` and add rate limiting first: anyone who can call the proxy spends your credits. Never put a provider key in this repository or in the built site.
+
+The prompt lives in [`src/reading.ts`](src/reading.ts).
 
 ### Accounts and the community feed (Firebase)
 
@@ -158,7 +165,7 @@ flowchart LR
 | [`src/table.ts`](src/table.ts) | The 78 cards and every formation: orbit, stack, fan, spread |
 | [`src/stage3d.ts`](src/stage3d.ts) | Three.js renderer, lighting, armillary, dust, hand light |
 | [`src/hands.ts`](src/hands.ts) | Hand tracking → cursor, pinch, palm, speed |
-| [`src/reading.ts`](src/reading.ts) | Claude streaming and the offline reading |
+| [`src/reading.ts`](src/reading.ts) | Streaming from Claude, Bedrock or Gemini, and the offline reading |
 | [`src/cards.ts`](src/cards.ts) | Card names, keywords and spreads |
 | [`src/recorder.ts`](src/recorder.ts) | Composites camera, WebGL and labels into a video |
 | [`src/journal.ts`](src/journal.ts) · [`src/cloud.ts`](src/cloud.ts) | Local journal; Firebase accounts, cloud journal and feed |
