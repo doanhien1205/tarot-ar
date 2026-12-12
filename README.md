@@ -6,6 +6,11 @@
 
 **A tarot deck that floats in your room. Shuffle it with a wave, draw with a pinch, reveal with an open palm — then let Claude read the cards.**
 
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-open_in_browser-e3c27a?style=for-the-badge&labelColor=141033)](https://doanhien1205.github.io/tarot-ar/)
+[![Release](https://img.shields.io/github/v/release/doanhien1205/tarot-ar?style=for-the-badge&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/releases)
+[![License](https://img.shields.io/github/license/doanhien1205/tarot-ar?style=for-the-badge&color=e3c27a&labelColor=141033)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/doanhien1205/tarot-ar/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/actions/workflows/ci.yml)
+
 [![Stars](https://img.shields.io/github/stars/doanhien1205/tarot-ar?style=for-the-badge&logo=github&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/stargazers)
 [![Forks](https://img.shields.io/github/forks/doanhien1205/tarot-ar?style=for-the-badge&logo=github&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/network/members)
 [![Last commit](https://img.shields.io/github/last-commit/doanhien1205/tarot-ar?style=for-the-badge&color=e3c27a&labelColor=141033)](https://github.com/doanhien1205/tarot-ar/commits/main)
@@ -19,7 +24,7 @@
 ![Vite](https://img.shields.io/badge/Vite-0b0920?style=flat-square&logo=vite&logoColor=f6dea0)
 ![Capacitor](https://img.shields.io/badge/Capacitor-0b0920?style=flat-square&logo=capacitor&logoColor=f6dea0)
 
-[Demo](#-demo) · [Gestures](#-gestures) · [Quick start](#-quick-start) · [iPhone app](#-native-iphone-app) · [How it works](#-how-it-works) · [Tiếng Việt](README.vi.md)
+[**Try it live**](https://doanhien1205.github.io/tarot-ar/) · [Demo](#-demo) · [Gestures](#-gestures) · [Quick start](#-quick-start) · [iPhone app](#-native-iphone-app) · [How it works](#-how-it-works) · [Tiếng Việt](README.vi.md)
 
 <br />
 
@@ -81,6 +86,10 @@ Your hand is drawn as a golden constellation, and it carries a light: the foil o
 - **Vietnamese first** — interface, card names and 156 upright and reversed keyword sets are written in Vietnamese.
 
 ## 🚀 Quick start
+
+**Just want to try it?** Open **[doanhien1205.github.io/tarot-ar](https://doanhien1205.github.io/tarot-ar/)** on a phone or laptop and allow the camera. Nothing to install.
+
+To run it yourself:
 
 ```bash
 git clone https://github.com/doanhien1205/tarot-ar.git
@@ -185,5 +194,9 @@ If the cards spoke to you, a star helps other people find the project.
 - Rendering: [Three.js](https://threejs.org). Assets: [Blender](https://www.blender.org).
 - Readings: [Claude](https://www.anthropic.com/claude) by Anthropic.
 - Fonts: Cormorant Garamond and Be Vietnam Pro (OFL).
+
+## 📄 License
+
+[MIT](LICENSE) for the code and the generated 3D assets. The card scans and the hand-tracking model keep their own terms, listed above. Changes are tracked in the [changelog](CHANGELOG.md).
 
 Tarot here is a mirror for reflection, not a prediction. Decisions about health, law or money belong with people qualified to advise on them.

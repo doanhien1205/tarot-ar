@@ -1,6 +1,6 @@
 # Huyền Ảnh · Tarot AR
 
-[English](README.md) · **Tiếng Việt**
+[English](README.md) · **Tiếng Việt** · [Chạy thử ngay](https://doanhien1205.github.io/tarot-ar/)
 
 ![Một lần trải bài ba lá](docs/media/demo.gif)
 
