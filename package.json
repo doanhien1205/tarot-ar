@@ -1,7 +1,24 @@
 {
   "name": "huyen-anh-tarot-ar",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "AR tarot in the browser: shuffle, draw and reveal with hand gestures, readings by Claude.",
+  "license": "MIT",
+  "homepage": "https://doanhien1205.github.io/tarot-ar/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doanhien1205/tarot-ar.git"
+  },
+  "keywords": [
+    "tarot",
+    "augmented-reality",
+    "threejs",
+    "mediapipe",
+    "hand-tracking",
+    "blender",
+    "claude",
+    "capacitor"
+  ],
   "type": "module",
   "scripts": {
     "prepare-assets": "node scripts/prepare-assets.mjs",
